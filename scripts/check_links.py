@@ -1,4 +1,4 @@
-"""Check repository Markdown links, section anchors and image paths.
+"""Check publication boundaries, Markdown links, section anchors and image paths.
 
 Usage: python scripts/check_links.py
 """
@@ -12,6 +12,28 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 HTML_IMG = re.compile(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', re.IGNORECASE)
+INTERNAL = re.compile(
+    r"WORKLOG\.md|tmp_local/|/Users/|/private/tmp/|/home/[^/ ]+/|待写|待筛|待补|"
+    r"(?:本次|下次|开发|后续)会话|(?:内部|开发|维护)日志|子会话|任务交接|工具运行输出"
+)
+SEARCH_LOG = re.compile(
+    r"(?:起始日|上(?:一)?期)[^。]{0,20}重叠[^。]{0,20}去重|"
+    r"(?:当日|该日|延迟索引)[^。]{0,20}记录可能(?:尚未完整|不完整|缺失)"
+)
+
+
+def publication_errors(rel, text):
+    if rel.parts[0] in {"WORKLOG.md", "tmp_local"}:
+        return [f"{rel}: local file must not be published"]
+    if rel.name == "AGENTS.md" or rel.name.startswith("_template"):
+        return []
+    if rel.parts[0] not in {"README.md", "INDEX.md", "CHANGELOG.md", "papers.yaml", "notes", "topics", "digests"}:
+        return []
+    checks = [INTERNAL]
+    if rel.parts[0] in {"README.md", "digests"}:
+        checks.append(SEARCH_LOG)
+    return [f"{rel}:{n}: check for internal material: {match[0]}"
+            for n, line in enumerate(text.splitlines(), 1) for check in checks if (match := check.search(line))]
 
 
 def section_ids(text):
@@ -40,6 +62,9 @@ def main():
     files = {ROOT / name for name in names if name and (ROOT / name).is_file()}
     published = {path.resolve() for path in files}
     docs = {path: path.read_text() for path in files if path.suffix == ".md"}
+    for path in sorted(files):
+        text = path.read_text() if path.name == "papers.yaml" else docs.get(path, "")
+        errors += publication_errors(path.relative_to(ROOT), text)
     anchors = {}
     for md, text in docs.items():
         content = re.sub(r"^(`{3,}|~{3,})[^\n]*\n.*?^\1[^\n]*$", "", text, flags=re.M | re.S)
@@ -60,7 +85,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("ok: repository links, image paths and section anchors resolve")
+    print("ok: publication checks, repository links, image paths and section anchors")
     return 0
 
 
