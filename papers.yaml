@@ -7,24 +7,27 @@
 #   first_public  最早公开版本的年月 YYYY-MM（通常是 arXiv v1 的提交日期）；只知道年份时写 YYYY
 #   versions      版本说明，例如 "arXiv v1 2025-09；v3 2026-05"；没有 arXiv 时写论文集等信息
 #   venue         会议或期刊，例如 "ICLR 2026"；尚未发表为 null
+#   doi           发表版的 DOI（可选，裸标识符）
+#   ssrn_doi      作者并行发布的 SSRN 版本 DOI（可选，不表示正式发表）
 #   arxiv         arXiv 编号；没有为 null
 #   url           论文主链接
-#   code          官方仓库链接；未见官方开源为 null
+#   code          官方材料仓库链接，未确认时为 null
+#   code_kind     仓库材料类型（默认代码），可选伪代码、框架、最小实现、提示词、复现实验或评测工具
 #   code_note     开源补充说明：只写公开状态与代码材料的实质缺口，不写检索步骤或核查过程；无补充则为 null
 #   affiliation   作者单位
 #   problems      主要针对的问题：论文动机所在、主要贡献针对的，取 taxonomy.yaml 中 problems 的键，至多 3 个
 #   also          顺带涉及的问题：有对应机制但不是主要贡献的，取值同上；基线或背景工作两者都写 []
-#   setup         实验口径，没有对应信息的字段写 null：
+#   setup         速读卡与精读均保留下列五项实验口径，未核实的值写 null，已知不适用或未披露时说明原因：
 #                   markets    市场与股票池，例如 "CSI300、CSI500"、"S&P500"、"多市场"
 #                   freq       数据频率，例如 "日频"、"分钟频"、"10 分钟"
 #                   test       样本外区间，例如 "2020-01 至 2021-12"
 #                   label      预测标签，例如 "未来 20 日收益"；持有期另注明，不能由标签期限推定
-#                   cost       交易成本假设，例如 "买入万 5、卖出万 15"；未说明写 null
+#                   cost       交易成本假设，区分费率、已扣费但费率不明、未扣费、费用口径不明和不适用
 #   routes, tags  路线与标签，多选，取值见 taxonomy.yaml
 #   status        inbox / triaged / card / deep-read
-#   card, deep    速读卡与精读路径
+#   card, deep    速读卡和精读的仓库相对路径，分别为 notes/cards/*.md 和 notes/deep/*.md
 #   added         收录日期
-#   checked       版本与发表状态所据的核查日期，格式为 YYYY-MM-DD
+#   checked       版本、发表与代码状态所据的核查日期，格式为 YYYY-MM-DD
 papers:
 - id: alpha101-2016
   short: Alpha101
@@ -54,7 +57,7 @@ papers:
   card: notes/cards/2016_Alpha101.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: autoalpha-2020
   short: AutoAlpha
   title: 'AutoAlpha: an Efficient Hierarchical Evolutionary Algorithm for Mining Alpha Factors in Quantitative Investment'
@@ -87,7 +90,7 @@ papers:
   card: notes/cards/2020_AutoAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaevolve-2021
   short: AlphaEvolve
   title: 'AlphaEvolve: A Learning Framework to Discover Novel Alphas in Quantitative Investment'
@@ -95,6 +98,7 @@ papers:
   first_public: 2021-03
   versions: arXiv v1 2021-03；v2 2021-04
   venue: SIGMOD 2021（Data Science and Engineering Track）
+  doi: 10.1145/3448016.3457324
   arxiv: '2103.16196'
   url: https://arxiv.org/abs/2103.16196
   code: null
@@ -109,8 +113,8 @@ papers:
     markets: NASDAQ（筛选后 1026 只）
     freq: 日频
     test: 2013 至 2017 年按 988/116/116 天切分，测试为最后 116 个交易日（未给具体日期）
-    label: 次日收益（(今日收盘价−昨日收盘价)/昨日收盘价）
-    cost: null
+    label: 单日收益 (P_t − P_{t−1})/P_{t−1}，示例信号使用截至 t−1 的特征，成交时点未说明
+    cost: 多空组合未说明是否扣费
   routes:
   - formulaic
   tags:
@@ -119,14 +123,15 @@ papers:
   card: notes/cards/2021_AlphaEvolve.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphagen-2023
   short: AlphaGen
   title: Generating Synergistic Formulaic Alpha Collections via Reinforcement Learning
-  summary: 把 RPN 公式生成建模为 MDP，用因子池组合 IC 的边际贡献作为 PPO 奖励。
+  summary: 以 PPO 逐步生成 RPN 公式，用更新池并重估权重后的组合 IC 作为终端奖励。
   first_public: 2023-05
   versions: arXiv v1 2023-05
   venue: KDD 2023（ADS Track）
+  doi: 10.1145/3580305.3599831
   arxiv: '2306.12964'
   url: https://arxiv.org/abs/2306.12964
   code: https://github.com/ICT-FinD-Lab/alphagen
@@ -142,20 +147,21 @@ papers:
     markets: CSI300、CSI500
     freq: 日频
     test: 2020-01-01 至 2021-12-31
-    label: 20 日收益（Ref(close,-20)/close-1，按收盘价买卖）
-    cost: null
+    label: 收盘价 C[t+20]/C[t]−1，回测每日选 50 只、最多交易 5 只
+    cost: 多头回测未说明是否扣费
   routes:
   - formulaic
+  - pool-combination
   tags:
   - rl
   - ppo
   - rpn
-  - pool-reward
-  status: card
+  - pool-score
+  status: deep-read
   card: notes/cards/2023_AlphaGen.md
-  deep: null
+  deep: notes/deep/2023_AlphaGen.md
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: synergisticrl-2024
   short: Synergistic RL
   title: Synergistic Formulaic Alpha Generation for Quantitative Trading based on Reinforcement Learning
@@ -163,6 +169,7 @@ papers:
   first_public: 2024-01
   versions: arXiv v1 2024-01；v2 2024-07
   venue: ICOIN 2024
+  doi: 10.1109/icoin59985.2024.10572120
   arxiv: '2401.02710'
   url: https://arxiv.org/abs/2401.02710
   code: null
@@ -176,8 +183,8 @@ papers:
     markets: CSI300
     freq: 日频
     test: 2020-01-01 至 2021-12-31
-    label: 20 日收益
-    cost: null
+    label: 20 日收益，多头策略最少持有 20 日
+    cost: 多头回测未说明是否扣费
   routes:
   - formulaic
   tags:
@@ -187,7 +194,7 @@ papers:
   card: notes/cards/2024_SynergisticRL.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: riskminer-2024
   short: RiskMiner
   title: 'RiskMiner: Discovering Formulaic Alphas via Risk Seeking Monte Carlo Tree Search'
@@ -195,10 +202,11 @@ papers:
   first_public: 2024-02
   versions: arXiv v1 2024-02；v2 2024-02
   venue: ICAIF 2024
+  doi: 10.1145/3677052.3698613
   arxiv: '2402.07080'
   url: https://arxiv.org/abs/2402.07080
   code: null
-  code_note: 未见官方开源；非官方参考实现：https://github.com/carlosrod723/RiskMiner-Alpha-Discovery-MCTS
+  code_note: '[ShawnWangXin/RiskMiner](https://github.com/ShawnWangXin/RiskMiner) 自称官方实现，作者关联尚未确认；非官方参考实现：https://github.com/carlosrod723/RiskMiner-Alpha-Discovery-MCTS'
   affiliation: 武汉人工智能研究院、北京大学光华管理学院、湘江实验室、哈尔滨工业大学、北京大学
   problems:
   - search-space
@@ -210,18 +218,21 @@ papers:
     markets: CSI300、CSI500
     freq: 日频
     test: 2021-01-01 至 2022-12-31
-    label: 5 日与 10 日收益
-    cost: null
+    label: 5 日与 10 日收盘价收益，多头策略按 5 日信号每周调仓
+    cost: 多头回测未说明是否扣费
   routes:
   - formulaic
+  - pool-combination
   tags:
   - mcts
   - rl
+  - pool-score
+  - reward-shaping
   status: card
   card: notes/cards/2024_RiskMiner.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpha2-2024
   short: Alpha2
   title: 'Alpha2: Discovering Logical Formulaic Alphas using Deep Reinforcement Learning'
@@ -232,18 +243,20 @@ papers:
   arxiv: '2406.16505'
   url: https://arxiv.org/abs/2406.16505
   code: https://github.com/x35f/alpha2
+  code_kind: 伪代码
   code_note: 仓库说明为伪代码和算法结构，不是完整可运行复现
   affiliation: 南京大学新型软件技术全国重点实验室、南京大学人工智能学院、香港大学
   problems:
   - search-space
   also:
   - eval-cost
+  - redundancy
   setup:
     markets: CSI300、CSI500
     freq: 日频
     test: 2021-01-01 至 2023-12-31
     label: 20 日收益
-    cost: null
+    cost: CSI300 回测未说明是否扣费
   routes:
   - formulaic
   tags:
@@ -254,14 +267,15 @@ papers:
   card: notes/cards/2024_Alpha2.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: qfr-2024
   short: QFR
   title: 'QuantFactor REINFORCE: Mining Steady Formulaic Alpha Factors with Variance-bounded REINFORCE'
-  summary: 用带贪婪基线、无价值网络的 REINFORCE 替代 PPO，并以信息比率提升稳定性。
+  summary: 用贪婪基线训练 REINFORCE 策略，组合 IC 的信息比率未超过动态门槛时扣减终端奖励。
   first_public: 2024-09
-  versions: arXiv v1 2024-09；v3 2025-06
+  versions: arXiv v1 2024-09；v2 2024-10；v3 2025-06
   venue: IEEE Transactions on Signal Processing 2025
+  doi: 10.1109/tsp.2025.3576781
   arxiv: '2409.05144'
   url: https://arxiv.org/abs/2409.05144
   code: null
@@ -272,30 +286,32 @@ papers:
   - decay
   also: []
   setup:
-    markets: CSI300、CSI500、CSI1000、SPX、DJI、NDX
+    markets: CSI300、CSI500（测试），训练另含 CSI1000、S&P500（SPX）、DJI、NDX
     freq: 日频
     test: 2021-01-01 至 2024-01-01
     label: 5 日收益
-    cost: null
+    cost: v3 假设零滑点，未明确佣金及税费
   routes:
   - formulaic
   tags:
   - rl
   - reinforce
+  - reward-shaping
+  - pool-score
   status: card
   card: notes/cards/2024_QFR.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaqcm-2025
   short: AlphaQCM
   title: 'AlphaQCM: Alpha Discovery in Finance with Distributional Reinforcement Learning'
-  summary: 分布式强化学习估计奖励方差（QCM），作为非平稳稀疏奖励下的探索奖励。
+  summary: 以分位数条件矩（QCM）估计累积折扣回报的方差，用作探索奖励。
   first_public: 2025-05
   versions: ICML 2025（PMLR 267:80463-80479）
   venue: ICML 2025
   arxiv: null
-  url: https://openreview.net/forum?id=3sXMHlhBSs
+  url: https://proceedings.mlr.press/v267/zhu25ag.html
   code: https://github.com/ZhuZhouFan/AlphaQCM
   code_note: null
   affiliation: 厦门大学王亚南经济研究院、厦门大学金融系、香港大学统计与精算学系
@@ -303,27 +319,29 @@ papers:
   - learning-signal
   also: []
   setup:
-    markets: CSI300、CSI500、沪深全市场（Market）；附录另测 S&P 500
-    freq: null
+    markets: CSI300、CSI500、沪深全市场（Market）；附录另测 S&P500
+    freq: 以单日截面和多日滚动窗口计算因子（第 3.1 节）
     test: 2021-01-01 至 2022-12-31
     label: 20 日未来收益
-    cost: null
+    cost: 不适用，仅评价样本外 IC
   routes:
   - formulaic
+  - pool-combination
   tags:
   - rl
   - distributional-rl
+  - pool-reward
   status: card
   card: notes/cards/2025_AlphaQCM.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: tlrs-2025
   short: TLRS
   title: 'Learning from Expert Factors: Trajectory-level Reward Shaping for Formulaic Alpha Mining'
   summary: 以专家因子子序列匹配做轨迹级奖励塑形，并用奖励中心化稳定训练。
   first_public: 2025-07
-  versions: arXiv v1 2025-07
+  versions: arXiv v1 2025-07；v2 2026-12
   venue: null
   arxiv: '2507.20263'
   url: https://arxiv.org/abs/2507.20263
@@ -334,11 +352,11 @@ papers:
   - learning-signal
   also: []
   setup:
-    markets: CSI300、CSI500、CSI1000、SPX、DJI、NDX
+    markets: CSI300、CSI500、S&P500（SPX）、DJI、NDX（v2 表 V；CSI1000 仅训练对照）
     freq: 日频
     test: 2021-01-01 至 2024-01-01
     label: 未来 5 日收益
-    cost: null
+    cost: 回测未明确费率
   routes:
   - formulaic
   tags:
@@ -348,7 +366,7 @@ papers:
   card: notes/cards/2025_TLRS.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphasage-2025
   short: AlphaSAGE
   title: 'AlphaSAGE: Structure-Aware Alpha Mining via GFlowNets for Robust Exploration'
@@ -369,18 +387,20 @@ papers:
     markets: CSI300、CSI500、CSI1000、S&P500
     freq: 日频
     test: 中国市场 2022-01-01 至 2024-12-31；美国市场 2018-01-01 至 2020-12-31
-    label: null
-    cost: null
+    label: 标签期限未明确，CSI300/500 多头与 S&P500 多空均持有 20 日，CSI1000 未单列
+    cost: 组合回测未明确费率
   routes:
   - formulaic
+  - pool-combination
   tags:
   - gflownet
   - gnn
+  - dynamic-combination
   status: deep-read
   card: notes/cards/2025_AlphaSAGE.md
   deep: notes/deep/2025_AlphaSAGE.md
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphacfg-2026
   short: AlphaCFG
   title: Alpha Discovery via Grammar-Guided Learning and Search
@@ -402,7 +422,7 @@ papers:
     freq: 日频
     test: 2021-01-01 至 2024-12-31（2020 年数据按设计剔除）
     label: 20 日远期收益（Ref(close,-20)/close-1）
-    cost: null
+    cost: 限制每日替换数量，未明确费率
   routes:
   - formulaic
   tags:
@@ -413,7 +433,7 @@ papers:
   card: notes/cards/2026_AlphaCFG.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaforge-2024
   short: AlphaForge
   title: 'AlphaForge: A Framework to Mine and Dynamically Combine Formulaic Alpha Factors'
@@ -421,6 +441,7 @@ papers:
   first_public: 2024-06
   versions: arXiv v1 2024-06；v5 2024-12
   venue: AAAI 2025
+  doi: 10.1609/aaai.v39i12.33365
   arxiv: '2406.18394'
   url: https://arxiv.org/abs/2406.18394
   code: https://github.com/dulyhao/alphaforge
@@ -449,7 +470,7 @@ papers:
   card: notes/cards/2024_AlphaForge.md
   deep: notes/deep/2024_AlphaForge.md
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphagat-2025
   short: AlphaGAT
   title: 'AlphaGAT: A Two-Stage Learning Approach for Adaptive Portfolio Selection'
@@ -457,6 +478,7 @@ papers:
   first_public: '2025'
   versions: IJCAI 2025 论文集 pp. 7500-7508
   venue: IJCAI 2025
+  doi: 10.24963/ijcai.2025/834
   arxiv: null
   url: https://www.ijcai.org/proceedings/2025/834
   code: null
@@ -469,7 +491,7 @@ papers:
   - redundancy
   setup:
     markets: DJIA、HSI、CSI100、CRYPTO
-    freq: null
+    freq: 输入窗口 30 期，未说明每期时长
     test: 股票市场 2022-01 至 2023-06；CRYPTO 2023-09 至 2024-04
     label: 资产价格变动真值 y_t（论文未给收益公式与预测期限）
     cost: 交易费率 0.25%
@@ -486,10 +508,10 @@ papers:
   card: notes/cards/2025_AlphaGAT.md
   deep: notes/deep/2025_AlphaGAT.md
   added: '2026-11-03'
-  checked: '2026-11-05'
+  checked: '2026-12-30'
 - id: efs-2025
   short: EFS
-  title: 'EFS: Evolutionary Factor Searching for Sparse Portfolio Optimization Using Large Language Models'
+  title: Evolutionary Factor Searching for Sparse Portfolio Optimization Using Large Language Models
   summary: LLM 演化可执行的资产打分因子，用于只选 Top-m 资产的稀疏组合。
   first_public: 2025-07
   versions: arXiv v1 2025-07；v2 2026-08
@@ -512,6 +534,7 @@ papers:
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - evolutionary
@@ -520,7 +543,7 @@ papers:
   card: notes/cards/2025_EFS.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpha-r1-2025
   short: Alpha-R1
   title: 'Alpha-R1: Alpha Screening with LLM Reasoning via Reinforcement Learning'
@@ -556,7 +579,7 @@ papers:
   card: notes/cards/2025_Alpha-R1.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaprobe-2026
   short: AlphaPROBE
   title: 'AlphaPROBE: Alpha Mining via Principled Retrieval and On-graph biased evolution'
@@ -578,19 +601,23 @@ papers:
     markets: CSI300、CSI500、CSI1000
     freq: 日频
     test: 2022-07-01 至 2025-06-30
-    label: 20 日远期收益
+    label: 20 日远期收益，多头持有 20 日
     cost: 往返 0.1%
   routes:
   - formulaic
   - pool-combination
+  - llm-formula
   tags:
   - evolutionary
   - factor-lineage
+  - llm
+  - multi-agent
+  - dynamic-combination
   status: card
   card: notes/cards/2026_AlphaPROBE.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpha-gpt-2023
   short: Alpha-GPT
   title: 'Alpha-GPT: Human-AI Interactive Alpha Mining for Quantitative Investment'
@@ -598,6 +625,7 @@ papers:
   first_public: 2023-07
   versions: arXiv v1 2023-07；v2 2025-09
   venue: EMNLP 2025（System Demonstrations）
+  doi: 10.18653/v1/2025.emnlp-demos.14
   arxiv: '2308.00016'
   url: https://arxiv.org/abs/2308.00016
   code: null
@@ -610,9 +638,9 @@ papers:
   setup:
     markets: 中国与美国股票的日内量价数据（未给出具体股票池）
     freq: 日内
-    test: null
+    test: 未明确 IC 实验的时间切分
     label: 未来收益（论文未说明持有期）
-    cost: null
+    cost: 表 5 未说明是否扣费
   routes:
   - llm-formula
   tags:
@@ -622,7 +650,7 @@ papers:
   card: notes/cards/2023_Alpha-GPT.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: quantagent-2024
   short: QuantAgent
   title: 'QuantAgent: Seeking Holy Grail in Trading by Self-Improving Large Language Model'
@@ -642,9 +670,9 @@ papers:
   setup:
     markets: 中国 A 股 500 只股票
     freq: 日频
-    test: null
+    test: 2023 年实验，未划分独立样本外区间
     label: 未来收益（论文未说明持有期）
-    cost: null
+    cost: 未说明是否扣费
   routes:
   - llm-formula
   tags:
@@ -654,7 +682,7 @@ papers:
   card: notes/cards/2024_QuantAgent.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpha-gpt2-2024
   short: Alpha-GPT 2.0
   title: 'Alpha-GPT 2.0: Human-in-the-Loop AI for Quantitative Investment'
@@ -672,13 +700,14 @@ papers:
   also:
   - objective-gap
   setup:
-    markets: null
-    freq: null
-    test: null
-    label: null
-    cost: null
+    markets: 未报告实证样本
+    freq: 未报告数据频率
+    test: 未报告实证结果
+    label: 建模示例预测周收益，未给实证标签定义
+    cost: 不适用，未报告回测
   routes:
   - llm-formula
+  - llm-agent
   tags:
   - llm
   - human-in-the-loop
@@ -686,14 +715,15 @@ papers:
   card: notes/cards/2024_Alpha-GPT2.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: llmstrategyfinding-2024
   short: LLM Strategy Finding
   title: Automate Strategy Finding with LLM in Quant Investment
   summary: 从多模态财经材料抽取策略要素形成种子 Alpha，经多智能体评估后动态加权。
   first_public: 2024-09
   versions: arXiv v1 2024-09；v4 2025-11
-  venue: null
+  venue: Findings of EMNLP 2025
+  doi: 10.18653/v1/2025.findings-emnlp.1005
   arxiv: '2409.06289'
   url: https://arxiv.org/abs/2409.06289
   code: https://github.com/kouzhizhuo/Automate-Strategy-Finding-with-LLM-in-Quant-investment
@@ -711,6 +741,7 @@ papers:
     cost: 未给费率；以每日最多换 5 只、日换手上限约 38% 控制成本
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - multimodal
@@ -718,7 +749,7 @@ papers:
   card: notes/cards/2024_LLMStrategyFinding.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaagent-2025
   short: AlphaAgent
   title: 'AlphaAgent: LLM-Driven Alpha Mining with Regularized Exploration to Counteract Alpha Decay'
@@ -726,6 +757,7 @@ papers:
   first_public: 2025-02
   versions: arXiv v1 2025-02；v2 2025-06
   venue: KDD 2025
+  doi: 10.1145/3711896.3736838
   arxiv: '2502.16789'
   url: https://arxiv.org/abs/2502.16789
   code: https://github.com/RndmVariableQ/AlphaAgent
@@ -738,7 +770,7 @@ papers:
   - expressiveness
   - overfitting
   setup:
-    markets: CSI500、S&P 500
+    markets: CSI500、S&P500
     freq: 日频
     test: 2021-01 至 2024-12
     label: 次日收益
@@ -752,14 +784,15 @@ papers:
   card: notes/cards/2025_AlphaAgent.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpha-jungle-2025
   short: Alpha-Jungle
   title: 'Navigating the Alpha Jungle: An LLM-Powered MCTS Framework for Formulaic Factor Mining'
   summary: LLM 驱动的 MCTS 逐步精炼公式，多维评价并规避高频子树。
   first_public: 2025-05
-  versions: arXiv v1 2025-05；v3 2025-11
+  versions: arXiv v1 2025-05；v3 2025-11；AAAI 版题名末尾为 Formulaic Alpha Factor Mining
   venue: AAAI 2026
+  doi: 10.1609/aaai.v40i2.37069
   arxiv: '2505.11122'
   url: https://arxiv.org/abs/2505.11122
   code: null
@@ -786,7 +819,7 @@ papers:
   card: notes/cards/2025_Alpha-Jungle.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: rd-agent-quant-2025
   short: RD-Agent(Q)
   title: 'R&D-Agent-Quant: A Multi-Agent Framework for Data-Centric Factors and Model Joint Optimization'
@@ -811,6 +844,7 @@ papers:
     cost: 买入 0.05%、卖出 0.15%、每笔最低 5 元
   routes:
   - llm-agent
+  - llm-formula
   tags:
   - llm
   - multi-agent
@@ -819,7 +853,7 @@ papers:
   card: notes/cards/2025_RD-Agent-Quant.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: cogalpha-2025
   short: CogAlpha
   title: Cognitive Alpha Mining via LLM-Driven Code-Based Evolution
@@ -827,10 +861,12 @@ papers:
   first_public: 2025-11
   versions: arXiv v1 2025-11；v4 2026-07
   venue: 'ACL 2026（Volume 1: Long Papers）'
+  doi: 10.18653/v1/2026.acl-long.538
   arxiv: '2511.18850'
   url: https://arxiv.org/abs/2511.18850
-  code: null
-  code_note: 论文称代码将发布，未给出官方仓库链接
+  code: https://github.com/OpenFinMind/CogAlpha_Prompt
+  code_kind: 提示词
+  code_note: 仅公开提示词，未包含运行代码或数据
   affiliation: 中国移动九天研究院、香港大学计算与数据科学学院、Grace Investment Machine
   problems:
   - search-space
@@ -845,6 +881,7 @@ papers:
     cost: 开仓 0.05%、平仓 0.15%，最低 5 元
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - code-evolution
@@ -852,13 +889,13 @@ papers:
   card: notes/cards/2025_CogAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: quantaalpha-2026
   short: QuantaAlpha
   title: 'QuantaAlpha: An Evolutionary Framework for LLM-Driven Alpha Mining'
   summary: 把 LLM 挖掘过程视为可演化轨迹，对高质量轨迹做局部变异与交叉。
   first_public: 2026-02
-  versions: arXiv v1 2026-02；v3 2026-05
+  versions: arXiv v1 2026-02；v3 2026-05；v4 2026-12
   venue: null
   arxiv: '2602.07085'
   url: https://arxiv.org/abs/2602.07085
@@ -870,13 +907,14 @@ papers:
   - redundancy
   also: []
   setup:
-    markets: CSI300（另在 CSI500、S&P 500 做零样本迁移）
+    markets: CSI300（另在 CSI500、S&P500 做零样本迁移）
     freq: 日频
     test: 2022-01-01 至 2025-12-26
-    label: 次日收益 y_t = P_{t+2}/P_{t+1} - 1
+    label: 收盘价 C[t+2]/C[t+1]−1，回测按次日开盘成交
     cost: 买入 0.05%、卖出 0.15%
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - evolutionary
@@ -884,14 +922,15 @@ papers:
   card: notes/cards/2026_QuantaAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: factorminer-2026
   short: FactorMiner
   title: 'FactorMiner: A Self-Evolving Agent with Skills and Experience Memory for Financial Alpha Discovery'
   summary: 技能模块封装算子与评估协议，经验记忆记录应避开的高相关区域。
   first_public: 2026-02
   versions: arXiv v1 2026-02；v2 2026-08
-  venue: null
+  venue: KDD 2026（Vol. 2）
+  doi: 10.1145/3770855.3818978
   arxiv: '2602.14670'
   url: https://arxiv.org/abs/2602.14670
   code: null
@@ -905,11 +944,12 @@ papers:
   setup:
     markets: CSI500、CSI1000、CSI300、Binance 64 个加密资产
     freq: 10 分钟
-    test: 2025 年（训练 2024-Q1 至 2024-Q4）
+    test: 2024 年选定 40 个因子，2025 年冻结检验。另测中证 500 的 110 因子库至 2026-03
     label: 同频非重叠的下一步收益比（10 分钟）
-    cost: null
+    cost: 组合诊断未给出扣费结果
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - memory
@@ -917,7 +957,7 @@ papers:
   card: notes/cards/2026_FactorMiner.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: factorengine-2026
   short: FactorEngine
   title: 'FactorEngine: A Program-level Knowledge-Infused Factor Mining Framework for Quantitative Investment'
@@ -944,6 +984,7 @@ papers:
     cost: 佣金双边 1.5×10⁻⁴、卖出印花税 5×10⁻⁴、滑点 8×10⁻⁴
   routes:
   - llm-agent
+  - llm-formula
   tags:
   - llm
   - code-evolution
@@ -951,7 +992,7 @@ papers:
   card: notes/cards/2026_FactorEngine.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: hubble-2026
   short: Hubble
   title: 'Hubble: An LLM-Driven Agentic Framework for Safe, Diverse, and Reproducible Alpha Factor Discovery'
@@ -972,11 +1013,11 @@ papers:
   - objective-gap
   - decay
   setup:
-    markets: S&P 500（501 只）
+    markets: S&P500（501 只）
     freq: 日频
     test: 2025-06-01 至 2026-03-13（发现期 2022-01-01 至 2025-05-31）
     label: 前向 h 期收益（论文未给出 h 的具体取值）
-    cost: null
+    cost: 多空价差未扣交易成本
   routes:
   - llm-formula
   tags:
@@ -987,7 +1028,7 @@ papers:
   card: notes/cards/2026_Hubble.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: quantevolver-2026
   short: QuantEvolver
   title: 'From Feedback Loops to Policy Updates: Reinforcement Fine-Tuning for LLM-Based Alpha Factor Discovery'
@@ -998,6 +1039,7 @@ papers:
   arxiv: '2605.15412'
   url: https://arxiv.org/abs/2605.15412
   code: https://github.com/QuantLLM/QuantEvolver
+  code_kind: 框架
   code_note: 仓库说明仅包含可复用框架代码，不含私有市场数据、训练 checkpoint、实验日志或论文专用复现实验脚本
   affiliation: 北京大学、阿里巴巴集团、南京大学、伊利诺伊大学芝加哥分校
   problems:
@@ -1009,11 +1051,13 @@ papers:
   setup:
     markets: 单资产 5 分钟方向预测（Benchmark A）、数字资产小时频截面（Benchmark B）、CSI300 ETF 成分股（Benchmark Γ）
     freq: 5 分钟、小时频、日频
-    test: null
+    test: 多评价窗口，未给出统一测试区间
     label: 未来 5 分钟涨跌方向（A）；未来一小时的截面收益排名（B）；未来收益（Γ）
-    cost: null
+    cost: 多空检验未说明费用与资金费率
   routes:
   - llm-agent
+  - llm-formula
+  - pool-combination
   tags:
   - llm
   - rft
@@ -1022,7 +1066,7 @@ papers:
   card: notes/cards/2026_QuantEvolver.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: agora-sjs-2026
   short: Agora/SJS
   title: 'AI Trading''s Alpha Singularity: Emergent Market Reasoning through Agent-to-Agent Self-Evolution'
@@ -1047,6 +1091,7 @@ papers:
     cost: 单边 9 bps（双边 0.04% 佣金 + 0.05% 印花税）
   routes:
   - llm-agent
+  - llm-formula
   tags:
   - llm
   - multi-agent
@@ -1054,7 +1099,7 @@ papers:
   card: notes/cards/2026_Agora-SJS.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: hrft-2024
   short: HRFT/IRFT
   title: 'HRFT: Mining High-Frequency Risk Factor Collections End-to-End via Transformer'
@@ -1062,6 +1107,7 @@ papers:
   first_public: 2024-08
   versions: arXiv v1 2024-08；v5 2025-09
   venue: WWW 2025（Industry Track）
+  doi: 10.1145/3701716.3715235
   arxiv: '2408.01271'
   url: https://arxiv.org/abs/2408.01271
   code: https://github.com/wencyxu/IRF-LLM-accepted-at-WWW25-
@@ -1071,11 +1117,11 @@ papers:
   - expressiveness
   also: []
   setup:
-    markets: HS300、S&P500
+    markets: CSI300（HS300）、S&P500
     freq: 1 分钟
     test: S&P500 2023-10-31 至 2023-12-29；HS300 2023-08-31 至 2023-10-31
     label: 一日远期已实现波动率 RV
-    cost: null
+    cost: 净值曲线未明确费用口径
   routes:
   - data-space
   tags:
@@ -1086,7 +1132,7 @@ papers:
   card: notes/cards/2024_HRFT.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaeval-2025
   short: AlphaEval
   title: 'AlphaEval: A Comprehensive and Efficient Evaluation Framework for Formula Alpha Mining'
@@ -1094,9 +1140,10 @@ papers:
   first_public: 2025-08
   versions: arXiv v1 2025-08；v2 2026-06
   venue: KDD 2026
+  doi: 10.1145/3770855.3817727
   arxiv: '2508.13174'
   url: https://arxiv.org/abs/2508.13174
-  code: https://github.com/LeoDingggg/AlphaEval
+  code: https://github.com/dhj74/AlphaEval
   code_note: null
   affiliation: 纽约市立大学巴鲁克学院、北京大学、哈佛大学、Zhengren Research
   problems:
@@ -1107,11 +1154,11 @@ papers:
   - redundancy
   - objective-gap
   setup:
-    markets: A 股（Qlib）、S&P 500
+    markets: A 股（Qlib）、S&P500
     freq: 日频
     test: A 股 2021-01-01 至 2024-12-31；S&P 500 2017-01-01 至 2020-12-31
     label: ΔT 日远期收益（未指定时 ΔT=1，即次日收益）
-    cost: null
+    cost: 图 2 的组合未说明是否扣费
   routes:
   - pool-combination
   - benchmark
@@ -1122,7 +1169,7 @@ papers:
   card: notes/cards/2025_AlphaEval.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: factorbench-2026
   short: FactorBench
   title: 'FactorBench: A Portfolio-Aware Benchmark for Automated Factor Mining'
@@ -1157,7 +1204,7 @@ papers:
   card: notes/cards/2026_FactorBench.md
   deep: notes/deep/2026_FactorBench.md
   added: '2026-11-03'
-  checked: '2026-11-05'
+  checked: '2026-12-30'
 - id: auditing-llm-alpha-2026
   short: Auditing LLM Alpha-Factor Mining
   title: 'Auditing LLM Alpha-Factor Mining: Metric Provenance and Full-Cohort Reanalysis'
@@ -1179,7 +1226,7 @@ papers:
     freq: 日频
     test: 2024 至 2025
     label: 5 日收益（复权收盘价 5 日变化）
-    cost: null
+    cost: 被审计记录的费用口径未明确
   routes:
   - auditing
   tags:
@@ -1189,7 +1236,7 @@ papers:
   card: notes/cards/2026_AuditingLLMAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: qbx-2026
   short: QBX
   title: 'QBX: A Compiler for Well-Formed, Auditable Alpha Programs'
@@ -1197,6 +1244,7 @@ papers:
   first_public: 2026-10
   versions: arXiv v1 2026-10
   venue: ICAIF 2026
+  doi: 10.1145/3858063.3858768
   arxiv: '2610.41689'
   url: https://arxiv.org/abs/2610.41689
   code: null
@@ -1215,8 +1263,8 @@ papers:
     markets: CSI500（主）、CSI300；机制实验用 AAPL
     freq: 日频（面板）；1 小时（AAPL 机制实验）
     test: 2022-07 起（扩展数据至 2026-05）
-    label: 20 日远期收益
-    cost: null
+    label: 实测为 20 日远期收益，提示词写次日收益
+    cost: 不适用，主评价为预测相关性
   routes:
   - formulaic
   - auditing
@@ -1228,7 +1276,7 @@ papers:
   card: notes/cards/2026_QBX.md
   deep: notes/deep/2026_QBX.md
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: look-ahead-bench-2026
   short: Look-Ahead-Bench
   title: 'Look-Ahead-Bench: a Standardized Benchmark of Look-ahead Bias in Point-in-Time LLMs for Finance'
@@ -1249,7 +1297,7 @@ papers:
     freq: 日频（月度调仓）
     test: 第一期 2021-04-01 至 2021-09-30；第二期 2024-07-01 至 2024-12-31
     label: 五只股票的目标权重（组合收益），持有 1 个月
-    cost: null
+    cost: 组合回测未说明是否扣费
   routes:
   - benchmark
   - adjacent
@@ -1260,7 +1308,7 @@ papers:
   card: notes/cards/2026_Look-Ahead-Bench.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphapareto-2026
   short: AlphaPareto
   title: 'AlphaPareto: Formulaic Alpha Discovery with LLM-Guided Multi-Objective Reinforcement Learning'
@@ -1279,25 +1327,26 @@ papers:
   - redundancy
   also: []
   setup:
-    markets: CSI300、CSI800、全市场（附录另测 S&P 500）
+    markets: CSI300、CSI800、全市场（附录另测 S&P500）
     freq: 日频
     test: 2024-07-01 至 2025-06-30
     label: 20 日收益
     cost: 单边 15 bp、最低 5 元（全市场月度调仓回测）
   routes:
   - formulaic
+  - pool-combination
   tags:
   - rl
   - ppo
   - rpn
   - llm
-  - pool-reward
+  - pool-score
   - multi-objective
   status: card
   card: notes/cards/2026_AlphaPareto.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphapadi-2026
   short: AlphaPADI
   title: 'AlphaPADI: Formulaic Alpha Discovery via Pool-Aware Hierarchical Discrete Diffusion'
@@ -1324,16 +1373,17 @@ papers:
     cost: 买入 0.05%（c_buy=0.0005）、卖出 0.15%（c_sell=0.0015）
   routes:
   - formulaic
+  - pool-combination
   tags:
   - diffusion
   - rpn
-  - pool-reward
+  - pool-score
   - preference-optimization
   status: deep-read
   card: notes/cards/2026_AlphaPADI.md
   deep: notes/deep/2026_AlphaPADI.md
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphapilot-2026
   short: AlphaPilot
   title: 'AlphaPilot: Multi-Turn Tool-Using LLM Agents for Adaptive Alpha Mining with Reinforcement Learning'
@@ -1363,17 +1413,18 @@ papers:
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - rft
   - grpo
-  - pool-reward
+  - pool-score
   - memory
   status: card
   card: notes/cards/2026_AlphaPilot.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaschema-2026
   short: AlphaSchema
   title: 'AlphaSchema: Exploring the Space of Trading Semantics for LLM-Based Alpha Mining'
@@ -1401,6 +1452,7 @@ papers:
     cost: 买入 0.05%、卖出 0.15%，单笔最低 5，次日开盘成交，开启涨跌停过滤
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - surrogate-model
@@ -1408,7 +1460,7 @@ papers:
   card: notes/cards/2026_AlphaSchema.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: maple-2026
   short: MAPLE
   title: 'MAPLE: Efficient and Diverse Multi-Alpha Generation for Portfolio Construction'
@@ -1426,7 +1478,7 @@ papers:
   also:
   - objective-gap
   setup:
-    markets: CSI300、CSI500、NI225、SP500
+    markets: CSI300、CSI500、NI225、S&P500（SP500）
     freq: 日频
     test: 2021 至 2024
     label: 5 日收益
@@ -1440,7 +1492,7 @@ papers:
   card: notes/cards/2026_MAPLE.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphadiverse-2026
   short: AlphaDiverse
   title: 'AlphaDiverse: Post-Training Local Quantitative Research Agents for Diverse Exploration in Alpha Factor Mining'
@@ -1451,7 +1503,7 @@ papers:
   arxiv: '2609.29014'
   url: https://arxiv.org/abs/2609.29014
   code: null
-  code_note: 论文未给出代码
+  code_note: '[FtShare-Lab/AlphaDiverse](https://github.com/FtShare-Lab/AlphaDiverse) 为同题项目；尚未确认是否由论文作者发布'
   affiliation: 同济大学、Shanghai Non-convex Intelligent Technology
   problems:
   - learning-signal
@@ -1469,6 +1521,7 @@ papers:
     cost: 回测收益不扣交易成本（毛收益）
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - multi-agent
@@ -1479,7 +1532,7 @@ papers:
   card: notes/cards/2026_AlphaDiverse.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaledger-2026
   short: AlphaLedger
   title: 'AlphaLedger: Portfolio-Grounded On-Policy Distillation for Regime-Aware Alpha Mining'
@@ -1508,16 +1561,16 @@ papers:
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - distillation
-  - pool-reward
   - dynamic-combination
   status: card
   card: notes/cards/2026_AlphaLedger.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: evoquantlab-2026
   short: EvoQuantLab
   title: 'EvoQuantLab: Training-Free Dual-Loop Evolution for Auditable Quantitative Research'
@@ -1540,7 +1593,7 @@ papers:
   - expressiveness
   - reproducibility
   setup:
-    markets: CSI500、S&P 500、Crypto（数字资产）
+    markets: CSI500、S&P500、Crypto（数字资产）
     freq: 日频（权益）；小时频（Crypto）
     test: CSI500 2026-05-06 至 2026-08-17；S&P500 2026-05-01 至 2026-08-14；Crypto 2026-04-01 至 2026-06-09
     label: 次日截面收益（Crypto 为下一小时截面收益）
@@ -1548,6 +1601,7 @@ papers:
   routes:
   - formulaic
   - llm-agent
+  - pool-combination
   tags:
   - llm
   - genetic-programming
@@ -1558,7 +1612,7 @@ papers:
   card: notes/cards/2026_EvoQuantLab.md
   deep: notes/deep/2026_EvoQuantLab.md
   added: '2026-11-03'
-  checked: '2026-11-05'
+  checked: '2026-12-30'
 - id: lineageevo-2026
   short: LineageEvo
   title: Lineage-Aware Search Control for LLM-Based Evolutionary Factor Mining
@@ -1581,7 +1635,7 @@ papers:
     freq: 日频
     test: 2022-05-01 至 2026-04-30
     label: Ref($close,-2)/Ref($close,-1)-1（次一交易日收益）
-    cost: 买入 0.15%、卖出 0.25%，单笔最低 5（Qlib 默认）
+    cost: 买入 0.15%、卖出 0.25%，单笔最低 5
   routes:
   - llm-formula
   tags:
@@ -1593,7 +1647,7 @@ papers:
   card: notes/cards/2026_LineageEvo.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: warmstartgp-2024
   short: Warm Start GP
   title: Alpha Mining and Enhancing via Warm Start Genetic Programming for Quantitative Investment
@@ -1617,7 +1671,7 @@ papers:
     markets: 中国 A 股全市场
     freq: 日频
     test: 2022-01 至 2024-10（因子层）；组合层 2023-01 至 2024-10
-    label: 5 日 VWAP 累计收益
+    label: 5 日 VWAP 收益，VWAP[t+6]/VWAP[t+1]−1
     cost: 0.6‰
   routes:
   - formulaic
@@ -1628,7 +1682,7 @@ papers:
   card: notes/cards/2024_WarmStartGP.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: autoscientist-quant-2026
   short: AutoScientist-Quant
   title: 'AutoScientist-Quant: Self-Evolving Coding Agents for Automatic Research in Quantitative Investment'
@@ -1636,6 +1690,7 @@ papers:
   first_public: 2026-08
   versions: arXiv v1 2026-08；v2 2026-09
   venue: null
+  ssrn_doi: 10.2139/ssrn.7300218
   arxiv: '2608.28632'
   url: https://arxiv.org/abs/2608.28632
   code: null
@@ -1653,11 +1708,12 @@ papers:
     markets: CSI300、CSI500、CSI800、CSI1000、S&P500、NASDAQ100
     freq: 日频
     test: 2023-06 至 2026-05
-    label: null
-    cost: null
+    label: 未来收益，期限未明确。持有得分前 50 只，每日最多替换 5 只
+    cost: 日频策略已扣费，费率未明确。A 股报告超额收益，美股报告绝对收益（第 3.2 节）
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - code-evolution
@@ -1668,7 +1724,7 @@ papers:
   card: notes/cards/2026_AutoScientist-Quant.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: x-alpha-2026
   short: X-Alpha
   title: 'X-Alpha: An AI Quant Researcher with Memory-Driven Self-Evolution'
@@ -1698,6 +1754,7 @@ papers:
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - memory
@@ -1708,7 +1765,7 @@ papers:
   card: notes/cards/2026_X-Alpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpharlm-2026
   short: AlphaRLM
   title: 'AlphaRLM: Aligning Language Models for Literature-Grounded Symbolic Factor Discovery'
@@ -1719,7 +1776,7 @@ papers:
   arxiv: '2610.14959'
   url: https://arxiv.org/abs/2610.14959
   code: null
-  code_note: 论文未给出代码
+  code_note: '[adminblackjack/AlphaRLM](https://github.com/adminblackjack/AlphaRLM) 为参考实现，未含论文语料、行情和模型权重；尚未确认是否由论文作者发布'
   affiliation: 哈尔滨工业大学、中国科学技术大学、独立研究者
   problems:
   - search-space
@@ -1729,10 +1786,10 @@ papers:
   - leakage
   - objective-gap
   setup:
-    markets: CSI300、CSI1000、S&P 500
+    markets: CSI300、CSI1000、S&P500
     freq: 日频
     test: 2021-01-01 至 2024-12-30
-    label: 次日收益
+    label: 次日可交易收益，下游按截面秩归一化（第 4.1 节、附录 F）
     cost: 开仓 0.05%、平仓 0.15%，最低 5 元
   routes:
   - formulaic
@@ -1747,7 +1804,7 @@ papers:
   card: notes/cards/2026_AlphaRLM.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: agonalpha-2026
   short: AgonAlpha
   title: 'AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search'
@@ -1758,7 +1815,7 @@ papers:
   arxiv: '2608.11250'
   url: https://arxiv.org/abs/2608.11250
   code: null
-  code_note: 论文未给出代码；全部性能结论基于商业平台私有评测，无法独立复核
+  code_note: '[AutoResearch-Factory/AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha) 为同题框架，论文商业平台的私有评测仍无法独立复核；尚未确认是否由论文作者发布'
   affiliation: 香港中文大学物理系、马里兰大学数学系与计算机科学系
   problems:
   - eval-cost
@@ -1772,10 +1829,11 @@ papers:
     freq: 日频
     test: 2019-01-01 至 2023-12-31（平台评测窗口，全部提交进入样本外跟踪）
     label: 平台综合评价分对应的截面 alpha 收益（论文未给收益公式与持有期）
-    cost: null
+    cost: 平台评分未明确费用口径
   routes:
   - llm-agent
   - auditing
+  - llm-formula
   tags:
   - llm
   - multi-agent
@@ -1785,7 +1843,7 @@ papers:
   card: notes/cards/2026_AgonAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: treevo-2025
   short: TreEvo
   title: 'From Flat to Hierarchical: Evolving Tree-structured Thoughts for Fine-grained Alpha Mining'
@@ -1805,11 +1863,11 @@ papers:
   - redundancy
   - expressiveness
   setup:
-    markets: CSI300、CSI500、SPX、NDX
+    markets: CSI300、CSI500、S&P500（SPX）、NDX
     freq: 日频
     test: 2021-01-01 至 2024-01-01
     label: 5 日收益
-    cost: null
+    cost: 累计收益未说明是否扣费
   routes:
   - llm-formula
   tags:
@@ -1820,7 +1878,7 @@ papers:
   card: notes/cards/2025_TreEvo.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: goant-2026
   short: GoAnt
   title: 'GoAnt: Quality-Diversity Multi-Agent Search for Alpha Factor Discovery in Market Microstructure Data'
@@ -1858,11 +1916,12 @@ papers:
   - distillation
   - high-frequency
   - factor-screening
+  - llm
   status: card
   card: notes/cards/2026_GoAnt.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: det-maso-2026
   short: Det-MASO
   title: 'Det-MASO: Diversity-Regularized Multi-Agent Sequential Optimization for Factor Generation'
@@ -1870,10 +1929,11 @@ papers:
   first_public: 2026-10
   versions: arXiv v1 2026-10
   venue: null
+  ssrn_doi: 10.2139/ssrn.6833493
   arxiv: '2610.34936'
   url: https://arxiv.org/abs/2610.34936
   code: null
-  code_note: 论文未给出代码
+  code_note: 论文未给出官方代码。[第三方复现](https://github.com/qualitytoast/multi-net-stock-analyzer/blob/b92a809701515ce890bc9c58209df2f4ba7a224b/README.md) 以 CSI300 为对象，复现者报告未达到论文数值
   affiliation: 南方科技大学统计与数据科学系、计算机科学与工程系，广东省类脑智能计算重点实验室
   problems:
   - redundancy
@@ -1886,7 +1946,7 @@ papers:
     freq: 日频
     test: 2024-03-01 至 2026-03-01
     label: 20 个交易日远期收益
-    cost: null
+    cost: 毛收益，未扣交易成本
   routes:
   - neural
   tags:
@@ -1896,7 +1956,7 @@ papers:
   card: notes/cards/2026_Det-MASO.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphag-opd-2026
   short: AlphaG-OPD
   title: 'AlphaG-OPD: Reliability-Gated Sibling Counterfactuals for On-Policy Distillation in Symbolic Alpha Factor Discovery'
@@ -1915,11 +1975,11 @@ papers:
   also:
   - redundancy
   setup:
-    markets: CSI300、CSI500、CSI1000、S&P 500
+    markets: CSI300、CSI500、CSI1000、S&P500
     freq: 日频
     test: 中国 2022 至 2024；S&P 500 2018 至 2020
     label: 20 个交易日远期收益 Ref(close,-20)/close-1
-    cost: null
+    cost: 组合回测未说明是否扣费
   routes:
   - formulaic
   tags:
@@ -1929,7 +1989,7 @@ papers:
   card: notes/cards/2026_AlphaG-OPD.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alpharjm-2026
   short: AlphaRJM
   title: 'AlphaRJM: Reward-Jump Memory for Stochastic Return-Guided Alpha Discovery'
@@ -1951,18 +2011,20 @@ papers:
     freq: 日频
     test: 2022-01-01 至 2024-12-31
     label: 20 日收益（h=20；另有 h=42 长周期）
-    cost: null
+    cost: 累计净值未扣费（附录 D.2）
   routes:
   - formulaic
+  - pool-combination
   tags:
   - rl
   - distributional-rl
   - memory
+  - pool-reward
   status: card
   card: notes/cards/2026_AlphaRJM.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: dsr-2019
   short: DSR
   title: 'Deep symbolic regression: Recovering mathematical expressions from data via risk-seeking policy gradients'
@@ -1972,7 +2034,7 @@ papers:
   venue: ICLR 2021
   arxiv: '1912.04871'
   url: https://arxiv.org/abs/1912.04871
-  code: https://github.com/brendenpetersen/deep-symbolic-regression
+  code: https://github.com/dso-org/deep-symbolic-optimization
   code_note: null
   affiliation: Lawrence Livermore National Laboratory
   problems:
@@ -1981,10 +2043,10 @@ papers:
   - search-space
   setup:
     markets: 非金融：Nguyen 符号回归基准（12 个表达式）
-    freq: null
-    test: null
+    freq: 不适用
+    test: 各任务用测试集评价训练选出的表达式，另以符号等价判定是否恢复真式
     label: 拟合输入 X 到标量 y 的映射（符号回归，无金融标签）
-    cost: null
+    cost: 不适用，符号回归
   routes:
   - adjacent
   tags:
@@ -1995,7 +2057,7 @@ papers:
   card: notes/cards/2019_DSR.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: gflownet-2021
   short: GFlowNet
   title: Flow Network based Generative Models for Non-Iterative Diverse Candidate Generation
@@ -2005,7 +2067,7 @@ papers:
   venue: NeurIPS 2021
   arxiv: '2106.04399'
   url: https://arxiv.org/abs/2106.04399
-  code: https://github.com/bengioe/gflownet
+  code: https://github.com/GFNOrg/gflownet
   code_note: null
   affiliation: Mila、McGill University、Université de Montréal、DeepMind、Microsoft
   problems:
@@ -2015,10 +2077,10 @@ papers:
   - learning-signal
   setup:
     markets: 非金融：超网格合成任务、分子生成
-    freq: null
-    test: null
+    freq: 不适用
+    test: 超网格上比较经验分布误差，生成任务比较高奖励样本的多样性
     label: 超网格任务为给定奖励函数的成比例采样；分子任务为预训练代理模型预测的结合能
-    cost: null
+    cost: 不适用，超网格与分子生成
   routes:
   - adjacent
   tags:
@@ -2027,7 +2089,7 @@ papers:
   card: notes/cards/2021_GFlowNet.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: trajectory-balance-2022
   short: Trajectory Balance
   title: 'Trajectory balance: Improved credit assignment in GFlowNets'
@@ -2035,6 +2097,7 @@ papers:
   first_public: 2022-01
   versions: arXiv v1 2022-01；v4 2026-08
   venue: NeurIPS 2022
+  doi: 10.52202/068431-0431
   arxiv: '2201.13259'
   url: https://arxiv.org/abs/2201.13259
   code: https://github.com/GFNOrg/gflownet/tree/trajectory_balance
@@ -2045,11 +2108,11 @@ papers:
   also:
   - redundancy
   setup:
-    markets: null
-    freq: null
-    test: null
-    label: null
-    cost: null
+    markets: 非金融：超网格、分子和序列生成
+    freq: 不适用
+    test: 网格分布误差、留出样本上的拟合以及高奖励样本的多样性
+    label: 目标采样概率与终点奖励成正比
+    cost: 不适用，分布学习
   routes:
   - adjacent
   tags:
@@ -2058,7 +2121,7 @@ papers:
   card: notes/cards/2022_TrajectoryBalance.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: deepmind-alphaevolve-2025
   short: DeepMind AlphaEvolve
   title: 'AlphaEvolve: A coding agent for scientific and algorithmic discovery'
@@ -2068,8 +2131,9 @@ papers:
   venue: null
   arxiv: '2506.13131'
   url: https://arxiv.org/abs/2506.13131
-  code: null
-  code_note: 论文未给出系统代码，仅给出数学结果的 Colab
+  code: https://github.com/google-deepmind/alphaevolve
+  code_kind: 最小实现
+  code_note: 作者提供本地评价的最小实现，未确认与论文实验系统等同
   affiliation: Google DeepMind
   problems:
   - search-space
@@ -2082,7 +2146,7 @@ papers:
     freq: 不适用
     test: 不适用
     label: 不适用（目标为算法正确性与指标改进，如矩阵乘法的秩、内核加速比）
-    cost: null
+    cost: 不适用，算法发现
   routes:
   - adjacent
   tags:
@@ -2094,7 +2158,7 @@ papers:
   card: notes/cards/2025_DeepMind-AlphaEvolve.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: gigpo-2025
   short: GiGPO
   title: Group-in-Group Policy Optimization for LLM Agent Training
@@ -2112,10 +2176,10 @@ papers:
   also: []
   setup:
     markets: 非金融：ALFWorld、WebShop、搜索增强问答（NQ、TriviaQA、PopQA、HotpotQA 等）
-    freq: null
-    test: null
+    freq: 不适用
+    test: 交互任务报告 3 个种子均值。问答用 NQ 和 HotpotQA 训练，覆盖 7 个数据集（表 1–2）
     label: 任务完成与否（ALFWorld、WebShop 成功率）与问答正确率
-    cost: null
+    cost: 不适用，智能体与问答任务
   routes:
   - adjacent
   tags:
@@ -2125,7 +2189,7 @@ papers:
   card: notes/cards/2025_GiGPO.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: tree-grpo-2025
   short: Tree-GRPO
   title: Tree Search for LLM Agent Reinforcement Learning
@@ -2147,7 +2211,7 @@ papers:
     freq: 不适用
     test: 不适用
     label: 不适用（答案精确匹配 EM；网页智能体用 F1）
-    cost: null
+    cost: 不适用，推理与网页任务
   routes:
   - adjacent
   tags:
@@ -2157,18 +2221,18 @@ papers:
   card: notes/cards/2025_Tree-GRPO.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphamemo-2026
   short: AlphaMemo
   title: 'AlphaMemo: Structured Search-Process Memory for Self-Evolving Alpha Mining Agents'
   summary: 以父子 AST 差异为编辑单元、按父因子质量分桶校正残差信用，并加置信门与否决记忆的 LLM 因子挖掘智能体。
-  first_public: 2026-06
-  versions: arXiv v1 2026-06；v2 2026-10
+  first_public: 2026-05
+  versions: arXiv v1 2026-05；v2 2026-10
   venue: null
   arxiv: '2606.20625'
   url: https://arxiv.org/abs/2606.20625
-  code: https://github.com/jarrettyu/sspm
-  code_note: null
+  code: https://github.com/jarrettyu/alphamemo
+  code_note: 论文摘要中的 sspm 地址已失效，现仓库注明为该文官方实现
   affiliation: 悉尼大学、京东、爱丁堡大学
   problems:
   - learning-signal
@@ -2181,9 +2245,10 @@ papers:
     freq: 日频
     test: 2022-01 至 2025-12-26（验证 2021）
     label: 20 日远期收益
-    cost: null
+    cost: 毛收益，未扣交易成本
   routes:
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - memory
@@ -2191,18 +2256,19 @@ papers:
   card: notes/cards/2026_AlphaMemo.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: agentic-factor-investing-2026
   short: AgenticFactorInvesting
-  title: 'Beyond Prompting: Autonomous Factor Investing via Agentic AI'
+  title: 'Beyond Prompting: An Autonomous Framework for Systematic Factor Investing via Agentic AI'
   summary: 智能体闭环提出经济假设、生成公式并按固定闸门准入，再以线性与 LightGBM 聚合构建多空组合。
   first_public: 2026-03
   versions: arXiv v1 2026-03；v2 2026-04
   venue: null
+  ssrn_doi: 10.2139/ssrn.6416881
   arxiv: '2603.14288'
   url: https://arxiv.org/abs/2603.14288
   code: null
-  code_note: 无公开代码仓库，仅项目主页；数据需向作者索取
+  code_note: 未确认官方代码仓库，论文另列项目主页；数据需向作者索取
   affiliation: 北京大学光华管理学院、香港科技大学
   problems:
   - overfitting
@@ -2213,12 +2279,13 @@ papers:
   setup:
     markets: 美股 CRSP（NYSE/AMEX/NASDAQ 普通股）
     freq: 日频
-    test: 2021-01 至 2024-12（晋升仅用 2020-12 前）
+    test: 2021-01 至 2024-12（测试期冻结因子库）
     label: 次日收益
     cost: 单边 3 bps
   routes:
   - llm-agent
   - pool-combination
+  - llm-formula
   tags:
   - llm
   - portfolio
@@ -2226,17 +2293,19 @@ papers:
   card: notes/cards/2026_AgenticFactorInvesting.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: publication-bias-2022
   short: Publication Bias
   title: Publication Bias in Asset Pricing Research
   summary: 综述资产定价研究的发表偏差：四条元研究事实、经验贝叶斯收缩与 FDR 校正，并澄清样本外衰减等常见误读。
   first_public: 2022-09
   versions: arXiv v1 2022-09；v3 2023-09
-  venue: null
+  venue: Oxford Research Encyclopedia of Economics and Finance 2023
+  doi: 10.1093/acrefore/9780190625979.013.888
   arxiv: '2209.13623'
   url: https://arxiv.org/abs/2209.13623
   code: https://github.com/chenandrewy/PBR
+  code_kind: 复现实验
   code_note: 复现本文结果的代码；配套数据见 openassetpricing.com
   affiliation: 美联储理事会、科隆大学
   problems:
@@ -2248,8 +2317,8 @@ papers:
     markets: 美股（207 个截面预测因子）
     freq: 月频
     test: 无统一样本外；另报告样本结束后 1–3 年与 10 年
-    label: null
-    cost: null
+    label: 按各原论文构造的多空组合原始收益及其均值的 t 统计量
+    cost: 不适用，发表选择与效应估计
   routes:
   - adjacent
   tags:
@@ -2259,14 +2328,15 @@ papers:
   card: notes/cards/2022_PublicationBias.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: sequential-cauchy-2023
   short: Sequential Cauchy
   title: Sequential Cauchy Combination Test for Multiple Testing Problems with Financial Applications
-  summary: 把全局 Cauchy 组合检验递归施于升序 p 值的后缀，实现强 FWER 控制并能指认个体显著项的多重检验程序。
+  summary: 对按 p 值排序的假设逐步做 Cauchy 组合检验，在分布假设下给出小显著性水平下的渐近强 FWER 保证。
   first_public: 2023-03
-  versions: arXiv v1 2023-03；v2 2023-06
-  venue: null
+  versions: arXiv v1 2023-03；v2 2023-06；期刊版题名为 A Stepwise Cauchy Combination Test for Multiple Testing Problems with Financial Applications
+  venue: Journal of Financial Econometrics 2025
+  doi: 10.1093/jjfinec/nbaf020
   arxiv: '2303.13406'
   url: https://arxiv.org/abs/2303.13406
   code: null
@@ -2278,11 +2348,11 @@ papers:
   - redundancy
   - reproducibility
   setup:
-    markets: 美股（Kenneth French 100 个组合）；另 Nasdaq 与 S&P500 ETF 高频
+    markets: 美股三组各 100 个组合，另有 IXIC 与 SPY 高频样本（按 v2 第 4.2 节标记）
     freq: 月频；另 1 分钟
-    test: 1963-07 至 2022-11 滚动窗口
-    label: null
-    cost: null
+    test: 1963-07 至 2022-11 按 240 个月滚动，另有 1996–2020 年高频日内检验
+    label: 组合定价截距与高频漂变爆发检验，无统一远期收益标签
+    cost: 不适用，多重检验
   routes:
   - adjacent
   tags:
@@ -2291,18 +2361,18 @@ papers:
   card: notes/cards/2023_SequentialCauchy.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: cosmosalpha-2026
   short: CosmosAlpha
   title: 'CosmosAlpha: Multi-Relational Graph Search with Pareto-Guided Exploration for LLM-Driven Alpha Mining'
   summary: 把已评价因子组织成生成、结构、相关三类边的图，按 Pareto 前沿选父并引导 LLM 改写公式。
   first_public: 2026-11
-  versions: arXiv v1 2026-11
+  versions: arXiv v1 2026-11；v2 2026-11
   venue: null
   arxiv: '2611.04555'
   url: https://arxiv.org/abs/2611.04555
   code: https://github.com/wzhmtldswz/CosmosAlpha
-  code_note: 论文声明将发布带代码版本、提示词与运行配置的产物，PDF 未说明是否已就绪
+  code_note: 代码仓库已公开，论文实验对应的固定提交未确认
   affiliation: 中国科学院大学人工智能与量化金融实验室、上海交通大学物理与天文学院、国科大杭州高等研究院
   problems:
   - search-space
@@ -2315,7 +2385,7 @@ papers:
     freq: 日频
     test: 2021-01-01 至 2025-12-31
     label: 次一交易日收盘对收盘收益
-    cost: null
+    cost: 主表扣费前；v2 表 32 另测 CSI300 单边 0、5、10、20 bp
   routes:
   - formulaic
   - llm-formula
@@ -2328,7 +2398,7 @@ papers:
   card: notes/cards/2026_CosmosAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: prism-vq-2026
   short: PRISM-VQ
   title: 'Vector-Quantized Discrete Latent Factors Meet Financial Priors: Dynamic Cross-Sectional Stock Ranking Prediction for Portfolio Construction'
@@ -2336,6 +2406,7 @@ papers:
   first_public: 2026-05
   versions: arXiv v1 2026-05
   venue: IJCAI 2026
+  doi: 10.24963/ijcai.2026/492
   arxiv: '2605.13407'
   url: https://arxiv.org/abs/2605.13407
   code: https://github.com/finxlab/PRISM-VQ
@@ -2363,7 +2434,7 @@ papers:
   card: notes/cards/2026_PRISM-VQ.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: marketsenseai-2026
   short: MarketSenseAI
   title: Signal or Noise in Multi-Agent LLM-based Stock Recommendations?
@@ -2371,6 +2442,7 @@ papers:
   first_public: 2026-04
   versions: arXiv v1 2026-04
   venue: null
+  ssrn_doi: 10.2139/ssrn.6607760
   arxiv: '2604.17327'
   url: https://arxiv.org/abs/2604.17327
   code: null
@@ -2386,7 +2458,7 @@ papers:
     freq: 日频数据、月度观察与调仓
     test: S&P500：2024-09 至 2026-03；S&P100：2023-05 至 2026-03
     label: 一个月买入持有收益
-    cost: null
+    cost: 毛收益，未扣交易成本
   routes:
   - benchmark
   - adjacent
@@ -2399,14 +2471,15 @@ papers:
   card: notes/cards/2026_MarketSenseAI.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphaseek-2026
   short: AlphaSeek
   title: 'AlphaSeek: Trajectory-Level Self-Iterative Factor Mining Framework for Multi-Source Financial Data'
   summary: LLM 以研究轨迹为单位演化公式因子：方向自动生成、AST 去冗余，并在组合层自迭代。
-  first_public: 2026-08
-  versions: arXiv v1 2026-08
-  venue: null
+  first_public: 2026-07
+  versions: ICIC 2026 论文集 2026-07；arXiv v1 2026-08
+  venue: ICIC 2026
+  doi: 10.1007/978-981-92-3400-4_22
   arxiv: '2608.13913'
   url: https://arxiv.org/abs/2608.13913
   code: null
@@ -2425,10 +2498,11 @@ papers:
     freq: 日频
     test: 2022-01-01 至 2025-12-26
     label: 次一交易日收益
-    cost: null
+    cost: 未明确交易费用
   routes:
   - formulaic
   - llm-formula
+  - pool-combination
   tags:
   - llm
   - multi-agent
@@ -2439,7 +2513,7 @@ papers:
   card: notes/cards/2026_AlphaSeek.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: alphalogics-2026
   short: AlphaLogics
   title: 'AlphaLogics: A Market Logic-Driven Multi-Agent System for Scalable and Interpretable Alpha Factor Generation'
@@ -2458,13 +2532,12 @@ papers:
   also:
   - eval-cost
   - leakage
-  - decay
   - reproducibility
   setup:
     markets: CSI500、S&P500
     freq: 日频
     test: 2021-01 至 2024-12
-    label: 次一交易日收益
+    label: IC 按次期收益算截面 Spearman 相关，LightGBM 训练标签未单列
     cost: CSI500 买 0.0005、卖 0.0015；S&P500 仅卖 0.0005
   routes:
   - llm-formula
@@ -2477,18 +2550,19 @@ papers:
   card: notes/cards/2026_AlphaLogics.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: text-to-alpha-2025
   short: TextToAlpha
   title: 'From Text to Alpha: Can LLMs Track Evolving Signals in Corporate Disclosures?'
   summary: LLM 抽取电话会指标、嵌入比对跨期变化，构成可解释的文本因子打分函数。
   first_public: 2025-10
   versions: arXiv v1 2025-10；v5 2026-03
-  venue: null
+  venue: EMNLP 2026（Industry Track）
+  doi: 10.18653/2026.emnlp-industry.174
   arxiv: '2510.03195'
   url: https://arxiv.org/abs/2510.03195
-  code: null
-  code_note: 正文称代码见 GitHub，超链接实际指向匿名仓库，匿名期后可能失效
+  code: https://github.com/JiH00nKw0n/Evolving-Signals-in-Corporate-Disclosures
+  code_note: 链接据 [EMNLP 正式版第 4 页](https://aclanthology.org/2026.emnlp-industry.174.pdf#page=4)，arXiv v5 指向匿名仓库
   affiliation: LinqAlpha、MIT、得克萨斯大学奥斯汀分校、佛罗里达大学等
   problems:
   - expressiveness
@@ -2498,7 +2572,7 @@ papers:
     freq: 季度披露 × 月度收益
     test: 2010-01 至 2024-12（全样本，无样本外切分）
     label: 次月股票收益
-    cost: null
+    cost: 多空组合未说明是否扣费
   routes:
   - data-space
   tags:
@@ -2508,7 +2582,7 @@ papers:
   card: notes/cards/2025_TextToAlpha.md
   deep: null
   added: '2026-11-03'
-  checked: '2026-11-03'
+  checked: '2026-12-30'
 - id: cavb-2025
   short: CAVB
   title: Asset Pricing with Contrastive Adversarial Variational Bayes
@@ -2516,6 +2590,7 @@ papers:
   first_public: '2025'
   versions: IJCAI 2025 正式论文集 pp. 7572-7579；在线补充材料另见 SSRN 5263270
   venue: IJCAI 2025（Main Track）
+  doi: 10.24963/ijcai.2025/842
   arxiv: null
   url: https://www.ijcai.org/proceedings/2025/842
   code: null
@@ -2541,4 +2616,1116 @@ papers:
   card: notes/cards/2025_CAVB.md
   deep: null
   added: '2026-11-05'
-  checked: '2026-11-05'
+  checked: '2026-12-30'
+- id: anchor-audit-2026
+  short: Anchor Audit
+  title: 'Adjustment-Anchor Dependence in Formulaic Alpha Languages: A Certified Grammar and a Re-Anchoring Audit'
+  summary: 用类型规则检查公式对复权基准日是否不变，再固定因子池重设基准日，测量评价差异。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11；v2 2026-11
+  venue: null
+  arxiv: '2611.07751'
+  url: https://arxiv.org/abs/2611.07751
+  code: null
+  code_note: 论文列出的 `xiangxinyue/anchor-invariant-alpha` 无法公开访问，未确认其他官方地址
+  affiliation: 香港中文大学、密歇根大学安娜堡分校、约克大学
+  problems:
+  - leakage
+  - reproducibility
+  also: []
+  setup:
+    markets: CSI300、CSI500，另用 S&P500 审计复权漂移
+    freq: 日频
+    test: 四个开发折（2015–2016、2017–2018、2019–2020、2021），2022–2024 和 2025–2026 为回顾窗口
+    label: 收盘到收盘的未来 20 日收益，截止日前剔除跨界标签
+    cost: 主审计比较 IC，附录 S20 多头回测买入 5 bp、卖出 15 bp，另测零费率和双倍费率
+  routes:
+  - auditing
+  - formulaic
+  tags:
+  - auditing
+  - grammar
+  status: deep-read
+  card: notes/cards/2026_AnchorAudit.md
+  deep: notes/deep/2026_AnchorAudit.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: stockaskill-2026
+  short: StockASkill
+  title: 'StockASkill: A Local-First AgentSkill for Intelligent Stock Selection'
+  summary: 将 7+1 因子打分与约束优化、整手交易及本地截面筛选结合。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.09528'
+  url: https://arxiv.org/abs/2611.09528
+  code: https://github.com/axjing/stockaskill
+  code_note: null
+  affiliation: 独立研究团队（Independent Researcher Team）
+  problems:
+  - objective-gap
+  also:
+  - eval-cost
+  setup:
+    markets: 沪深 300 与中证 500 历史成分股，速度测试覆盖 5,421 只 A 股
+    freq: 日频，每 21 个交易日调仓
+    test: 2018-01 至 2024-10
+    label: 组合收益与回撤，RankIC 对应的收益期限未明确
+    cost: 往返 15 bp，含印花税 5 bp、佣金 2.5 bp、滑点 7.5 bp
+  routes:
+  - pool-combination
+  tags:
+  - factor-screening
+  - portfolio
+  status: card
+  card: notes/cards/2026_StockASkill.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: boolean-factor-portfolios-2026
+  short: Boolean Factor Portfolios
+  title: 'The Logic of Factor Portfolios: Boolean Rules, Interactions, and Trading Costs'
+  summary: 把阈值持仓规则写成布尔函数，用 Walsh 分解拆出单信号和交互暴露并考察换手成本。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.09834'
+  url: https://arxiv.org/abs/2611.09834
+  code: null
+  code_note: null
+  affiliation: 得克萨斯理工大学数学与统计系、约翰斯·霍普金斯大学凯瑞商学院
+  problems:
+  - expressiveness
+  - objective-gap
+  also: []
+  setup:
+    markets: 美国非金融普通股（NYSE、AMEX、NASDAQ）
+    freq: 月频
+    test: 1973–2004 年估计权重，2005–2024 年样本外评价，单组合成本分析覆盖 1995–2024 年
+    label: 下一月股票收益
+    cost: 按个股当月报价相对半价差中位数对每笔买卖计费
+  routes:
+  - pool-combination
+  - formulaic
+  tags:
+  - portfolio
+  status: card
+  card: notes/cards/2026_BooleanFactorPortfolios.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: global-seasonality-2026
+  short: Global Seasonality
+  title: Global Seasonality Factor Investing
+  summary: 按期货市场拟合非线性季节信号，滚动比较不同周期的换手与扣费组合贡献。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.15657'
+  url: https://arxiv.org/abs/2611.15657
+  code: null
+  code_note: null
+  affiliation: ReSolve Asset Management
+  problems:
+  - objective-gap
+  also: []
+  setup:
+    markets: 全球 50 个期货市场
+    freq: 日频，次日收盘执行
+    test: 1995-01 至 2026-06，逐年扩展训练窗
+    label: 未来 1、5、21、42、63、84、105 或 126 日的波动率调整收益，扣除市场漂移
+    cost: 按合约计滑点与佣金（表 A1）
+  routes:
+  - statistical
+  - pool-combination
+  tags:
+  - portfolio
+  status: card
+  card: notes/cards/2026_GlobalSeasonality.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: llm-trading-evidence-audit-2026
+  short: LLM Trading Evidence Audit
+  title: 'Short Windows, Unmodelled Costs, Unknown Cutoffs: A Pre-Registered Evidence Audit of 91 LLM Trading Papers'
+  summary: 预注册 91 篇交易与因子挖掘论文的编码规则，逐项核对测试窗口、成本和模型知识截止。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.18934'
+  url: https://arxiv.org/abs/2611.18934
+  code: https://github.com/henryzhangpku/llm-trading-evidence-audit
+  code_note: null
+  affiliation: 独立研究者
+  problems:
+  - reproducibility
+  - leakage
+  also:
+  - objective-gap
+  setup:
+    markets: 91 篇论文，其中 75 篇包含交易测试
+    freq: 文献审计，无统一交易频率
+    test: 69 篇披露测试窗口，中位数 12 个月
+    label: 主交易实验的证据披露与控制措施
+    cost: 区分未扣费、固定费率和基于数据估计成本
+  routes:
+  - auditing
+  tags:
+  - llm
+  - auditing
+  status: card
+  card: notes/cards/2026_LLMTradingEvidenceAudit.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: historical-visual-retrieval-2026
+  short: Historical Visual Retrieval
+  title: 'When Price Charts Rhyme: Historical Visual Retrieval for Stock Return Prediction'
+  summary: 把历史价格图编码为向量，用相似图形的后续收益构造可追溯到历史样本的截面信号。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.23723'
+  url: https://arxiv.org/abs/2611.23723
+  code: null
+  code_note: null
+  affiliation: 麻省理工学院斯隆管理学院、美国国家经济研究局（NBER）、中国人民大学财政金融学院、巴鲁克学院齐克林商学院
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 纽约证交所、美国证券交易所、纳斯达克普通股
+    freq: 日频价量图，按周调仓
+    test: 2001–2025 年
+    label: 未来 5 个交易日收益，微调使用截面排名
+    cost: 市值高于纽约证交所第 80 百分位的股票单边 10 基点，其余单边 20 基点，多空两端含建仓
+  routes:
+  - neural
+  - data-space
+  tags:
+  - neural-alpha
+  status: card
+  card: notes/cards/2026_HistoricalVisualRetrieval.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: auto-alpha-2026
+  short: Auto-Alpha
+  title: 'Auto-Alpha: A Framework for Autonomous Factor Research'
+  summary: 从研报提取假设，以测试驱动实现、语义与定量复核及人工准入维护因子库和经验库。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.25732'
+  url: https://arxiv.org/abs/2611.25732
+  code: null
+  code_note: null
+  affiliation: StepFun
+  problems:
+  - search-space
+  - reproducibility
+  also:
+  - redundancy
+  setup:
+    markets: 沪深 A 股，剔除 ST 及上市不足 60 日的股票
+    freq: 日频及日内数据，组合按周调仓
+    test: 固定因子库历史回测 2020-01-02 至 2026-11-03，非独立样本外测试
+    label: 信号日后第 1 日至第 2 日的成交量加权均价收益
+    cost: 买入 1、卖出 6 个基点，每只股票每个方向最低 5 元，另加单边 10 个基点滑点
+  routes:
+  - llm-agent
+  - llm-formula
+  - pool-combination
+  tags:
+  - llm
+  - multi-agent
+  - human-in-the-loop
+  - memory
+  status: card
+  card: notes/cards/2026_Auto-Alpha.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: report2alpha-bench-2026
+  short: Report2Alpha-Bench
+  title: 'Report2Alpha-Bench: Evaluating LLM Agents on End-to-End Quantitative Research'
+  summary: 智能体依据研报迭代生成因子，按开发期固定规则选低相关池，再用未来数据做风格调整后评价。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.27635'
+  url: https://arxiv.org/abs/2611.27635
+  code: null
+  code_note: null
+  affiliation: Fundora Lab
+  problems:
+  - reproducibility
+  - overfitting
+  also:
+  - redundancy
+  - leakage
+  setup:
+    markets: 沪深 A 股可交易股票
+    freq: 日频、分钟等输入，日频评分
+    test: 2024-01-02 至 2025-12-31，共 485 个交易日
+    label: 风格调整后高分五组相对全部十组的日收益
+    cost: 主评分不计交易成本，附录 E.2 另测单边 10 个基点
+  routes:
+  - benchmark
+  - llm-agent
+  - pool-combination
+  - llm-formula
+  tags:
+  - llm
+  - benchmark
+  status: card
+  card: notes/cards/2026_Report2Alpha-Bench.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: ftoken-2026
+  short: FToken
+  title: 'FToken: Factors as Tokens for Dual-Axis Cross-Sectional Return Prediction'
+  summary: 将单个因子的全截面编码为一个词元，同时建模因子间与股票间关系，再合并两路预测。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.30112'
+  url: https://arxiv.org/abs/2611.30112
+  code: null
+  code_note: 论文链接指向[匿名仓库](https://anonymous.4open.science/r/FToken-FC1C)，未确认长期地址
+  affiliation: 哈佛大学、昆山杜克大学
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 纳斯达克 1,026 只、纽约证交所 1,737 只、S&P500 中 474 只，固定股票池
+    freq: 日频
+    test: 纳斯达克、纽约证交所为 2013–2017 年末段 237 个交易日，标普 500 为 2016–2022 年末段 352 个交易日
+    label: 原始五特征任务为 1 日收益，Alpha158 任务为滞后 1 日的下一日收盘至收盘收益，按截面标准化
+    cost: 原始任务未扣费，Alpha158 主实验买卖各 5 基点
+  routes:
+  - neural
+  - pool-combination
+  tags:
+  - transformer
+  - dynamic-combination
+  status: card
+  card: notes/cards/2026_FToken.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: s2e-search-2026
+  short: S2E-Search
+  title: 'Separating Configuration from Adaptation: Verifiable Semantic-to-Executable Search for Financial Web Agents'
+  summary: 依公告发布时间重建可用字段，编译带期间类型的表达式，在固定预算下分离配置与自适应调度的贡献。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2612.02480'
+  url: https://arxiv.org/abs/2612.02480
+  code: null
+  code_note: null
+  affiliation: 清华大学、上海交通大学
+  problems:
+  - leakage
+  - reproducibility
+  also:
+  - eval-cost
+  setup:
+    markets: 固定股票池，未明确市场
+    freq: 季度财报，日频评价
+    test: 2022 年用于选择，2023 年用于时点对照，2024-01-02 至 2026-05-15 仅作探索
+    label: 信号滞后 1 日，预测未来 5 日收益
+    cost: 多空收益未给出扣费口径
+  routes:
+  - formulaic
+  - llm-agent
+  - auditing
+  tags:
+  - llm
+  - program-search
+  - genetic-programming
+  - auditing
+  status: card
+  card: notes/cards/2026_S2E-Search.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: gidf-2026
+  short: GIDF
+  title: Graph-Informed Deep Factor Model for Statistical Arbitrage
+  summary: 以去掉主特征模态后的收益关系构图，估计相互依赖的股票载荷，用单因子模型残差做统计套利。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11；v2 2026-11
+  venue: null
+  arxiv: '2611.34209'
+  url: https://arxiv.org/abs/2611.34209
+  code: null
+  code_note: null
+  affiliation: 加州大学洛杉矶分校数学系、牛津大学统计系及 Oxford-Man Institute of Quantitative Finance
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: S&P500 历史成分股
+    freq: 日频
+    test: 2015–2024 年，五个两年测试窗口
+    label: 拟合当日收益，按残差反转交易，损益从当日收盘计至次日收盘
+    cost: 主表为费前，敏感性分析按交易额收取 1、2、5 基点
+  routes:
+  - neural
+  tags:
+  - gnn
+  - risk-factor
+  status: card
+  card: notes/cards/2026_GIDF.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: autoalphabench-2026
+  short: AutoAlphaBench
+  title: 'AutoAlphaBench: Can an Agent Find Alpha that Survives the Future?'
+  summary: 分别评估执行给定假设、限定方向、自主选题和参考前序提案，比较因子质量、多样性与组合表现。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11；v2 2026-12
+  venue: null
+  arxiv: '2611.37610'
+  url: https://arxiv.org/abs/2611.37610
+  code: null
+  code_note: null
+  affiliation: StepFun、复旦大学、上海交通大学、FinStep
+  problems:
+  - reproducibility
+  - redundancy
+  also:
+  - objective-gap
+  setup:
+    markets: 以中证 1000 为组合参照，未明确股票池
+    freq: 日频及日内数据
+    test: 组合评价为 2023-01 至 2026-09
+    label: 封存期评价任务质量，另用因子收益衡量多样性。持有期限未明确
+    cost: 组合评价未说明是否扣费
+  routes:
+  - benchmark
+  - llm-agent
+  - pool-combination
+  - llm-formula
+  tags:
+  - llm
+  - benchmark
+  status: card
+  card: notes/cards/2026_AutoAlphaBench.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: kapm-2026
+  short: KAPM
+  title: 'The Hidden Structure of the Factor Zoo: When Asset Pricing Meets Kolmogorov-Arnold'
+  summary: 用两层 Kolmogorov–Arnold 网络先聚合公司特征为合成因子，再估计其与预期收益的非线性关系。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11；v2 2026-12
+  venue: null
+  arxiv: '2611.41373'
+  url: https://arxiv.org/abs/2611.41373
+  code: null
+  code_note: null
+  affiliation: 新加坡管理大学李光前商学院
+  problems:
+  - expressiveness
+  - redundancy
+  also: []
+  setup:
+    markets: 美国普通股，剔除市值低于纽约证交所第 20 百分位的股票
+    freq: 月频
+    test: 1987–2023 年，逐年扩窗重估
+    label: 下月个股收益
+    cost: 分组多空组合未明确费用口径
+  routes:
+  - neural
+  tags:
+  - risk-factor
+  status: card
+  card: notes/cards/2026_KAPM.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: volsdefactor-2026
+  short: VolSDEFactor
+  title: 'VolSDEFactor: Learning Symbolic Factors for Stochastic Volatility Forecasting'
+  summary: 按候选入池并重拟合后的波动率预测增益训练文法策略，公式用于参数化局部随机波动过程。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.03947'
+  url: https://arxiv.org/abs/2612.03947
+  code: null
+  code_note: null
+  affiliation: 印度理工学院古瓦哈提分校数学系
+  problems:
+  - learning-signal
+  - eval-cost
+  also: []
+  setup:
+    markets: CSI300、CSI500、CSI800、CSI1000
+    freq: 日频
+    test: 2022–2024 年，2010–2019 年拟合，2020 年搜索，2021 年选池
+    label: 未来 H 个交易日对数收益的样本标准差，正文未明确 H 的取值
+    cost: 不适用，仅评价波动率预测
+  routes:
+  - formulaic
+  - pool-combination
+  tags:
+  - rl
+  - ppo
+  - grammar
+  - pool-reward
+  status: card
+  card: notes/cards/2026_VolSDEFactor.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: quantcrew-2026
+  short: QuantCrew
+  title: 'QuantCrew: Multi-Agent Replication and Claim Verification in Quantitative Finance'
+  summary: 分离实现、复核与裁决，样本或协议不匹配时保留未决结论，涵盖因子定价复现。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.08834'
+  url: https://arxiv.org/abs/2612.08834
+  code: null
+  code_note: null
+  affiliation: 卡内基梅隆大学
+  problems:
+  - reproducibility
+  - leakage
+  also: []
+  setup:
+    markets: 因子定价用 32 个组合，组合策略含纽约证券交易所 36 只股票样本
+    freq: 因子定价为月频
+    test: 按复现对象分别确定，因子定价覆盖 606 个月
+    label: 因子定价检验月度定价误差，各任务无统一预测标签
+    cost: 纽约证券交易所原始样本的策略对照不计交易成本
+  routes:
+  - auditing
+  - llm-agent
+  - benchmark
+  tags:
+  - llm
+  - multi-agent
+  - auditing
+  - benchmark
+  status: card
+  card: notes/cards/2026_QuantCrew.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: qbx-process-2026
+  short: QBX Process
+  title: 'Beyond the Final IC: Recording and Benchmarking the Process of LLM Alpha Mining with QBX'
+  summary: 对齐加权词元预算，记录失败、重复、提名与重放，分别测试未来日期和未见股票。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: AAAI 2027 FinFM Workshop（据 arXiv，接收稿标题以 a Typed Research API 代替 QBX）
+  arxiv: '2612.10760'
+  url: https://arxiv.org/abs/2612.10760
+  code: null
+  code_note: null
+  affiliation: 独立研究者（香港、北京）、北京大学
+  problems:
+  - reproducibility
+  - eval-cost
+  also:
+  - overfitting
+  setup:
+    markets: 中国 A 股 14 只，研究 8 只，另 2 只仅确认、4 只仅最终测试
+    freq: 订单簿聚合为 10 秒柱
+    test: 2024-10 至 2024-12
+    label: t+10 秒至 t+40 秒的中间价对数收益，以基点计
+    cost: 不适用，仅评估秩相关
+  routes:
+  - benchmark
+  - auditing
+  - data-space
+  tags:
+  - benchmark
+  - auditing
+  - high-frequency
+  status: card
+  card: notes/cards/2026_QBXProcess.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: swell-2026
+  short: SWELL
+  title: 'SWELL: Distilling LLM Judgment of Corporate Disclosure into Persistent Equity Characteristics'
+  summary: 用少量披露段落上的语言模型判断训练轻量分类器，在后续披露中持续构造公司特征。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: IAAI 2027（据 arXiv 版本说明）
+  arxiv: '2612.11667'
+  url: https://arxiv.org/abs/2612.11667
+  code: null
+  code_note: null
+  affiliation: Priori-T Capital（A-PRIORI AI Research Team）、TD Asset Management、TD Insurance
+  problems:
+  - eval-cost
+  - expressiveness
+  also: []
+  setup:
+    markets: 美国S&P500 年报样本，484 个股票代码
+    freq: 年报段落，按月检验公司特征
+    test: 按公司分组交叉验证，2020–2025 年回顾性检验，无独立样本外收益测试
+    label: 段落是否满足评分条件，公司级得分与次月收益另作相关检验
+    cost: 不适用，评价分类与收益相关性
+  routes:
+  - data-space
+  tags:
+  - llm
+  - distillation
+  - alternative-data
+  status: card
+  card: notes/cards/2026_SWELL.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: economic-embeddings-2026
+  short: Economic Embeddings
+  title: Expected Returns and Large Language Models
+  summary: 以条件回答概率表示新闻经济属性，结合通用嵌入提取现金流与预期修正等信号，检查知识截止后表现。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.17923'
+  url: https://arxiv.org/abs/2612.17923
+  code: null
+  code_note: null
+  affiliation: 芝加哥大学布斯商学院、耶鲁大学、AQR Capital Management、美国国家经济研究局（NBER）
+  problems:
+  - expressiveness
+  also:
+  - leakage
+  setup:
+    markets: 美国个股新闻与公司盈利公告
+    freq: 新闻按日，公告按事件
+    test: 新闻 2004 年至 2026 年 3 月，盈利公告 2012 年 4 月至 2025 年 12 月
+    label: 新闻预测下一开盘至再下一开盘收益，盈利公告预测公告日及次日累计异常收益
+    cost: 新闻等权指数衰减组合每 100% 换手收 10 或 20 基点，以纽约证交所市值第 20 百分位区分大、小股票
+  routes:
+  - data-space
+  tags:
+  - llm
+  - alternative-data
+  status: card
+  card: notes/cards/2026_EconomicEmbeddings.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: divo-factors-2026
+  short: DIVO-Factors
+  title: Lifecycle-Aware Management of Algorithmically Discovered Quantitative Factors
+  summary: 为入选因子保存生成环境、动作和评价证据，跟踪跨期表现并按事件签名重放审计记录。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: PRICAI 2026（据 arXiv 接收说明）
+  arxiv: '2612.21811'
+  url: https://arxiv.org/abs/2612.21811
+  code: null
+  code_note: null
+  affiliation: 哈尔滨工业大学、南方科技大学
+  problems:
+  - reproducibility
+  - decay
+  also:
+  - eval-cost
+  setup:
+    markets: CSI300，另有跨股票池诊断
+    freq: 日频
+    test: 2022-01-01 至 2025-12-26
+    label: 未来 5 期收益
+    cost: 未据交易成本评价净收益
+  routes:
+  - auditing
+  - pool-combination
+  tags:
+  - auditing
+  - factor-screening
+  status: card
+  card: notes/cards/2026_DIVO-Factors.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: quantmodelbench-2026
+  short: QuantModelBench
+  title: 'QuantModelBench: Can AI Agents Build Financial Models That Generalize?'
+  summary: 冻结智能体提交的代码，在因子择时与多因子选股任务上逐月评价未来 12 期的泛化。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.22068'
+  url: https://arxiv.org/abs/2612.22068
+  code: null
+  code_note: null
+  affiliation: 北京大学、中关村学院、北京大学数据智能与安全北京市重点实验室
+  problems:
+  - reproducibility
+  - objective-gap
+  also:
+  - overfitting
+  setup:
+    markets: 美国股票及 JKP 美国因子组合
+    freq: 月频，按月调仓
+    test: 因子择时 7 个、选股 5 个锚点，各滚动测试后续 12 个月
+    label: 因子组合或个股的下月超额收益
+    cost: 交易成本 10 个基点
+  routes:
+  - benchmark
+  - pool-combination
+  tags:
+  - benchmark
+  - llm
+  - portfolio
+  status: card
+  card: notes/cards/2026_QuantModelBench.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: coco-alpha-2026
+  short: CoCo-Alpha
+  title: 'CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining'
+  summary: 把交易反馈轨迹归纳成生成技能，用带技能上下文的自身模型提供逐词元监督，联合组相对策略更新。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.23219'
+  url: https://arxiv.org/abs/2612.23219
+  code: null
+  code_note: null
+  affiliation: 深圳理工大学、中国科学院深圳先进技术研究院、中国科学院大学、武汉理工大学、深圳大学、康奈尔大学、独立研究者
+  problems:
+  - learning-signal
+  also: []
+  setup:
+    markets: CSI500（主表）
+    freq: 每 5 个交易日调仓
+    test: 2024-02-01 至 2025-12-31
+    label: 后续总收益，期限未披露
+    cost: 训练奖励的 IR 已扣费，费率与主表组合扣费口径未明确
+  routes:
+  - llm-formula
+  - llm-agent
+  tags:
+  - llm
+  - grpo
+  - distillation
+  status: deep-read
+  card: notes/cards/2026_CoCo-Alpha.md
+  deep: notes/deep/2026_CoCo-Alpha.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: lexicon-2026
+  short: LEXICON
+  title: 'LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction'
+  summary: 用最优传输将语言锚点组合为因子，复用组合权重计算个股载荷并分解预测贡献。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: KDD 2027（据 arXiv，本文为扩展版）
+  arxiv: '2612.23417'
+  url: https://arxiv.org/abs/2612.23417
+  code: https://github.com/finxlab/lexicon
+  code_note: null
+  affiliation: 汉阳大学
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: CSI300、S&P500
+    freq: 日频
+    test: 2022–2024
+    label: 未来 5 日收益
+    cost: 主表毛收益，附录 E 另测单边 5 bp 及中国市场佣金加印花税
+  routes:
+  - neural
+  tags:
+  - neural-alpha
+  - llm
+  - factor-model-joint
+  status: card
+  card: notes/cards/2026_LEXICON.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: findo-2026
+  short: FinDO
+  title: 'FinDO: A Point-in-Time Financial Decision Ontology for Quantitative Research Agents'
+  summary: 把市场信息、假设、实验与决策写入按时点组织的对象体系，限定研究智能体可访问的信息和动作。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.25869'
+  url: https://arxiv.org/abs/2612.25869
+  code: null
+  code_note: null
+  affiliation: 上海交通大学、清华大学
+  problems:
+  - reproducibility
+  - leakage
+  also:
+  - redundancy
+  setup:
+    markets: 公式搜索用 20 只 A 股，组合验证用当期沪深 300 成分股
+    freq: 日频信号，另以约月频选股
+    test: 公式评价 2025-01-02 至 2026-08-17，组合信号 2023-01-03 至 2024-12-26，均为回顾性实验
+    label: 公式标签使用每只股票未来 20 个交易观测
+    cost: 组合单边佣金 3 个基点、滑点 5 个基点，卖出另收印花税 5 个基点
+  routes:
+  - llm-agent
+  - auditing
+  - formulaic
+  - pool-combination
+  tags:
+  - memory
+  - auditing
+  - factor-lineage
+  - genetic-programming
+  - portfolio
+  status: card
+  card: notes/cards/2026_FinDO.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: martingale-cegar-2026
+  short: Martingale-CEGAR
+  title: Sequential Admission and Predictive Participation of Symbolic Rules in Self-Evolving Agents under Delayed Feedback
+  summary: 按收益标签结算时滞分流累积证据，区分候选的可撤销试用权重与正式晋级。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.26143'
+  url: https://arxiv.org/abs/2612.26143
+  code: null
+  code_note: null
+  affiliation: 华中科技大学数学中心
+  problems:
+  - overfitting
+  - leakage
+  also:
+  - objective-gap
+  setup:
+    markets: CSI300、CSI500
+    freq: 逐日更新，每 5 个交易日决定晋级
+    test: 2018 年至 2026-12-03 结算，2016–2017 年预热
+    label: 5 日收益，另有逐日准入时钟
+    cost: 佣金 2.5 bp、过户费 0.1 bp、单边滑点 5 bp，卖出印花税按调整前后 10 / 5 bp
+  routes:
+  - pool-combination
+  - auditing
+  tags:
+  - multiple-testing
+  - factor-screening
+  status: deep-read
+  card: notes/cards/2026_Martingale-CEGAR.md
+  deep: notes/deep/2026_Martingale-CEGAR.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: alpharesearch-2026
+  short: AlphaResearch
+  title: 'AlphaResearch: A Self-Evolving Agentic Approach for Alpha Mining and Optimization'
+  summary: 以父子因子平均 RankIC 绝对值之差评价局部编辑，将成功与失败经验归纳为改写规则。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.30481'
+  url: https://arxiv.org/abs/2612.30481
+  code: null
+  code_note: null
+  affiliation: 商汤研究院、中国科学技术大学
+  problems:
+  - search-space
+  - learning-signal
+  also: []
+  setup:
+    markets: CSI300、CSI500、CSI800
+    freq: 日频
+    test: 2023-01-01 至 2026-10-31
+    label: t+1 至 t+2 的收盘价收益
+    cost: 买卖各 0.05%，最低佣金 5，考虑涨跌停
+  routes:
+  - llm-formula
+  - llm-agent
+  tags:
+  - llm
+  - evolutionary
+  - memory
+  status: deep-read
+  card: notes/cards/2026_AlphaResearch.md
+  deep: notes/deep/2026_AlphaResearch.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: spectral-peer-factors-2026
+  short: Spectral Peer Factors
+  title: 'Beyond Sentiment: Common Risk Factors from Language-Model Representations'
+  summary: 对上一年文本表示做最优传输与谱分解，无需历史收益即可构造共同风险因子的模拟组合。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.33508'
+  url: https://arxiv.org/abs/2612.33508
+  code: https://github.com/marcusinthesky/PricingPerspective
+  code_note: null
+  affiliation: 开普敦大学金融与税务系
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 100 只美国上市股票
+    freq: 日频
+    test: 2019–2025 完整年份，按公司五折留出
+    label: 当日收益解释，未设未来收益预测标签
+    cost: 不适用（同期风险解释）
+  routes:
+  - statistical
+  - data-space
+  tags:
+  - risk-factor
+  - alternative-data
+  - llm
+  status: card
+  card: notes/cards/2026_SpectralPeerFactors.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: varianttree-2026
+  short: VariantTree
+  title: LLM-Guided Factor Evolution via Fertility-Aware Selection and Structured Program Variation
+  summary: 按后代改善概率与使用折扣选择父代，在同一程序树中联合优化代码变体与数值参数。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.33636'
+  url: https://arxiv.org/abs/2612.33636
+  code: null
+  code_note: null
+  affiliation: Beijing Value Simplex Technology Co., Ltd.、北京邮电大学、牛津大学赛德商学院
+  problems:
+  - search-space
+  - eval-cost
+  also:
+  - redundancy
+  setup:
+    markets: CSI300、CSI500
+    freq: 日频
+    test: 2017-01 至 2024-12，逐年滚动
+    label: t+1 开盘至 t+2 开盘收益
+    cost: 单边佣金 1.5 bp，卖出印花税 5 bp，滑点 8 bp
+  routes:
+  - llm-formula
+  - formulaic
+  - pool-combination
+  tags:
+  - llm
+  - factor-lineage
+  - code-evolution
+  status: card
+  card: notes/cards/2026_VariantTree.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: kernel-conditional-factors-2026
+  short: Kernel Conditional Factors
+  title: Kernel conditional factor models
+  summary: 在再生核希尔伯特空间估计特征到载荷的映射，同时学习因子和因子个数。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.39817'
+  url: https://arxiv.org/abs/2612.39817
+  code: null
+  code_note: null
+  affiliation: 洛桑联邦理工学院（EPFL）
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 模拟资产面板
+    freq: 不适用
+    test: 模拟实验，无历史样本外窗口
+    label: 含噪观测对应的无噪声收益
+    cost: 不适用
+  routes:
+  - statistical
+  tags:
+  - risk-factor
+  status: deep-read
+  card: notes/cards/2026_KernelConditionalFactors.md
+  deep: notes/deep/2026_KernelConditionalFactors.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: factorllm10-2026
+  short: FactorLLM1.0
+  title: FactorLLM1.0 Technical Report
+  summary: 以研报、因子库和回测筛过的蒸馏样本微调模型，分别评价知识、解释和独立及增量因子表现。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.41077'
+  url: https://arxiv.org/abs/2612.41077
+  code: https://github.com/alphaend-labs/factorllm-benchmark
+  code_kind: 评测工具
+  code_note: 另见 [Alpha-Kernel](https://github.com/alphaend-labs/alpha-kernel) 与[模型页](https://huggingface.co/alphaend-labs)
+  affiliation: 中国科学院深圳先进技术研究院、中国科学院大学、北京大学、香港中文大学（深圳）、清华大学深圳国际研究生院、深圳理工大学、武汉理工大学管理学院、深圳大学、康奈尔大学计算机科学系、独立研究者、中国科学技术大学、中国科学技术大学苏州高等研究院、香港大学
+  problems:
+  - learning-signal
+  - reproducibility
+  also:
+  - objective-gap
+  setup:
+    markets: 沪深 300（Qlib 公开数据）
+    freq: 未说明回测频率
+    test: 仅明确 LightGBM 训练期为 2016–2020 年，未明确回测区间
+    label: 全库、相对 Alpha158 的单因子增量及独立因子评测均未明确收益期限
+    cost: 全库回测未说明是否扣费
+  routes:
+  - llm-formula
+  - benchmark
+  - pool-combination
+  tags:
+  - llm
+  - distillation
+  - benchmark
+  status: card
+  card: notes/cards/2026_FactorLLM1.0.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: alphacheck-2026
+  short: AlphaCheck
+  title: 'AlphaCheck: What Standard Evaluations Miss in LLM-Based Alpha Mining'
+  summary: 在共同评价器下比较三种搜索框架与简单调用，分离重复运行、因子顺序和后续时间窗口的影响。
+  first_public: 2026-12
+  versions: arXiv v1 2026-12
+  venue: null
+  arxiv: '2612.42080'
+  url: https://arxiv.org/abs/2612.42080
+  code: https://github.com/Sail-Lab-AI/alpha-check
+  code_note: null
+  affiliation: Sail Lab Co., Ltd.（日本东京）
+  problems:
+  - reproducibility
+  - overfitting
+  also:
+  - decay
+  setup:
+    markets: CSI300，另测 CSI500、S&P500（后者报告 RankIC）
+    freq: 日频
+    test: 2022-07 至 2025-06，后续窗口 2025-07 至 2026-10
+    label: 未来 20 个交易日收益
+    cost: 多头回测买卖各 5 bp，信号日收盘成交
+  routes:
+  - benchmark
+  - auditing
+  tags:
+  - llm
+  - benchmark
+  - auditing
+  status: deep-read
+  card: notes/cards/2026_AlphaCheck.md
+  deep: notes/deep/2026_AlphaCheck.md
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: mc-jepa-2026
+  short: MC-JEPA
+  title: 'Market-Conditioned JEPA: Learning from Unpredictable Market Shocks'
+  summary: 训练时用其他股票未来目标嵌入构造留一市场条件，通过个股载荷学习敞口，推理时只用本股信息。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.13572'
+  url: https://arxiv.org/abs/2611.13572
+  code: https://github.com/OpenFinMind/MC-JEPA
+  code_note: null
+  affiliation: 香港大学、Grace Investment Machine
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 中国 A 股，组合回测使用沪深 300 历史成分股
+    freq: 1 分钟价量
+    test: 2023-01 至 2025-12
+    label: 未来 120 分钟、1 日、5 日和 20 日收益，以及市场贝塔、波动率与成交量等，组合持有 20 个交易日
+    cost: 按净交易额买入 5 基点、卖出 15 基点
+  routes:
+  - neural
+  - data-space
+  tags:
+  - high-frequency
+  - neural-alpha
+  status: card
+  card: notes/cards/2026_MC-JEPA.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: market-specific-momentum-2026
+  short: Market-Specific Momentum
+  title: Idiosyncratic Market Effects in Global Time Series Momentum
+  summary: 按市场和动量特征分别拟合核回归响应曲线，比较市场特有的非线性信号与全局模型。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.15646'
+  url: https://arxiv.org/abs/2611.15646
+  code: null
+  code_note: null
+  affiliation: ReSolve Asset Management
+  problems:
+  - expressiveness
+  also: []
+  setup:
+    markets: 全球 50 个期货市场
+    freq: 日频，次日收盘执行
+    test: 1995-01 至 2026-06，逐年扩展训练窗，训练与测试间隔 22 个交易日
+    label: 未来 1、5 或 21 日的波动率调整收益
+    cost: 按合约计滑点与佣金（表 A1）
+  routes:
+  - statistical
+  tags:
+  - portfolio
+  status: card
+  card: notes/cards/2026_Market-SpecificMomentum.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'
+- id: pooled-volatility-factors-2026
+  short: Pooled Volatility Factors
+  title: Exploiting Common Volatility Dynamics in High-Dimensional Portfolio Selection
+  summary: 把分组波动率自回归写成具有组别动态和个股载荷的因子模型，评价样本外最小方差组合。
+  first_public: 2026-11
+  versions: arXiv v1 2026-11
+  venue: null
+  arxiv: '2611.23952'
+  url: https://arxiv.org/abs/2611.23952
+  code: null
+  code_note: null
+  affiliation: 雷根斯堡大学
+  problems:
+  - objective-gap
+  also:
+  - expressiveness
+  setup:
+    markets: S&P500 历史成分股
+    freq: 月度估计并调仓，按日收益评价
+    test: 1990-01 至 2025-02，滚动 10 年估计
+    label: 下一月个股已实现波动率及协方差，评价组合年化标准差
+    cost: 报告换手率，未扣除交易成本
+  routes:
+  - statistical
+  - pool-combination
+  tags:
+  - risk-factor
+  - portfolio
+  status: card
+  card: notes/cards/2026_PooledVolatilityFactors.md
+  deep: null
+  added: '2026-12-30'
+  checked: '2026-12-30'

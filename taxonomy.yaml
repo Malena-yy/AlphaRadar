@@ -1,6 +1,6 @@
 # AlphaRadar 分类体系。papers.yaml 中的 problems / routes / tags / status 只能使用这里定义的取值。
 # 问题分两级：problems 是论文动机所在、主要贡献针对的问题（至多 3 个），also 是有对应机制但不是主要贡献的问题；路线（routes）表示工作所属的研究板块，标签（tags）记录具体技术手段；都是多标签。
-# 问题总表与边界见 README“因子挖掘面临的问题”，逐条说明、跟踪关注点与应对机制见 topics/problems.md。
+# 问题总表见 README“因子挖掘面临的问题”，问题边界、跟踪关注点与应对机制见 topics/problems.md。
 # problems 的 code 是对外编号，已发布的编号不改；tension（核心矛盾）和 stage（所在环节）用于生成 README 问题总表。
 
 problems:
@@ -61,16 +61,19 @@ routes:
     scope: 以公式、符号表达式、DSL、AST、文法或可执行程序表示的因子生成与搜索，包括遗传规划、AutoML、RL / MCTS / GFlowNet 与代码演化。
   llm-formula:
     name: LLM 驱动的因子生成
-    scope: 由大语言模型提出、实现或改写因子表达式；搜索与评价循环可以是传统搜索器，LLM 负责生成与变异。
+    scope: 语言模型直接提出、实现或改写因子表达式与打分程序，包括让模型提交可执行因子的评测。只提供假设、组织调度、编码状态或筛选既有信号时不计入。
   llm-agent:
     name: LLM / Agent 研究流程
     scope: 重点在流程编排：研究轨迹、经验记忆、预算调度、多智能体分工与自改进闭环，而不是某种特定的表达式表示。
   neural:
     name: 神经 / 隐式因子
     scope: 深度网络直接输出 alpha 信号或学习因子表示，包括离散隐因子、动态载荷等保留部分可解释结构的做法。
+  statistical:
+    name: 统计因子表示
+    scope: 用核回归、谱分解或分组动态模型等统计方法构造因子、估计载荷或提取因子模拟组合。只用统计量评价候选、对既有因子加权或用神经网络学习载荷的工作不因此归入本路线。
   pool-combination:
     name: 因子池与组合（下游模块）
-    scope: 候选因子的准入、去冗余、筛选启停、动态加权与组合构建。它通常与方法路线并用，也用于以池为评价单位的基准。
+    scope: 研究候选准入、去冗余、筛选启停、配权或组合构建的机制，包括把组池与拟合嵌入搜索的工作和以池为单位的评测。仅用已有组合器回测候选时不计入。
   benchmark:
     name: 基准与统一评测
     scope: 给出统一数据、切分、指标或执行契约，用来横向比较多个挖掘方法。
@@ -119,14 +122,15 @@ tags:
   - gnn                    # 图神经网络
   - transformer            # Transformer 主干
   - neural-alpha           # 神经网络直接输出因子信号
-  - llm                    # 以语言模型生成、实现或评价因子
+  - llm                    # 以语言模型生成、实现、评价因子或参与搜索调度与状态编码
   - multi-agent            # 多个智能体分工或对抗
   - memory                 # 跨轮次记忆
   - rag                    # 检索增强
   - human-in-the-loop      # 人类想法或审核进入循环
   - multimodal             # 从文本、表格、图像等多种材料抽取线索
   # 因子池、组合与评价
-  - pool-reward            # 以加入因子池或组合的边际贡献作奖励
+  - pool-score             # 以整池或组合分数训练生成器，含池对偏好学习
+  - pool-reward            # 以更新池前后的得分差作生成奖励，单独用于准入或教师上下文时不计
   - dynamic-combination    # 按市场状态动态定池或定权
   - factor-screening       # 对已有因子筛选启停
   - factor-lineage         # 以因子谱系或演化图组织搜索

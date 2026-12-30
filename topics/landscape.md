@@ -1,22 +1,26 @@
 # 因子挖掘研究全景：路线与阅读地图
 
-本文以公式与代码形式的显式因子挖掘为主，也纳入涉及因子表示与组合机制的神经方法。先从表达、搜索、学习与评价四方面比较，再按技术路线分组导读；全部工作及单篇证据见[论文索引](../INDEX.md)。分组可以交叉，不表示互斥分类或方法排名。
+因子挖掘的优化对象可以是单条表达式、整个因子池或下游组合。即使采用相同的候选生成器，入池条件、奖励定义与组合器也会改变搜索结果。以下按优化目标、反馈机制和评价协议比较各条路线。
 
-主要观察：
+<a id="reading-paths"></a>
 
-1. 单因子质量、池内互补性与下游组合是不同优化单位。AlphaGen 把组合贡献用于公式生成；AlphaPADI 直接生成整池；AlphaForge 同时包含代理生成与动态组合，不能只归为筛选器。
-2. RL、MCTS、GFlowNet 和 LLM 描述不同层面的机制。结构表示、候选提议器、训练目标与流程编排可以组合；使用 LLM 不意味着候选一定由 LLM 提出。
-3. 生成时约束可以减少形式非法候选，但不能替代实现后的数值、时间可用性与样本外检查。
-4. 提示反馈、结构化记忆与参数训练是不同的经验利用方式。采用强化微调还需计入种子生成、训练和推理的总成本。
-5. 搜索效率、预测表现与证据可复核性需要分别评价；高 IC、低相关或代码公开均不足以单独证明组合有效性。
+## 研究问题与代表工作
 
-## 1. 总览与阅读地图
+| 研究主题 | 代表工作 | 比较维度 |
+| --- | --- | --- |
+| 公式搜索与池依赖奖励 | [Alpha101](../notes/cards/2016_Alpha101.md) → [AutoAlpha](../notes/cards/2020_AutoAlpha.md) → [AlphaGen](../notes/deep/2023_AlphaGen.md) | 从固定公式库到自动搜索，目标何时取决于当前池？ |
+| 局部编辑的信用分配 | [AlphaForge](../notes/deep/2024_AlphaForge.md) → [AlphaG-OPD](../notes/cards/2026_AlphaG-OPD.md) → [AlphaResearch](../notes/deep/2026_AlphaResearch.md) | 真实评价用于拟合代理、比较动作，还是修订编辑规则？ |
+| 同期解释与样本外预测 | [CAVB](../notes/cards/2025_CAVB.md) → [Spectral Peer Factors](../notes/cards/2026_SpectralPeerFactors.md) | 计算因子用到哪些同期收益？决策时哪些量已经可见？ |
+| 因子准入与退出 | [FactorBench](../notes/deep/2026_FactorBench.md) → [DIVO-Factors](../notes/cards/2026_DIVO-Factors.md) → [入池与退出](factor_lifecycle.md) | 低相关、组合增量和退出后的扣费效果各需要什么对照？ |
+| 搜索过程审计 | [QBX](../notes/deep/2026_QBX.md) → [Anchor Audit](../notes/deep/2026_AnchorAudit.md) → [EvoQuantLab](../notes/deep/2026_EvoQuantLab.md) | 程序合法性、数据时点与反复择优的风险分别如何检查？ |
 
-比较一篇工作时，先确定优化单位、候选来源、学习信号与评价协议。第 2 节提供各类代表工作；训练、算子与实验口径的详细比较分别见[训练机制](generator_training_with_ic.md)、[算子空间](operator_space.md)与[评估口径](evaluation_protocol.md)。
+## 1. 技术路线与演进
+
+训练、算子与实验口径的详细比较分别见[训练机制](generator_training_with_ic.md)、[算子空间](operator_space.md)与[评估口径](evaluation_protocol.md)。
 
 ### 技术路线总览
 
-下表列出机制组合的代表，不把表示方式与搜索算法一一绑定。RPN 是逆波兰表示，AST 是抽象语法树，DSL 是领域特定语言；同一表示可以由不同提议器搜索。
+[索引路线](../INDEX.md#by-route)分别描述表达与候选来源、下游模块、评估任务和相邻方法，允许交叉。技术标签进一步说明算法。例如，遗传规划提出候选、语言模型调度预算，可以同时涉及公式搜索与研究流程。若语言模型只做复核，就不能据此认定公式由它生成。
 
 | 方法类型 | 表达与候选来源 | 学习或选择依据 | 池与下游使用 |
 | --- | --- | --- | --- |
@@ -26,17 +30,18 @@
 | GFlowNet | 逐步构造离散对象，如 AlphaSAGE 的部分公式 | 奖励比例分布目标与轨迹平衡约束 | 多模式采样不自动保证池内行为低相关 |
 | 可微代理生成 | AlphaForge 从噪声生成公式表示 | Predictor 拟合真实 fitness，为 Generator 提供梯度 | 真实评价后入库，使用阶段动态筛选与拟合 |
 | LLM / Agent | 提出假设、实现或改写公式、代码；也可只做评价与调度 | 提示反馈、记忆、演化选择或强化微调 | 池、轨迹与记忆承担不同角色，须逐篇区分 |
+| 统计因子 | 核回归、分组动态模型或文本表示的谱分解 | 载荷拟合、模拟重构或留出公司的同期解释 | 依研究目的区分风险解释、预测和组合检验 |
 | 神经因子 | 网络学习隐式信号、离散表示或条件载荷 | 收益预测、重构与去相关等目标，依论文而定 | 联合训练与分阶段组合均存在，不能一概视为端到端 |
 
 ### 三条演进主线
 
 以下归纳三个相互关联的方向。年份标识代表工作的首次公开时间，用于定位脉络；这些方向并存，不表示旧方法已被替代。
 
-**主线一：优化单位扩展到因子池与组合。** Alpha101（2016）提供固定人工库，AutoAlpha（2020）用层次化搜索提高候选发现效率，AlphaGen（2023）把新因子入池后的组合 IC 边际贡献作为奖励。RiskMiner（2024）在中间奖励中惩罚与池内因子的重复；AlphaForge（2024）将代理生成与动态组合分开；AlphaSAGE（2025）以奖励比例采样目标配合新颖性奖励。AlphaPareto（2026）把池编码进策略状态，AlphaPADI（2026）进一步以整个池为生成与偏好学习对象（见 2.2）。使用阶段则有 Alpha-R1 的启停筛选与 AlphaLedger 的扣费组合边际贡献账本（见 2.3）。当池影响候选奖励时，状态表示与目标变化需一起考虑。
+**主线一：优化单位扩展到因子池与组合。** Alpha101（2016）提供固定人工库，AutoAlpha（2020）用层次化搜索提高候选发现效率，AlphaGen（2023）以更新因子池并重估权重后的组合 IC 作为终端奖励。RiskMiner（2024）在中间奖励中惩罚与池内因子的重复；AlphaForge（2024）将代理生成与动态组合分开；AlphaSAGE（2025）以奖励比例采样目标配合新颖性奖励。AlphaPareto（2026）把池编码进策略状态，AlphaPADI（2026）进一步以整个池为生成与偏好学习对象（见 2.2）。使用阶段则有 Alpha-R1 的启停筛选与 AlphaLedger 的扣费组合边际贡献账本（见 2.3）。当池影响候选奖励时，状态表示与目标变化需一起考虑。
 
 **主线二：反馈进入不同层次的学习与记忆。** 离散公式的真实 IC 无法经 token 选择直接反传。RiskMiner 的中间评价、TLRS 的专家子序列塑形、QFR 的贪婪基线与信息比率、AlphaQCM 的累积回报分布方差，分别改变反馈密度、方差或探索。AlphaForge 训练可微 Predictor，其分数经 Gumbel-Softmax 近似回传到 Generator，真实 IC 仍在梯度路径之外（见 2.3）。LLM 工作中，Alpha-GPT 与 QuantaAlpha 利用提示和搜索反馈；QuantEvolver、AlphaPilot、AlphaDiverse 用强化微调更新模型参数，AlphaLedger 用在线策略蒸馏提供动作监督（见 2.9）；AlphaMemo 则更新编辑信用记忆，不训练策略参数。这些机制需按决策对象与总成本比较。
 
-**主线三：评价覆盖选择过程与证据链。** 反复评价与择优会引入选择偏差，时间泄漏与结果留存又影响证据可信度。AlphaEval（2025）提出免回测的多维代理指标；FactorBench（2026）分因子、池和扣费组合三层评价；QBX（2026）将时间可用性检查、内容身份和试验记录前置（见 2.7、2.8）。Auditing LLM Alpha-Factor Mining 审视指标总体与留存偏差；EvoQuantLab 提出等预算置换的搜索赢家诊断，但其 v2 未给出完整置换配置与校准产物。相邻方法中，Publication Bias 在发表选择模型下估计收缩与方向错误风险，Sequential Cauchy 在有效 p 值和分布假设下控制族错误率。账本、搜索诊断与候选族推断的分工见[搜索规模与过拟合校正](search_multiplicity.md)。
+**主线三：评价覆盖选择过程与证据链。** 反复评价与择优会引入选择偏差，时间泄漏与结果留存又影响证据可信度。AlphaEval（2025）提出免回测的多维代理指标；FactorBench（2026）分因子、池和扣费组合三层评价；QBX（2026）将时间可用性检查、内容身份和试验记录前置（见 2.7、2.8）。Auditing LLM Alpha-Factor Mining 审视指标总体与留存偏差；EvoQuantLab 提出等预算置换的搜索赢家诊断，但其 v2 未给出完整置换配置与校准产物。相邻方法中，Publication Bias 在发表选择模型下估计收缩与方向错误风险，Sequential Cauchy 在分布与依赖假设下给出小显著性水平下的渐近强 FWER 保证。账本、搜索诊断与候选族推断的分工见[搜索规模与过拟合校正](search_multiplicity.md)。
 
 ### 搜索与使用的边界
 
@@ -51,73 +56,56 @@
 
 ## 2. 分组导读
 
-本节按技术路线分组，说明每组在解决什么、彼此是什么关系；每组只点名代表工作。全部收录工作、时间、会议和问题标注以[论文索引](../INDEX.md)为准。
+以下各节围绕可比较的设计选择展开。同一工作可以跨组，阅读顺序不代表方法排名。
 
 ### 2.1 公式库、遗传规划与 AutoML 基线
 
-这一组工作定义了公式化 Alpha 的表达范式和早期自动搜索方式，是后续 RL/LLM 方法的算子库、种子库和 baseline 来源。
-
-代表工作：[Alpha101](../notes/cards/2016_Alpha101.md)、[AutoAlpha](../notes/cards/2020_AutoAlpha.md)、[AlphaEvolve](../notes/cards/2021_AlphaEvolve.md)、[Warm Start GP](../notes/cards/2024_WarmStartGP.md)。
+[Alpha101](../notes/cards/2016_Alpha101.md) 提供固定的人工公式库。[AutoAlpha](../notes/cards/2020_AutoAlpha.md) 从低阶结构逐层扩展，兼顾质量与多样性。比较两者时，要区分初始可用公式、允许的算子和搜索中新增加的评价次数。已有公式作为搜索种子时，还可参考 [Warm Start GP](../notes/cards/2024_WarmStartGP.md)。
 
 ### 2.2 RL、结构化搜索与池生成
 
-这一组通过策略学习、树搜索或生成模型探索离散表达式空间；分别关注信用分配、结构约束、采样分布与池级目标。
+[AlphaGen](../notes/cards/2023_AlphaGen.md) 每次构造一条公式，让当前池决定奖励。[AlphaPareto](../notes/cards/2026_AlphaPareto.md) 进一步把池编码进策略状态。[AlphaPADI](../notes/deep/2026_AlphaPADI.md) 则在池上下文中改写叶、子树和整条公式，按池对偏好训练。三者都使用池信息，决策对象和学习信号各不相同。
 
-代表工作：[AlphaGen](../notes/cards/2023_AlphaGen.md)、[Synergistic RL](../notes/cards/2024_SynergisticRL.md)、[RiskMiner](../notes/cards/2024_RiskMiner.md)、[Alpha2](../notes/cards/2024_Alpha2.md)、[QFR](../notes/cards/2024_QFR.md)、[AlphaQCM](../notes/cards/2025_AlphaQCM.md)、[TLRS](../notes/cards/2025_TLRS.md)、[AlphaSAGE](../notes/cards/2025_AlphaSAGE.md)、[AlphaCFG](../notes/cards/2026_AlphaCFG.md)。
-
-池级生成的代表是 [AlphaPADI](../notes/cards/2026_AlphaPADI.md)：在池上下文中做层次化离散扩散，将池级奖励转成池对偏好。[AlphaPareto](../notes/cards/2026_AlphaPareto.md) 把池编码进 PPO 状态并采用多目标奖励。训练信号的扩展还包括同前缀兄弟动作的局部蒸馏（[AlphaG-OPD](../notes/cards/2026_AlphaG-OPD.md)）与跨回合记忆加 SDE 回报评论家（[AlphaRJM](../notes/cards/2026_AlphaRJM.md)）。
+若关心同一公式内部的搜索，可对照 [Alpha2](../notes/cards/2024_Alpha2.md) 的寄存器与维度约束、[AlphaSAGE](../notes/deep/2025_AlphaSAGE.md) 的结构编码和奖励比例采样。前者限制如何扩展，后者还规定希望覆盖哪些终端公式。
 
 ### 2.3 因子池、动态组合与筛选
 
-这一组不一定只关注“生成公式”本身，而是解决候选因子如何去重、动态加权、按市场状态启停，以及如何把因子挖掘结果接入下游投资目标。
-
-代表工作：[AlphaForge](../notes/cards/2024_AlphaForge.md)、[AlphaGAT](../notes/cards/2025_AlphaGAT.md)、[EFS](../notes/cards/2025_EFS.md)、[Alpha-R1](../notes/cards/2025_Alpha-R1.md)、[AlphaPROBE](../notes/cards/2026_AlphaPROBE.md)、[AlphaLedger](../notes/cards/2026_AlphaLedger.md)、[GoAnt](../notes/cards/2026_GoAnt.md)。
+[Alpha-R1](../notes/cards/2025_Alpha-R1.md) 根据市场状态决定因子启停，[AlphaForge](../notes/deep/2024_AlphaForge.md) 动态选取子集并拟合权重，[AlphaGAT](../notes/deep/2025_AlphaGAT.md) 在学习表示后训练组合策略。要把收益变化归给某个模块，需要固定候选库、使用窗口与费用，只改变待验证的环节。具体对照见[因子从入池到退出的证据](factor_lifecycle.md)。
 
 ### 2.4 LLM 驱动的因子生成
 
-这一组把 LLM 当作想法生成器、公式实现器或结构变异算子：LLM 负责提出与改写表达式，搜索与评价往往仍由传统搜索器或回测循环完成。它们与 2.2 的 RL 主线不是替代关系，而是换了“谁提候选”这一步。
-
-代表工作：[Alpha-GPT](../notes/cards/2023_Alpha-GPT.md)、[QuantAgent](../notes/cards/2024_QuantAgent.md)、[Alpha-GPT 2.0](../notes/cards/2024_Alpha-GPT2.md)、[LLM Strategy Finding](../notes/cards/2024_LLMStrategyFinding.md)、[AlphaAgent](../notes/cards/2025_AlphaAgent.md)、[Alpha-Jungle](../notes/cards/2025_Alpha-Jungle.md)、[CogAlpha](../notes/cards/2025_CogAlpha.md)、[QuantaAlpha](../notes/cards/2026_QuantaAlpha.md)、[FactorMiner](../notes/cards/2026_FactorMiner.md)、[Hubble](../notes/cards/2026_Hubble.md)、[LineageEvo](../notes/cards/2026_LineageEvo.md)、[TreEvo](../notes/cards/2025_TreEvo.md)、[AlphaMemo](../notes/cards/2026_AlphaMemo.md)、[AlphaLogics](../notes/cards/2026_AlphaLogics.md)、[AlphaSeek](../notes/cards/2026_AlphaSeek.md)、[CosmosAlpha](../notes/cards/2026_CosmosAlpha.md)、[AlphaRLM](../notes/cards/2026_AlphaRLM.md)、[AlphaSchema](../notes/cards/2026_AlphaSchema.md)、[AlphaDiverse](../notes/cards/2026_AlphaDiverse.md)。
+[Alpha-GPT](../notes/cards/2023_Alpha-GPT.md) 让语言模型参与研究想法、公式实现与复盘。[AlphaSchema](../notes/cards/2026_AlphaSchema.md) 在模型外搜索交易语义计划，模型只实现入选计划。[QuantaAlpha](../notes/cards/2026_QuantaAlpha.md) 将整条研究轨迹作为变异和交叉的对象。要分辨模型贡献，可以分别固定计划、搜索器和评价预算，观察同一阶段的输出。
 
 ### 2.5 LLM / Agent 的研究流程
 
-这一组关注的是流程本身，而不是某种表达式表示：研究轨迹怎么组织、经验记忆存什么、评价预算怎么分配、多个智能体怎么分工。同一篇工作通常还会落在 2.4 或 2.2 的某条表示路线上。
+[Alpha-GPT 2.0](../notes/cards/2024_Alpha-GPT2.md) 将人机协作从公式生成扩展到模型评估、组合构建与交易前风险过滤。文中用对话展示工具调用，未给出可与前作配对的绩效实验。
 
-代表工作：[RD-Agent(Q)](../notes/cards/2025_RD-Agent-Quant.md)（因子与模型双闭环）、[EvoQuantLab](../notes/cards/2026_EvoQuantLab.md)（类型化 GP 快循环与协议诊断慢循环，见[精读](../notes/deep/2026_EvoQuantLab.md)）、[FactorEngine](../notes/cards/2026_FactorEngine.md)（程序池演化）、[QuantEvolver](../notes/cards/2026_QuantEvolver.md)（强化微调）、[AlphaPilot](../notes/cards/2026_AlphaPilot.md)、[AlphaLedger](../notes/cards/2026_AlphaLedger.md)、[AutoScientist-Quant](../notes/cards/2026_AutoScientist-Quant.md)、[X-Alpha](../notes/cards/2026_X-Alpha.md)、[AgonAlpha](../notes/cards/2026_AgonAlpha.md)、[Agora/SJS](../notes/cards/2026_Agora-SJS.md)、[EFS](../notes/cards/2025_EFS.md)、[Alpha-R1](../notes/cards/2025_Alpha-R1.md)、[AgenticFactorInvesting](../notes/cards/2026_AgenticFactorInvesting.md)。
+流程编排还决定下一次计算花在哪里。[RD-Agent(Q)](../notes/cards/2025_RD-Agent-Quant.md) 在因子与模型迭代间分配机会，[LineageEvo](../notes/cards/2026_LineageEvo.md) 按谱系质量与稀少度分配评价预算。[EvoQuantLab](../notes/deep/2026_EvoQuantLab.md) 的快速循环用遗传规划提出候选，外层诊断还可能改变评价协议。比较搜索成本时应把外层选择也计入。
 
 ### 2.6 表达空间扩展与风险因子生成
 
-这一组与传统日频 Alpha 公式挖掘不完全同构，但对连续参数、符号-数值混合生成、高频风险因子和更宽表达空间有参考价值。
+扩展输入与改变估计方法可以分开考察。[HRFT/IRFT](../notes/cards/2024_HRFT.md) 把连续常数引入高频风险因子公式，[TextToAlpha](../notes/cards/2025_TextToAlpha.md) 对披露文本打分。[Global Seasonality](../notes/cards/2026_GlobalSeasonality.md) 通过核回归估计市场特有的季节响应，属于统计因子构造。仅使用统计量评价已有公式或拟合组合权重时，分类仍取决于因子本身的生成机制。
 
-代表工作：[HRFT/IRFT](../notes/cards/2024_HRFT.md)（分钟高频风险因子）、[TextToAlpha](../notes/cards/2025_TextToAlpha.md)（季度披露文本，给出完整的文本到打分链路）、[MAPLE](../notes/cards/2026_MAPLE.md)（单模型多输出的神经 Alpha）、[Det-MASO](../notes/cards/2026_Det-MASO.md)（多智能体神经因子，智能体间相关矩阵惩罚）、[PRISM-VQ](../notes/cards/2026_PRISM-VQ.md)（离散隐因子，保留“载荷 × 因子”结构）、[CAVB](../notes/cards/2025_CAVB.md)（对抗变分隐因子与分位条件载荷，区分重构和历史因子均值预测）、[GoAnt](../notes/cards/2026_GoAnt.md)（订单簿数据）。
+**统计因子与神经因子的解释范围。** [核条件因子模型](../notes/deep/2026_KernelConditionalFactors.md)在给定公司特征后估计非线性载荷，模拟实验可直接比较无噪声收益的重构误差。[Spectral Peer Factors](../notes/cards/2026_SpectralPeerFactors.md)依据历史文本构造权重，再用其他公司的同期收益形成风险因子，评价留出公司的解释增量。[LEXICON](../notes/cards/2026_LEXICON.md)也用语言表示，但把命题与可观察市场状态绑定，分解未来收益预测分数。前两者归入统计因子表示，后者的载荷来自神经网络。三类证据分别对应重构、同期解释与前瞻预测。
 
 ### 2.7 基准与统一评测
 
-这一组给出统一的数据、切分、指标或执行契约，用来横向比较多个挖掘方法。读者关心的是“怎么比”。
-
-代表工作：[AlphaEval](../notes/cards/2025_AlphaEval.md)（免回测的代理指标）、[FactorBench](../notes/cards/2026_FactorBench.md)（因子 → 池 → 扣费组合三层）、[Look-Ahead-Bench](../notes/cards/2026_Look-Ahead-Bench.md)（LLM 前视偏差）、[MarketSenseAI](../notes/cards/2026_MarketSenseAI.md)（实时生成信号 + 零分布检验）。口径差异与已知会误导比较的情形见[评估口径对照](evaluation_protocol.md)。
+[AlphaEval](../notes/cards/2025_AlphaEval.md) 以预测力、稳健性和多样性等指标评价产出。[FactorBench](../notes/deep/2026_FactorBench.md) 进一步检验统一组合规则下的扣费表现。[QBX Process](../notes/cards/2026_QBXProcess.md) 把比较对象扩展到相同词元预算下的失败尝试、有效候选和最终提名。具体单位与可比条件见[评估口径对照](evaluation_protocol.md)。
 
 ### 2.8 审计、复现与泄漏检查
 
-这一组审视证据链本身：结果怎么留存、指标口径是否一致、有没有做前视检查、试验次数记不记。读者关心的是“怎么证明”。它与 2.11 的显著性检验相邻。
+[QBX](../notes/deep/2026_QBX.md) 在编译时检查字段与算子的时间可用性。[Anchor Audit](../notes/cards/2026_AnchorAudit.md) 进一步改变复权基准日，检查历史输入是否随未来公司行动变化。即使公式没有向前引用，仍需验证历史数据本身的构造。[QuantCrew](../notes/cards/2026_QuantCrew.md) 则展示复核时如何处理样本与协议不一致的情形。
 
-代表工作：[Auditing LLM Alpha-Factor Mining](../notes/cards/2026_AuditingLLMAlpha.md)（留存偏差与指标来源）、[QBX](../notes/cards/2026_QBX.md)（编译期时间可用性、内容身份与试验账本）、[AgonAlpha](../notes/cards/2026_AgonAlpha.md)（独立上下文审稿与重跑否决）、[EvoQuantLab](../notes/cards/2026_EvoQuantLab.md)（冻结协议与等预算置换）。
+### 2.9 LLM 挖掘的训练与经验复用
 
-### 2.9 LLM 挖掘的训练化与语义空间
+[AlphaMemo](../notes/cards/2026_AlphaMemo.md) 按父代质量分桶，用编辑结果相对同类父代的偏离更新记忆。[AlphaResearch](../notes/deep/2026_AlphaResearch.md) 在同一评价协议下比较父子得分，用成功和失败经验更新规则文档。比较两种方法，可对同一批父子编辑固定检索次数，分别采用分桶残差和逐对差值，检查经验能否迁移到未见的父代和后续市场。
 
-这一组区分参数训练与搜索表示。前者把评价反馈写入模型参数，后者显式组织想法、语义计划或演化轨迹；采用结构化表示不意味着进行了模型训练。
-
-- 参数训练：[QuantEvolver](../notes/cards/2026_QuantEvolver.md)（GRPO 与 DiCo 奖励）、[AlphaPilot](../notes/cards/2026_AlphaPilot.md)（多轮工具调用）、[AlphaDiverse](../notes/cards/2026_AlphaDiverse.md)（分角色联合 GRPO）、[AlphaLedger](../notes/cards/2026_AlphaLedger.md)（在线策略蒸馏）。
-- 表示与搜索：[AlphaSchema](../notes/cards/2026_AlphaSchema.md)（模型外的语义计划搜索）、[TreEvo](../notes/cards/2025_TreEvo.md)（思路树演化）、[LineageEvo](../notes/cards/2026_LineageEvo.md)（谱系演化）、[CosmosAlpha](../notes/cards/2026_CosmosAlpha.md)（多关系图与 Pareto 选父）、[AlphaSeek](../notes/cards/2026_AlphaSeek.md)（研究轨迹演化）、[AlphaLogics](../notes/cards/2026_AlphaLogics.md)（先验中间表示）。
+[FactorLLM1.0](../notes/cards/2026_FactorLLM1.0.md) 用回测筛过的样本做监督微调，[CoCo-Alpha](../notes/deep/2026_CoCo-Alpha.md) 从生成轨迹提炼技能，再用蒸馏和策略优化训练。比较时要同时记录经验来源、参数更新方式和生成训练样本所需的评价预算，详见[生成器训练](generator_training_with_ic.md)。
 
 ### 2.10 相邻方法
 
-不是因子挖掘本身，但机制被已收录工作直接借用或可借用，例如 GFlowNet 的按奖励成比例采样、DSR 的风险寻求目标和多轮智能体的步骤级信用分配。逐篇见[可迁移的相邻方法](adjacent/transferable_methods.md)。
-
-代表工作：[GFlowNet](../notes/cards/2021_GFlowNet.md)、[Trajectory Balance](../notes/cards/2022_TrajectoryBalance.md)、[DSR](../notes/cards/2019_DSR.md)、[GiGPO](../notes/cards/2025_GiGPO.md)、[Tree-GRPO](../notes/cards/2025_Tree-GRPO.md)、[DeepMind AlphaEvolve](../notes/cards/2025_DeepMind-AlphaEvolve.md)、[Publication Bias](../notes/cards/2022_PublicationBias.md)、[Sequential Cauchy](../notes/cards/2023_SequentialCauchy.md)。
+[GFlowNet](../notes/cards/2021_GFlowNet.md) 的奖励比例采样可对照 AlphaSAGE 阅读。迁移到因子挖掘时，要重新检查奖励是否随因子池变化，以及能否从采样多样性推到信号互补性。直接借用、机制相似与迁移设想的证据见[相邻方法专题](adjacent/transferable_methods.md)。
 
 ### 2.11 过拟合控制与显著性检验
 
-这一组与 2.8 相邻，关注选择偏差诊断与显著性推断。经验信用校正、搜索赢家检验与候选族错误率控制有不同对象，不能据其一推断交付因子均有效。
-
-代表工作：[EvoQuantLab](../notes/cards/2026_EvoQuantLab.md)（等预算区块置换）、[AlphaMemo](../notes/cards/2026_AlphaMemo.md)（经验复用的选择偏差）、[AgenticFactorInvesting](../notes/cards/2026_AgenticFactorInvesting.md)（准入闸门与样本外冻结）、[Publication Bias](../notes/cards/2022_PublicationBias.md)（经验贝叶斯收缩与 FDR）、[Sequential Cauchy](../notes/cards/2023_SequentialCauchy.md)（满足假设时的渐近强 FWER 控制）。
+[EvoQuantLab](../notes/deep/2026_EvoQuantLab.md) 关注等预算搜索中的最高分，[Martingale-CEGAR](../notes/deep/2026_Martingale-CEGAR.md) 关注延迟反馈下的连续晋级。前者要重放产生赢家的选择过程，后者要核对逐步检验的条件与实际晋级数量。两种保证的对象和适用范围见[搜索规模与过拟合校正](search_multiplicity.md)。

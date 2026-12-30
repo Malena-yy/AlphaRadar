@@ -5,3 +5,5 @@ __pycache__/
 .idea/
 *.pdf
 /.venv/
+/WORKLOG.md
+/tmp_local/

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+type: dataset
+title: "AlphaRadar：因子挖掘研究地图"
+authors:
+  - name: AlphaRadar contributors
+message: "引用文献登记、笔记或专题时，请注明所用页面的固定版本与访问日期。引用论文的模型、数据或结论时，请同时引用论文原文。"
+url: "https://github.com/Malena-yy/AlphaRadar"
+license: CC-BY-4.0

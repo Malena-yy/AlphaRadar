@@ -1,21 +1,7 @@
-# Security Policy
+# 安全问题报告
 
-## Supported Versions
+如果发现 AlphaRadar 的索引脚本、自动检查或仓库配置可能导致不受信任的代码执行、凭据泄露或其他安全问题，请使用 [GitHub 私密漏洞报告](https://github.com/Malena-yy/AlphaRadar/security/advisories/new)。
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+请提供受影响的文件和提交、触发条件、最小复现步骤与可能影响。请移除令牌、个人信息和私有数据，修复前避免在公开 Issue、PR 或附件中披露利用细节。
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+论文结论、数据泄漏研究、链接失效与普通脚本错误可通过[贡献指南](CONTRIBUTING.md)中的公开渠道反馈。第三方论文实现的安全问题请直接联系对应项目的维护者。

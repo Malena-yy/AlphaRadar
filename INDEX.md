@@ -4,352 +4,462 @@
 >
 > 问题分两级：“主要针对”是论文动机所在、主要贡献针对的问题（至多 3 个）；“顺带涉及”是论文中有对应机制、但不是主要贡献的问题。
 
-共收录 73 篇（速读 66，精读 7）。
+共收录 106 篇论文，提供 106 篇速读卡、14 篇精读。精读论文同时附有速读卡。
 
-查找论文：[总表](#all-papers) · [按问题](#by-problem) · [实验口径](#setups) · [按路线](#by-route)。
+查找论文：[精读目录](#deep-reads) · [总表](#all-papers) · [按问题](#by-problem) · [实验口径](#setups) · [按路线](#by-route)。
 
 理解方法：[研究全景](topics/landscape.md) · [问题与应对机制](topics/problems.md) · [评估口径对照](topics/evaluation_protocol.md)；查看新工作与状态变化：[跟踪简报](digests/README.md)。
+
+<a id="deep-reads"></a>
+
+## 精读目录
+
+| 精读 | 研究机制 | 概览 |
+| --- | --- | --- |
+| [Martingale-CEGAR](notes/deep/2026_Martingale-CEGAR.md) | 按收益标签结算时滞分流累积证据，区分候选的可撤销试用权重与正式晋级。 | [速读](notes/cards/2026_Martingale-CEGAR.md) |
+| [Kernel Conditional Factors](notes/deep/2026_KernelConditionalFactors.md) | 在再生核希尔伯特空间估计特征到载荷的映射，同时学习因子和因子个数。 | [速读](notes/cards/2026_KernelConditionalFactors.md) |
+| [CoCo-Alpha](notes/deep/2026_CoCo-Alpha.md) | 把交易反馈轨迹归纳成生成技能，用带技能上下文的自身模型提供逐词元监督，联合组相对策略更新。 | [速读](notes/cards/2026_CoCo-Alpha.md) |
+| [AlphaResearch](notes/deep/2026_AlphaResearch.md) | 以父子因子平均 RankIC 绝对值之差评价局部编辑，将成功与失败经验归纳为改写规则。 | [速读](notes/cards/2026_AlphaResearch.md) |
+| [AlphaCheck](notes/deep/2026_AlphaCheck.md) | 在共同评价器下比较三种搜索框架与简单调用，分离重复运行、因子顺序和后续时间窗口的影响。 | [速读](notes/cards/2026_AlphaCheck.md) |
+| [Anchor Audit](notes/deep/2026_AnchorAudit.md) | 用类型规则检查公式对复权基准日是否不变，再固定因子池重设基准日，测量评价差异。 | [速读](notes/cards/2026_AnchorAudit.md) |
+| [QBX](notes/deep/2026_QBX.md) | 面向 alpha 程序的编译器：以版本化模块注册表和整策略端口 DAG 定义可审计的候选空间，编译期检查类型与时间可用性，并以内容寻址支持增量求值、去重与试验计数。 | [速读](notes/cards/2026_QBX.md) |
+| [FactorBench](notes/deep/2026_FactorBench.md) | 组合视角的挖掘基准：在共享数据与评估契约下，从因子、因子池到扣费组合三层，横向比较九种方法在五个股票市场产出的约五千个因子。 | [速读](notes/cards/2026_FactorBench.md) |
+| [EvoQuantLab](notes/deep/2026_EvoQuantLab.md) | 免训练遗传规划内循环加诊断外循环：以等预算置换检验审计搜索多重性，并在样本外前冻结协议与准入因子。 | [速读](notes/cards/2026_EvoQuantLab.md) |
+| [AlphaPADI](notes/deep/2026_AlphaPADI.md) | 以整个因子池为生成单元的层次化离散扩散：在池上下文中按叶、子树、整式三级改写公式，并用池级奖励的偏好学习训练生成器。 | [速读](notes/cards/2026_AlphaPADI.md) |
+| [AlphaSAGE](notes/deep/2025_AlphaSAGE.md) | AST + RGCN 编码公式结构，GFlowNet 按多信号奖励成比例采样多样因子。 | [速读](notes/cards/2025_AlphaSAGE.md) |
+| [AlphaGAT](notes/deep/2025_AlphaGAT.md) | CATimeMixer 生成神经 Alpha，再用 GAT + PPO 动态学习因子权重做组合选择。 | [速读](notes/cards/2025_AlphaGAT.md) |
+| [AlphaForge](notes/deep/2024_AlphaForge.md) | 生成器-预测器挖掘因子，使用阶段按近期表现动态筛选并加权组合。 | [速读](notes/cards/2024_AlphaForge.md) |
+| [AlphaGen](notes/deep/2023_AlphaGen.md) | 以 PPO 逐步生成 RPN 公式，用更新池并重估权重后的组合 IC 作为终端奖励。 | [速读](notes/cards/2023_AlphaGen.md) |
 
 <a id="all-papers"></a>
 
 ## 1. 总表
 
-按首次公开时间倒序。
+按首次公开时间倒序。版本号链接至笔记所据原文，发表版和 SSRN 记录另列。
 
 “问题”列先列主要针对的问题，括号内为顺带涉及的问题。
 
 | 时间 | 工作 | 一句话 | 问题 | 路线 | 链接 |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11 | **CosmosAlpha** | 把已评价因子组织成生成、结构、相关三类边的图，按 Pareto 前沿选父并引导 LLM 改写公式。 | P1 P7（P3 P8） | `formulaic` `llm-formula` | [arXiv](https://arxiv.org/abs/2611.04555) · [代码](https://github.com/wzhmtldswz/CosmosAlpha) · [速读](notes/cards/2026_CosmosAlpha.md) |
-| 2026-10 | **QBX**（ICAIF 2026） | 面向 alpha 程序的编译器：以版本化模块注册表和整策略端口 DAG 定义可审计的候选空间，编译期检查类型与时间可用性，并以内容寻址支持增量求值、去重与试验计数。 | P1 P6 P10（P2 P3 P5 P7） | `formulaic` `auditing` | [arXiv](https://arxiv.org/abs/2610.41689) · [速读](notes/cards/2026_QBX.md) · [精读](notes/deep/2026_QBX.md) |
-| 2026-10 | **LineageEvo** | 以因子谱系为搜索单位：谱系内经验改写 LLM 变异先验，并按质量与稀少度分层分配评价预算。 | P1 P7（P3） | `llm-formula` | [arXiv](https://arxiv.org/abs/2610.29663) · [速读](notes/cards/2026_LineageEvo.md) |
-| 2026-10 | **FactorBench** | 组合视角的挖掘基准：在共享数据与评估契约下，从因子、因子池到扣费组合三层，横向比较九种方法在五个股票市场产出的约五千个因子。 | P8 P10（P5 P7） | `pool-combination` `benchmark` | [arXiv](https://arxiv.org/abs/2610.06947) · [代码](https://github.com/ZhuoHan1998/FactorBench-Release) · [速读](notes/cards/2026_FactorBench.md) · [精读](notes/deep/2026_FactorBench.md) |
-| 2026-10 | **EvoQuantLab** | 免训练遗传规划内循环加诊断外循环：以等预算置换检验审计搜索多重性，并在样本外前冻结协议与准入因子。 | P3 P5 P6（P1 P2 P7 P10） | `formulaic` `llm-agent` | [arXiv](https://arxiv.org/abs/2610.17130) · [速读](notes/cards/2026_EvoQuantLab.md) · [精读](notes/deep/2026_EvoQuantLab.md) |
-| 2026-10 | **Det-MASO** | 多智能体神经因子生成：对智能体间相关矩阵加可微行列式惩罚抑制同质化，并按市场状态聚类分配专精。 | P7 P9（P2 P8） | `neural` | [arXiv](https://arxiv.org/abs/2610.34936) · [速读](notes/cards/2026_Det-MASO.md) |
-| 2026-10 | **Auditing LLM Alpha-Factor Mining**（ICAIF 2026 AI4F Workshop（非归档）） | 对一个已留存的 LLM 因子挖掘项目做三层审计：指标统计总体混用、按样本外结果筛选造成的留存偏差，以及对冻结表达式的全量再分析。 | P10（P6） | `auditing` | [arXiv](https://arxiv.org/abs/2610.29500) · [速读](notes/cards/2026_AuditingLLMAlpha.md) |
-| 2026-10 | **AlphaRLM** | 用 DAPO 训练 LLM 从文献思路直接构造可执行符号因子，奖励为可执行有效性与池化分组收益极差。 | P1 P4（P3 P6 P8） | `formulaic` `llm-formula` | [arXiv](https://arxiv.org/abs/2610.14959) · [速读](notes/cards/2026_AlphaRLM.md) |
-| 2026-10 | **AlphaPilot** | 用 GRPO 训练多轮调用评价工具的小型 LLM：按逐日市场描述提出 DSL 公式，依据真实评价与边际池贡献维护因子池。 | P4 P8 P9（P1 P3 P7） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2610.15488) · [速读](notes/cards/2026_AlphaPilot.md) |
-| 2026-10 | **AlphaPADI** | 以整个因子池为生成单元的层次化离散扩散：在池上下文中按叶、子树、整式三级改写公式，并用池级奖励的偏好学习训练生成器。 | P4 P7 P8（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2610.04959) · [速读](notes/cards/2026_AlphaPADI.md) · [精读](notes/deep/2026_AlphaPADI.md) |
-| 2026-10 | **AlphaLedger** | 以扣费组合边际贡献为教师特权上下文做在线策略蒸馏，训练本地生成器并按市场状态动态定池与配权。 | P4 P8 P9（P1 P6） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2610.23744) · [速读](notes/cards/2026_AlphaLedger.md) |
-| 2026-09 | **GoAnt** | 质量-多样性存档按无泄漏的执行画像组织小生境，在量价与订单簿数据上分配评价预算。 | P3 P7 P8（P5 P6 P10） | `formulaic` `llm-agent` `pool-combination` `data-space` | [arXiv](https://arxiv.org/abs/2609.08719) · [速读](notes/cards/2026_GoAnt.md) |
-| 2026-09 | **AlphaRJM** | 把终端评价的奖励与结果写入事件驱动的持久记忆，并用动作条件 SDE 粒子回报评论家引导池依赖的公式搜索。 | P4（P5） | `formulaic` | [arXiv](https://arxiv.org/abs/2609.08581) · [速读](notes/cards/2026_AlphaRJM.md) |
-| 2026-09 | **AlphaPareto**（NeurIPS 2026） | 冻结 LLM 把当前因子池编码进 PPO 状态以缓解池依赖奖励的非平稳，并把 IC、稳定性、稳健性与多样性四维奖励标量化。 | P4 P5 P7 | `formulaic` | [arXiv](https://arxiv.org/abs/2609.34188) · [代码](https://github.com/BiQiBaoWinner/AlphaPareto) · [速读](notes/cards/2026_AlphaPareto.md) |
-| 2026-09 | **AlphaDiverse** | 从多样化的 API 研究轨迹构造 SFT 数据，再用兼顾预测增益与多样性的联合 GRPO 训练本地 Planner / Realizer，缓解研究路径坍缩。 | P4 P7（P1 P5 P6 P8） | `llm-formula` | [arXiv](https://arxiv.org/abs/2609.29014) · [速读](notes/cards/2026_AlphaDiverse.md) |
-| 2026-08 | **AutoScientist-Quant** | 把因子发现、库筛选与模型搜索交给同一预算控制器，并隔离反馈窗与测试窗以修正前视。 | P3 P6 P8（P5 P7 P10） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2608.28632) · [速读](notes/cards/2026_AutoScientist-Quant.md) |
-| 2026-08 | **AlphaSeek** | LLM 以研究轨迹为单位演化公式因子：方向自动生成、AST 去冗余，并在组合层自迭代。 | P1 P7 P8（P2 P5 P9） | `formulaic` `llm-formula` | [arXiv](https://arxiv.org/abs/2608.13913) · [速读](notes/cards/2026_AlphaSeek.md) |
-| 2026-08 | **AlphaG-OPD** | 在 GFlowNet 公式搜索中用同前缀兄弟动作的配对终端评价做可靠性门控的局部蒸馏，固定评价预算下改进信用分配。 | P3 P4（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2608.01303) · [速读](notes/cards/2026_AlphaG-OPD.md) |
-| 2026-08 | **AgonAlpha** | 在冻结的研究工件上做搜索，由独立上下文的审稿者重跑与否决，并以感知未决状态的 MCTS 分配平台评价预算。 | P3 P10（P2 P5 P7） | `llm-agent` `auditing` | [arXiv](https://arxiv.org/abs/2608.11250) · [速读](notes/cards/2026_AgonAlpha.md) |
-| 2026-07 | **X-Alpha** | 把研报抽象为可执行研究路径存入持久研究记忆，以跨周期记忆路由改写探索方向与搜索空间。 | P1 P7 P9（P2 P5 P6） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2607.08332) · [速读](notes/cards/2026_X-Alpha.md) |
-| 2026-07 | **MAPLE** | 单个神经模型一次训练输出多个低相关 Alpha：统一预测头、极端秩加权列表损失与成对相关正则，各 Alpha 子组合等权聚合。 | P7（P8） | `neural` | [arXiv](https://arxiv.org/abs/2607.24131) · [速读](notes/cards/2026_MAPLE.md) |
-| 2026-07 | **AlphaSchema** | 以五元交易语义计划为搜索对象，代理奖励模型与配额选择器在 LLM 之外分配评价预算，LLM 只把选中的计划实现为因子代码。 | P1 P3（P2 P6 P7） | `llm-formula` | [arXiv](https://arxiv.org/abs/2607.26642) · [代码](https://github.com/JingyangYi/AlphaSchema) · [速读](notes/cards/2026_AlphaSchema.md) |
-| 2026-06 | **AlphaMemo** | 以父子 AST 差异为编辑单元、按父因子质量分桶校正残差信用，并加置信门与否决记忆的 LLM 因子挖掘智能体。 | P4 P5（P1 P7） | `llm-formula` | [arXiv](https://arxiv.org/abs/2606.20625) · [代码](https://github.com/jarrettyu/sspm) · [速读](notes/cards/2026_AlphaMemo.md) |
-| 2026-06 | **Agora/SJS** | 多智能体在密封评估下联合搜索交易信号与评价协议的自演化研究环境。 | P5 P6 | `llm-agent` | [arXiv](https://arxiv.org/abs/2606.29194) · [速读](notes/cards/2026_Agora-SJS.md) |
-| 2026-05 | **QuantEvolver** | 用 RFT（GRPO + DiCo 奖励）把评价反馈写进轻量 LLM 参数，代替提示词循环。 | P3 P4 P7（P1） | `llm-agent` | [arXiv](https://arxiv.org/abs/2605.15412) · [代码](https://github.com/QuantLLM/QuantEvolver) · [速读](notes/cards/2026_QuantEvolver.md) |
-| 2026-05 | **PRISM-VQ**（IJCAI 2026） | 用向量量化码本学离散隐因子、以码字路由生成动态载荷，并把先验因子直接纳入因子定价方程的选股模型。 | P2 P9（P5 P6 P8） | `neural` | [arXiv](https://arxiv.org/abs/2605.13407) · [代码](https://github.com/finxlab/PRISM-VQ) · [速读](notes/cards/2026_PRISM-VQ.md) |
-| 2026-04 | **MarketSenseAI** | 对一个已部署的多智能体 LLM 选股系统做组合层验证：实时生成信号规避前视，用随机零分布检验组合是否胜过运气。 | P5 P6（P8） | `benchmark` `adjacent` | [arXiv](https://arxiv.org/abs/2604.17327) · [速读](notes/cards/2026_MarketSenseAI.md) |
-| 2026-03 | **Hubble** | DSL / AST 安全沙箱加正负双通道 RAG 与因子家族感知评分，持久化全部诊断。 | P1 P7 P10（P8 P9） | `llm-formula` | [arXiv](https://arxiv.org/abs/2604.09601) · [速读](notes/cards/2026_Hubble.md) |
-| 2026-03 | **FactorEngine**（ICDM 2026） | 图灵完备程序因子：LLM 演化宏观逻辑，贝叶斯优化微观参数，研报知识启动。 | P1 P2（P3 P6） | `llm-agent` | [arXiv](https://arxiv.org/abs/2603.16365) · [速读](notes/cards/2026_FactorEngine.md) |
-| 2026-03 | **AlphaLogics** | 多智能体把市场逻辑做成可编译的先验，内外双循环交替优化逻辑与 DSL 因子。 | P1 P2（P3 P6 P9 P10） | `llm-formula` | [arXiv](https://arxiv.org/abs/2603.20247) · [速读](notes/cards/2026_AlphaLogics.md) |
-| 2026-03 | **AgenticFactorInvesting** | 智能体闭环提出经济假设、生成公式并按固定闸门准入，再以线性与 LightGBM 聚合构建多空组合。 | P5 P8（P2 P6） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2603.14288) · [速读](notes/cards/2026_AgenticFactorInvesting.md) |
-| 2026-02 | **QuantaAlpha** | 把 LLM 挖掘过程视为可演化轨迹，对高质量轨迹做局部变异与交叉。 | P2 P7 | `llm-formula` | [arXiv](https://arxiv.org/abs/2602.07085) · [代码](https://github.com/QuantaAlpha/QuantaAlpha) · [速读](notes/cards/2026_QuantaAlpha.md) |
-| 2026-02 | **FactorMiner** | 技能模块封装算子与评估协议，经验记忆记录应避开的高相关区域。 | P7（P3 P10） | `llm-formula` | [arXiv](https://arxiv.org/abs/2602.14670) · [速读](notes/cards/2026_FactorMiner.md) |
-| 2026-02 | **AlphaPROBE** | 在因子谱系有向无环图上检索父节点，沿演化路径有偏地生成新因子。 | P1 P7（P8） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2602.11917) · [代码](https://github.com/gta0804/AlphaPROBE) · [速读](notes/cards/2026_AlphaPROBE.md) |
-| 2026-01 | **Look-Ahead-Bench** | 在 LLM 交易智能体工作流中，用知识截止前后两个时期的超额收益落差衡量前视偏差，对比标准开源 LLM 与时点化模型。 | P6 | `benchmark` `adjacent` | [arXiv](https://arxiv.org/abs/2601.13770) · [代码](https://github.com/benstaf/lookaheadbench) · [速读](notes/cards/2026_Look-Ahead-Bench.md) |
-| 2026-01 | **AlphaCFG** | 用面向 alpha 的上下文无关文法约束语法、语义与长度，在其上做 RL 与 MCTS 搜索。 | P1（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2601.22119) · [代码](https://github.com/HanYang544/AlphaCFG) · [速读](notes/cards/2026_AlphaCFG.md) |
-| 2025-12 | **Alpha-R1** | 用 GRPO 训练 LLM 按市场状态推理因子启停，做因子筛选。 | P8 P9（P5 P6） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2512.23515) · [代码](https://github.com/FinStep-AI/Alpha-R1) · [速读](notes/cards/2025_Alpha-R1.md) |
-| 2025-11 | **CogAlpha**（ACL 2026（Volume 1: Long Papers）） | 七层 LLM 代理生成代码级 Alpha，经质量检查后做思考演化。 | P1 P2（P6） | `llm-formula` | [arXiv](https://arxiv.org/abs/2511.18850) · [速读](notes/cards/2025_CogAlpha.md) |
-| 2025-10 | **TextToAlpha** | LLM 抽取电话会指标、嵌入比对跨期变化，构成可解释的文本因子打分函数。 | P2 | `data-space` | [arXiv](https://arxiv.org/abs/2510.03195) · [速读](notes/cards/2025_TextToAlpha.md) |
-| 2025-09 | **Tree-GRPO**（ICLR 2026） | 以智能体步骤为节点做树搜索采样，用树内与树间的组相对优势从结果奖励构造过程信号。 | P3 P4 | `adjacent` | [arXiv](https://arxiv.org/abs/2509.21240) · [代码](https://github.com/AMAP-ML/Tree-GRPO) · [速读](notes/cards/2025_Tree-GRPO.md) |
-| 2025-09 | **AlphaSAGE**（ICLR 2026（Poster）） | AST + RGCN 编码公式结构，GFlowNet 按多信号奖励成比例采样多样因子。 | P4 P7 | `formulaic` | [arXiv](https://arxiv.org/abs/2509.25055) · [代码](https://github.com/BerkinChen/AlphaSAGE) · [速读](notes/cards/2025_AlphaSAGE.md) · [精读](notes/deep/2025_AlphaSAGE.md) |
-| 2025-08 | **TreEvo** | 把 LLM 的扁平思路改写为层次化思路树并在树上演化，扩大有效搜索空间、缓解位置偏差。 | P1 P3（P2 P7） | `llm-formula` | [arXiv](https://arxiv.org/abs/2508.16334) · [速读](notes/cards/2025_TreEvo.md) |
-| 2025-08 | **AlphaEval**（KDD 2026） | 免回测、可并行的公式 Alpha 评估框架：从预测力、时间稳定性、扰动稳健性、金融逻辑与多样性五个维度评价挖掘出的因子集。 | P3 P10（P2 P7 P8） | `pool-combination` `benchmark` | [arXiv](https://arxiv.org/abs/2508.13174) · [代码](https://github.com/LeoDingggg/AlphaEval) · [速读](notes/cards/2025_AlphaEval.md) |
-| 2025-07 | **TLRS** | 以专家因子子序列匹配做轨迹级奖励塑形，并用奖励中心化稳定训练。 | P4 | `formulaic` | [arXiv](https://arxiv.org/abs/2507.20263) · [速读](notes/cards/2025_TLRS.md) |
-| 2025-07 | **EFS** | LLM 演化可执行的资产打分因子，用于只选 Top-m 资产的稀疏组合。 | P8（P7） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2507.17211) · [速读](notes/cards/2025_EFS.md) |
-| 2025-06 | **DeepMind AlphaEvolve** | 由 LLM 集成改写代码、自动评价器打分、程序库驱动演化的代码优化智能体；与 2021 年的因子挖掘论文 AlphaEvolve 无关。 | P1（P2 P3 P7） | `adjacent` | [arXiv](https://arxiv.org/abs/2506.13131) · [速读](notes/cards/2025_DeepMind-AlphaEvolve.md) |
-| 2025-05 | **RD-Agent(Q)**（NeurIPS 2025） | 多智能体分别迭代因子与模型，用 Thompson 采样调度二者的联合优化。 | P8（P7） | `llm-agent` | [arXiv](https://arxiv.org/abs/2505.15155) · [代码](https://github.com/microsoft/RD-Agent) · [速读](notes/cards/2025_RD-Agent-Quant.md) |
-| 2025-05 | **GiGPO**（NeurIPS 2025） | 多轮 LLM 智能体强化学习中，按回合与锚点状态两级分组估计相对优势，无需 critic 与额外 rollout。 | P4 | `adjacent` | [arXiv](https://arxiv.org/abs/2505.10978) · [代码](https://github.com/langfengQ/verl-agent) · [速读](notes/cards/2025_GiGPO.md) |
-| 2025-05 | **AlphaQCM**（ICML 2025） | 分布式强化学习估计奖励方差（QCM），作为非平稳稀疏奖励下的探索奖励。 | P4 | `formulaic` | [论文](https://openreview.net/forum?id=3sXMHlhBSs) · [代码](https://github.com/ZhuZhouFan/AlphaQCM) · [速读](notes/cards/2025_AlphaQCM.md) |
-| 2025-05 | **Alpha-Jungle**（AAAI 2026） | LLM 驱动的 MCTS 逐步精炼公式，多维评价并规避高频子树。 | P1 P7（P5 P8） | `llm-formula` | [arXiv](https://arxiv.org/abs/2505.11122) · [速读](notes/cards/2025_Alpha-Jungle.md) |
-| 2025-02 | **AlphaAgent**（KDD 2025） | 多智能体闭环，以 AST 原创性、假设一致性与复杂度正则对抗因子衰减。 | P7 P9（P2 P5） | `llm-formula` | [arXiv](https://arxiv.org/abs/2502.16789) · [代码](https://github.com/RndmVariableQ/AlphaAgent) · [速读](notes/cards/2025_AlphaAgent.md) |
-| 2025 | **CAVB**（IJCAI 2025（Main Track）） | 对抗变分贝叶斯学习共同隐因子，对比学习区分分位条件载荷，以历史因子均值预测收益。 | P2（P7） | `neural` | [论文](https://www.ijcai.org/proceedings/2025/842) · [速读](notes/cards/2025_CAVB.md) |
-| 2025 | **AlphaGAT**（IJCAI 2025） | CATimeMixer 生成神经 Alpha，再用 GAT + PPO 动态学习因子权重做组合选择。 | P2 P8（P7） | `neural` `pool-combination` | [论文](https://www.ijcai.org/proceedings/2025/834) · [速读](notes/cards/2025_AlphaGAT.md) · [精读](notes/deep/2025_AlphaGAT.md) |
-| 2024-12 | **Warm Start GP** | 用一条有效 alpha 的结构热启动遗传规划，只允许同结构受限交叉，在有限子空间内挖矿并增强原因子。 | P1 P7（P2 P3 P5） | `formulaic` | [arXiv](https://arxiv.org/abs/2412.00896) · [速读](notes/cards/2024_WarmStartGP.md) |
-| 2024-09 | **QFR**（IEEE Transactions on Signal Processing 2025） | 用带贪婪基线、无价值网络的 REINFORCE 替代 PPO，并以信息比率提升稳定性。 | P4 P9 | `formulaic` | [arXiv](https://arxiv.org/abs/2409.05144) · [速读](notes/cards/2024_QFR.md) |
-| 2024-09 | **LLM Strategy Finding** | 从多模态财经材料抽取策略要素形成种子 Alpha，经多智能体评估后动态加权。 | P1 P8 | `llm-formula` | [arXiv](https://arxiv.org/abs/2409.06289) · [代码](https://github.com/kouzhizhuo/Automate-Strategy-Finding-with-LLM-in-Quant-investment) · [速读](notes/cards/2024_LLMStrategyFinding.md) |
-| 2024-08 | **HRFT/IRFT**（WWW 2025（Industry Track）） | Transformer 以符号-数值混合词表端到端生成含常数的高频风险因子公式。 | P2 | `data-space` | [arXiv](https://arxiv.org/abs/2408.01271) · [代码](https://github.com/wencyxu/IRF-LLM-accepted-at-WWW25-) · [速读](notes/cards/2024_HRFT.md) |
-| 2024-06 | **AlphaForge**（AAAI 2025） | 生成器-预测器挖掘因子，使用阶段按近期表现动态筛选并加权组合。 | P4 P8 P9（P3 P7） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2406.18394) · [代码](https://github.com/dulyhao/alphaforge) · [速读](notes/cards/2024_AlphaForge.md) · [精读](notes/deep/2024_AlphaForge.md) |
-| 2024-06 | **Alpha2** | 把公式生成改为带寄存器的程序构造，搜索中做维度检查，由 RL 引导 MCTS。 | P1（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2406.16505) · [代码](https://github.com/x35f/alpha2) · [速读](notes/cards/2024_Alpha2.md) |
-| 2024-02 | **RiskMiner**（ICAIF 2024） | 风险偏好 MCTS：合法中间表达式即时奖励，并惩罚与已有因子的重复。 | P1 P4（P7 P8） | `formulaic` | [arXiv](https://arxiv.org/abs/2402.07080) · [速读](notes/cards/2024_RiskMiner.md) |
-| 2024-02 | **QuantAgent** | 内外双循环的自改进 LLM 智能体，持续积累交易信号知识库。 | P1（P4） | `llm-formula` | [arXiv](https://arxiv.org/abs/2402.03755) · [速读](notes/cards/2024_QuantAgent.md) |
-| 2024-02 | **Alpha-GPT 2.0** | 把人在回路的 LLM 交互扩展到研究、建模、分析的完整量化研究流程。 | P1（P8） | `llm-formula` | [arXiv](https://arxiv.org/abs/2402.09746) · [速读](notes/cards/2024_Alpha-GPT2.md) |
-| 2024-01 | **Synergistic RL**（ICOIN 2024） | 在 AlphaGen 上扩展算子与长窗口，并用优质种子公式引导探索。 | P1（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2401.02710) · [速读](notes/cards/2024_SynergisticRL.md) |
-| 2023-07 | **Alpha-GPT**（EMNLP 2025（System Demonstrations）） | 人机交互的 LLM 因子挖掘：想法生成、公式实现与结果复盘，配合遗传规划搜索。 | P1（P2） | `llm-formula` | [arXiv](https://arxiv.org/abs/2308.00016) · [速读](notes/cards/2023_Alpha-GPT.md) |
-| 2023-05 | **AlphaGen**（KDD 2023（ADS Track）） | 把 RPN 公式生成建模为 MDP，用因子池组合 IC 的边际贡献作为 PPO 奖励。 | P7 P8（P1 P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2306.12964) · [代码](https://github.com/ICT-FinD-Lab/alphagen) · [速读](notes/cards/2023_AlphaGen.md) |
-| 2023-03 | **Sequential Cauchy** | 把全局 Cauchy 组合检验递归施于升序 p 值的后缀，实现强 FWER 控制并能指认个体显著项的多重检验程序。 | P5（P7 P10） | `adjacent` | [arXiv](https://arxiv.org/abs/2303.13406) · [速读](notes/cards/2023_SequentialCauchy.md) |
-| 2022-09 | **Publication Bias** | 综述资产定价研究的发表偏差：四条元研究事实、经验贝叶斯收缩与 FDR 校正，并澄清样本外衰减等常见误读。 | P5（P9 P10） | `adjacent` | [arXiv](https://arxiv.org/abs/2209.13623) · [代码](https://github.com/chenandrewy/PBR) · [速读](notes/cards/2022_PublicationBias.md) |
-| 2022-01 | **Trajectory Balance**（NeurIPS 2022） | 提出轨迹平衡目标，在完整轨迹上约束 GFlowNet 流量一致，改进长序列的信用分配。 | P4（P7） | `adjacent` | [arXiv](https://arxiv.org/abs/2201.13259) · [代码](https://github.com/GFNOrg/gflownet/tree/trajectory_balance) · [速读](notes/cards/2022_TrajectoryBalance.md) |
-| 2021-06 | **GFlowNet**（NeurIPS 2021） | 学习按奖励成比例采样离散对象的生成策略，用于生成多样的高奖励候选。 | P7（P3 P4） | `adjacent` | [arXiv](https://arxiv.org/abs/2106.04399) · [代码](https://github.com/bengioe/gflownet) · [速读](notes/cards/2021_GFlowNet.md) |
-| 2021-03 | **AlphaEvolve**（SIGMOD 2021（Data Science and Engineering Track）） | AutoML 进化搜索，引入矩阵 / 向量算子与行业关系，并剪枝冗余表达式。 | P2 P7（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2103.16196) · [速读](notes/cards/2021_AlphaEvolve.md) |
-| 2020-02 | **AutoAlpha** | 从低阶根基因逐层扩展的遗传规划，配合 PCA 近似的质量-多样性搜索。 | P1 P7（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2002.08245) · [速读](notes/cards/2020_AutoAlpha.md) |
-| 2019-12 | **DSR**（ICLR 2021） | 用 RNN 自回归生成表达式，以风险寻求策略梯度只按高分位样本更新，用于符号回归。 | P4（P1） | `adjacent` | [arXiv](https://arxiv.org/abs/1912.04871) · [代码](https://github.com/brendenpetersen/deep-symbolic-regression) · [速读](notes/cards/2019_DSR.md) |
-| 2016-01 | **Alpha101**（Wilmott Magazine 2016） | 公开 101 个实盘使用过的公式 Alpha，是后续自动挖掘的基础因子库与基准。 | — | `formulaic` | [arXiv](https://arxiv.org/abs/1601.00991) · [速读](notes/cards/2016_Alpha101.md) |
+| 2026-12 | **VolSDEFactor** | 按候选入池并重拟合后的波动率预测增益训练文法策略，公式用于参数化局部随机波动过程。 | P3 P4 | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.03947) · [v1](https://arxiv.org/pdf/2612.03947v1) · [速读](notes/cards/2026_VolSDEFactor.md) |
+| 2026-12 | **VariantTree** | 按后代改善概率与使用折扣选择父代，在同一程序树中联合优化代码变体与数值参数。 | P1 P3（P7） | `llm-formula` `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.33636) · [v1](https://arxiv.org/pdf/2612.33636v1) · [速读](notes/cards/2026_VariantTree.md) |
+| 2026-12 | **Spectral Peer Factors** | 对上一年文本表示做最优传输与谱分解，无需历史收益即可构造共同风险因子的模拟组合。 | P2 | `statistical` `data-space` | [arXiv](https://arxiv.org/abs/2612.33508) · [v1](https://arxiv.org/pdf/2612.33508v1) · [代码](https://github.com/marcusinthesky/PricingPerspective) · [速读](notes/cards/2026_SpectralPeerFactors.md) |
+| 2026-12 | **SWELL**（IAAI 2027（据 arXiv 版本说明）） | 用少量披露段落上的语言模型判断训练轻量分类器，在后续披露中持续构造公司特征。 | P2 P3 | `data-space` | [arXiv](https://arxiv.org/abs/2612.11667) · [v1](https://arxiv.org/pdf/2612.11667v1) · [速读](notes/cards/2026_SWELL.md) |
+| 2026-12 | **QuantModelBench** | 冻结智能体提交的代码，在因子择时与多因子选股任务上逐月评价未来 12 期的泛化。 | P8 P10（P5） | `benchmark` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.22068) · [v1](https://arxiv.org/pdf/2612.22068v1) · [速读](notes/cards/2026_QuantModelBench.md) |
+| 2026-12 | **QuantCrew** | 分离实现、复核与裁决，样本或协议不匹配时保留未决结论，涵盖因子定价复现。 | P6 P10 | `auditing` `llm-agent` `benchmark` | [arXiv](https://arxiv.org/abs/2612.08834) · [v1](https://arxiv.org/pdf/2612.08834v1) · [速读](notes/cards/2026_QuantCrew.md) |
+| 2026-12 | **QBX Process**（AAAI 2027 FinFM Workshop（据 arXiv，接收稿标题以 a Typed Research API 代替 QBX）） | 对齐加权词元预算，记录失败、重复、提名与重放，分别测试未来日期和未见股票。 | P3 P10（P5） | `benchmark` `auditing` `data-space` | [arXiv](https://arxiv.org/abs/2612.10760) · [v1](https://arxiv.org/pdf/2612.10760v1) · [速读](notes/cards/2026_QBXProcess.md) |
+| 2026-12 | **Martingale-CEGAR** | 按收益标签结算时滞分流累积证据，区分候选的可撤销试用权重与正式晋级。 | P5 P6（P8） | `pool-combination` `auditing` | [arXiv](https://arxiv.org/abs/2612.26143) · [v1](https://arxiv.org/pdf/2612.26143v1) · [速读](notes/cards/2026_Martingale-CEGAR.md) · [精读](notes/deep/2026_Martingale-CEGAR.md) |
+| 2026-12 | **LEXICON**（KDD 2027（据 arXiv，本文为扩展版）） | 用最优传输将语言锚点组合为因子，复用组合权重计算个股载荷并分解预测贡献。 | P2 | `neural` | [arXiv](https://arxiv.org/abs/2612.23417) · [v1](https://arxiv.org/pdf/2612.23417v1) · [代码](https://github.com/finxlab/lexicon) · [速读](notes/cards/2026_LEXICON.md) |
+| 2026-12 | **Kernel Conditional Factors** | 在再生核希尔伯特空间估计特征到载荷的映射，同时学习因子和因子个数。 | P2 | `statistical` | [arXiv](https://arxiv.org/abs/2612.39817) · [v1](https://arxiv.org/pdf/2612.39817v1) · [速读](notes/cards/2026_KernelConditionalFactors.md) · [精读](notes/deep/2026_KernelConditionalFactors.md) |
+| 2026-12 | **FinDO** | 把市场信息、假设、实验与决策写入按时点组织的对象体系，限定研究智能体可访问的信息和动作。 | P6 P10（P7） | `llm-agent` `auditing` `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.25869) · [v1](https://arxiv.org/pdf/2612.25869v1) · [速读](notes/cards/2026_FinDO.md) |
+| 2026-12 | **FactorLLM1.0** | 以研报、因子库和回测筛过的蒸馏样本微调模型，分别评价知识、解释和独立及增量因子表现。 | P4 P10（P8） | `llm-formula` `benchmark` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.41077) · [v1](https://arxiv.org/pdf/2612.41077v1) · [评测工具](https://github.com/alphaend-labs/factorllm-benchmark) · [速读](notes/cards/2026_FactorLLM1.0.md) |
+| 2026-12 | **Economic Embeddings** | 以条件回答概率表示新闻经济属性，结合通用嵌入提取现金流与预期修正等信号，检查知识截止后表现。 | P2（P6） | `data-space` | [arXiv](https://arxiv.org/abs/2612.17923) · [v1](https://arxiv.org/pdf/2612.17923v1) · [速读](notes/cards/2026_EconomicEmbeddings.md) |
+| 2026-12 | **DIVO-Factors**（PRICAI 2026（据 arXiv 接收说明）） | 为入选因子保存生成环境、动作和评价证据，跟踪跨期表现并按事件签名重放审计记录。 | P9 P10（P3） | `auditing` `pool-combination` | [arXiv](https://arxiv.org/abs/2612.21811) · [v1](https://arxiv.org/pdf/2612.21811v1) · [速读](notes/cards/2026_DIVO-Factors.md) |
+| 2026-12 | **CoCo-Alpha** | 把交易反馈轨迹归纳成生成技能，用带技能上下文的自身模型提供逐词元监督，联合组相对策略更新。 | P4 | `llm-formula` `llm-agent` | [arXiv](https://arxiv.org/abs/2612.23219) · [v1](https://arxiv.org/pdf/2612.23219v1) · [速读](notes/cards/2026_CoCo-Alpha.md) · [精读](notes/deep/2026_CoCo-Alpha.md) |
+| 2026-12 | **AlphaResearch** | 以父子因子平均 RankIC 绝对值之差评价局部编辑，将成功与失败经验归纳为改写规则。 | P1 P4 | `llm-formula` `llm-agent` | [arXiv](https://arxiv.org/abs/2612.30481) · [v1](https://arxiv.org/pdf/2612.30481v1) · [速读](notes/cards/2026_AlphaResearch.md) · [精读](notes/deep/2026_AlphaResearch.md) |
+| 2026-12 | **AlphaCheck** | 在共同评价器下比较三种搜索框架与简单调用，分离重复运行、因子顺序和后续时间窗口的影响。 | P5 P10（P9） | `benchmark` `auditing` | [arXiv](https://arxiv.org/abs/2612.42080) · [v1](https://arxiv.org/pdf/2612.42080v1) · [代码](https://github.com/Sail-Lab-AI/alpha-check) · [速读](notes/cards/2026_AlphaCheck.md) · [精读](notes/deep/2026_AlphaCheck.md) |
+| 2026-11 | **StockASkill** | 将 7+1 因子打分与约束优化、整手交易及本地截面筛选结合。 | P8（P3） | `pool-combination` | [arXiv](https://arxiv.org/abs/2611.09528) · [v1](https://arxiv.org/pdf/2611.09528v1) · [代码](https://github.com/axjing/stockaskill) · [速读](notes/cards/2026_StockASkill.md) |
+| 2026-11 | **S2E-Search** | 依公告发布时间重建可用字段，编译带期间类型的表达式，在固定预算下分离配置与自适应调度的贡献。 | P6 P10（P3） | `formulaic` `llm-agent` `auditing` | [arXiv](https://arxiv.org/abs/2612.02480) · [v1](https://arxiv.org/pdf/2612.02480v1) · [速读](notes/cards/2026_S2E-Search.md) |
+| 2026-11 | **Report2Alpha-Bench** | 智能体依据研报迭代生成因子，按开发期固定规则选低相关池，再用未来数据做风格调整后评价。 | P5 P10（P6 P7） | `benchmark` `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2611.27635) · [v1](https://arxiv.org/pdf/2611.27635v1) · [速读](notes/cards/2026_Report2Alpha-Bench.md) |
+| 2026-11 | **Pooled Volatility Factors** | 把分组波动率自回归写成具有组别动态和个股载荷的因子模型，评价样本外最小方差组合。 | P8（P2） | `statistical` `pool-combination` | [arXiv](https://arxiv.org/abs/2611.23952) · [v1](https://arxiv.org/pdf/2611.23952v1) · [速读](notes/cards/2026_PooledVolatilityFactors.md) |
+| 2026-11 | **Market-Specific Momentum** | 按市场和动量特征分别拟合核回归响应曲线，比较市场特有的非线性信号与全局模型。 | P2 | `statistical` | [arXiv](https://arxiv.org/abs/2611.15646) · [v1](https://arxiv.org/pdf/2611.15646v1) · [速读](notes/cards/2026_Market-SpecificMomentum.md) |
+| 2026-11 | **MC-JEPA** | 训练时用其他股票未来目标嵌入构造留一市场条件，通过个股载荷学习敞口，推理时只用本股信息。 | P2 | `neural` `data-space` | [arXiv](https://arxiv.org/abs/2611.13572) · [v1](https://arxiv.org/pdf/2611.13572v1) · [代码](https://github.com/OpenFinMind/MC-JEPA) · [速读](notes/cards/2026_MC-JEPA.md) |
+| 2026-11 | **LLM Trading Evidence Audit** | 预注册 91 篇交易与因子挖掘论文的编码规则，逐项核对测试窗口、成本和模型知识截止。 | P6 P10（P8） | `auditing` | [arXiv](https://arxiv.org/abs/2611.18934) · [v1](https://arxiv.org/pdf/2611.18934v1) · [代码](https://github.com/henryzhangpku/llm-trading-evidence-audit) · [速读](notes/cards/2026_LLMTradingEvidenceAudit.md) |
+| 2026-11 | **KAPM** | 用两层 Kolmogorov–Arnold 网络先聚合公司特征为合成因子，再估计其与预期收益的非线性关系。 | P2 P7 | `neural` | [arXiv](https://arxiv.org/abs/2611.41373) · [v2](https://arxiv.org/pdf/2611.41373v2) · [速读](notes/cards/2026_KAPM.md) |
+| 2026-11 | **Historical Visual Retrieval** | 把历史价格图编码为向量，用相似图形的后续收益构造可追溯到历史样本的截面信号。 | P2 | `neural` `data-space` | [arXiv](https://arxiv.org/abs/2611.23723) · [v1](https://arxiv.org/pdf/2611.23723v1) · [速读](notes/cards/2026_HistoricalVisualRetrieval.md) |
+| 2026-11 | **Global Seasonality** | 按期货市场拟合非线性季节信号，滚动比较不同周期的换手与扣费组合贡献。 | P8 | `statistical` `pool-combination` | [arXiv](https://arxiv.org/abs/2611.15657) · [v1](https://arxiv.org/pdf/2611.15657v1) · [速读](notes/cards/2026_GlobalSeasonality.md) |
+| 2026-11 | **GIDF** | 以去掉主特征模态后的收益关系构图，估计相互依赖的股票载荷，用单因子模型残差做统计套利。 | P2 | `neural` | [arXiv](https://arxiv.org/abs/2611.34209) · [v2](https://arxiv.org/pdf/2611.34209v2) · [速读](notes/cards/2026_GIDF.md) |
+| 2026-11 | **FToken** | 将单个因子的全截面编码为一个词元，同时建模因子间与股票间关系，再合并两路预测。 | P2 | `neural` `pool-combination` | [arXiv](https://arxiv.org/abs/2611.30112) · [v1](https://arxiv.org/pdf/2611.30112v1) · [速读](notes/cards/2026_FToken.md) |
+| 2026-11 | **CosmosAlpha** | 把已评价因子组织成生成、结构、相关三类边的图，按 Pareto 前沿选父并引导 LLM 改写公式。 | P1 P7（P3 P8） | `formulaic` `llm-formula` | [arXiv](https://arxiv.org/abs/2611.04555) · [v1](https://arxiv.org/pdf/2611.04555v1) · [v2](https://arxiv.org/pdf/2611.04555v2) · [代码](https://github.com/wzhmtldswz/CosmosAlpha) · [速读](notes/cards/2026_CosmosAlpha.md) |
+| 2026-11 | **Boolean Factor Portfolios** | 把阈值持仓规则写成布尔函数，用 Walsh 分解拆出单信号和交互暴露并考察换手成本。 | P2 P8 | `pool-combination` `formulaic` | [arXiv](https://arxiv.org/abs/2611.09834) · [v1](https://arxiv.org/pdf/2611.09834v1) · [速读](notes/cards/2026_BooleanFactorPortfolios.md) |
+| 2026-11 | **AutoAlphaBench** | 分别评估执行给定假设、限定方向、自主选题和参考前序提案，比较因子质量、多样性与组合表现。 | P7 P10（P8） | `benchmark` `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2611.37610) · [v2](https://arxiv.org/pdf/2611.37610v2) · [速读](notes/cards/2026_AutoAlphaBench.md) |
+| 2026-11 | **Auto-Alpha** | 从研报提取假设，以测试驱动实现、语义与定量复核及人工准入维护因子库和经验库。 | P1 P10（P7） | `llm-agent` `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2611.25732) · [v1](https://arxiv.org/pdf/2611.25732v1) · [速读](notes/cards/2026_Auto-Alpha.md) |
+| 2026-11 | **Anchor Audit** | 用类型规则检查公式对复权基准日是否不变，再固定因子池重设基准日，测量评价差异。 | P6 P10 | `auditing` `formulaic` | [arXiv](https://arxiv.org/abs/2611.07751) · [v2](https://arxiv.org/pdf/2611.07751v2) · [速读](notes/cards/2026_AnchorAudit.md) · [精读](notes/deep/2026_AnchorAudit.md) |
+| 2026-10 | **QBX**（ICAIF 2026） | 面向 alpha 程序的编译器：以版本化模块注册表和整策略端口 DAG 定义可审计的候选空间，编译期检查类型与时间可用性，并以内容寻址支持增量求值、去重与试验计数。 | P1 P6 P10（P2 P3 P5 P7） | `formulaic` `auditing` | [arXiv](https://arxiv.org/abs/2610.41689) · [v1](https://arxiv.org/html/2610.41689v1) · [发表版](https://doi.org/10.1145/3858063.3858768) · [速读](notes/cards/2026_QBX.md) · [精读](notes/deep/2026_QBX.md) |
+| 2026-10 | **LineageEvo** | 以因子谱系为搜索单位：谱系内经验改写 LLM 变异先验，并按质量与稀少度分层分配评价预算。 | P1 P7（P3） | `llm-formula` | [arXiv](https://arxiv.org/abs/2610.29663) · [v1](https://arxiv.org/pdf/2610.29663v1) · [速读](notes/cards/2026_LineageEvo.md) |
+| 2026-10 | **FactorBench** | 组合视角的挖掘基准：在共享数据与评估契约下，从因子、因子池到扣费组合三层，横向比较九种方法在五个股票市场产出的约五千个因子。 | P8 P10（P5 P7） | `pool-combination` `benchmark` | [arXiv](https://arxiv.org/abs/2610.06947) · [v1](https://arxiv.org/html/2610.06947v1) · [代码](https://github.com/ZhuoHan1998/FactorBench-Release) · [速读](notes/cards/2026_FactorBench.md) · [精读](notes/deep/2026_FactorBench.md) |
+| 2026-10 | **EvoQuantLab** | 免训练遗传规划内循环加诊断外循环：以等预算置换检验审计搜索多重性，并在样本外前冻结协议与准入因子。 | P3 P5 P6（P1 P2 P7 P10） | `formulaic` `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2610.17130) · [v2](https://arxiv.org/html/2610.17130v2) · [速读](notes/cards/2026_EvoQuantLab.md) · [精读](notes/deep/2026_EvoQuantLab.md) |
+| 2026-10 | **Det-MASO** | 多智能体神经因子生成：对智能体间相关矩阵加可微行列式惩罚抑制同质化，并按市场状态聚类分配专精。 | P7 P9（P2 P8） | `neural` | [arXiv](https://arxiv.org/abs/2610.34936) · [v1](https://arxiv.org/pdf/2610.34936v1) · [SSRN](https://doi.org/10.2139/ssrn.6833493) · [速读](notes/cards/2026_Det-MASO.md) |
+| 2026-10 | **Auditing LLM Alpha-Factor Mining**（ICAIF 2026 AI4F Workshop（非归档）） | 对一个已留存的 LLM 因子挖掘项目做三层审计：指标统计总体混用、按样本外结果筛选造成的留存偏差，以及对冻结表达式的全量再分析。 | P10（P6） | `auditing` | [arXiv](https://arxiv.org/abs/2610.29500) · [v1](https://arxiv.org/pdf/2610.29500v1) · [速读](notes/cards/2026_AuditingLLMAlpha.md) |
+| 2026-10 | **AlphaRLM** | 用 DAPO 训练 LLM 从文献思路直接构造可执行符号因子，奖励为可执行有效性与池化分组收益极差。 | P1 P4（P3 P6 P8） | `formulaic` `llm-formula` | [arXiv](https://arxiv.org/abs/2610.14959) · [v3](https://arxiv.org/pdf/2610.14959v3) · [速读](notes/cards/2026_AlphaRLM.md) |
+| 2026-10 | **AlphaPilot** | 用 GRPO 训练多轮调用评价工具的小型 LLM：按逐日市场描述提出 DSL 公式，依据真实评价与边际池贡献维护因子池。 | P4 P8 P9（P1 P3 P7） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2610.15488) · [v1](https://arxiv.org/pdf/2610.15488v1) · [速读](notes/cards/2026_AlphaPilot.md) |
+| 2026-10 | **AlphaPADI** | 以整个因子池为生成单元的层次化离散扩散：在池上下文中按叶、子树、整式三级改写公式，并用池级奖励的偏好学习训练生成器。 | P4 P7 P8（P3） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2610.04959) · [v2](https://arxiv.org/html/2610.04959v2) · [速读](notes/cards/2026_AlphaPADI.md) · [精读](notes/deep/2026_AlphaPADI.md) |
+| 2026-10 | **AlphaLedger** | 以扣费组合边际贡献为教师特权上下文做在线策略蒸馏，训练本地生成器并按市场状态动态定池与配权。 | P4 P8 P9（P1 P6） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2610.23744) · [v1](https://arxiv.org/pdf/2610.23744v1) · [速读](notes/cards/2026_AlphaLedger.md) |
+| 2026-09 | **GoAnt** | 质量-多样性存档按无泄漏的执行画像组织小生境，在量价与订单簿数据上分配评价预算。 | P3 P7 P8（P5 P6 P10） | `formulaic` `llm-agent` `pool-combination` `data-space` | [arXiv](https://arxiv.org/abs/2609.08719) · [v2](https://arxiv.org/pdf/2609.08719v2) · [速读](notes/cards/2026_GoAnt.md) |
+| 2026-09 | **AlphaRJM** | 把终端评价的奖励与结果写入事件驱动的持久记忆，并用动作条件 SDE 粒子回报评论家引导池依赖的公式搜索。 | P4（P5） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2609.08581) · [v1](https://arxiv.org/pdf/2609.08581v1) · [速读](notes/cards/2026_AlphaRJM.md) |
+| 2026-09 | **AlphaPareto**（NeurIPS 2026） | 冻结 LLM 把当前因子池编码进 PPO 状态以缓解池依赖奖励的非平稳，并把 IC、稳定性、稳健性与多样性四维奖励标量化。 | P4 P5 P7 | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2609.34188) · [v1](https://arxiv.org/pdf/2609.34188v1) · [代码](https://github.com/BiQiBaoWinner/AlphaPareto) · [速读](notes/cards/2026_AlphaPareto.md) |
+| 2026-09 | **AlphaDiverse** | 从多样化的 API 研究轨迹构造 SFT 数据，再用兼顾预测增益与多样性的联合 GRPO 训练本地 Planner / Realizer，缓解研究路径坍缩。 | P4 P7（P1 P5 P6 P8） | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2609.29014) · [v1](https://arxiv.org/pdf/2609.29014v1) · [速读](notes/cards/2026_AlphaDiverse.md) |
+| 2026-08 | **AutoScientist-Quant** | 把因子发现、库筛选与模型搜索交给同一预算控制器，并隔离反馈窗与测试窗以修正前视。 | P3 P6 P8（P5 P7 P10） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2608.28632) · [v2](https://arxiv.org/pdf/2608.28632v2) · [SSRN](https://doi.org/10.2139/ssrn.7300218) · [速读](notes/cards/2026_AutoScientist-Quant.md) |
+| 2026-08 | **AlphaG-OPD** | 在 GFlowNet 公式搜索中用同前缀兄弟动作的配对终端评价做可靠性门控的局部蒸馏，固定评价预算下改进信用分配。 | P3 P4（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2608.01303) · [v1](https://arxiv.org/pdf/2608.01303v1) · [速读](notes/cards/2026_AlphaG-OPD.md) |
+| 2026-08 | **AgonAlpha** | 在冻结的研究工件上做搜索，由独立上下文的审稿者重跑与否决，并以感知未决状态的 MCTS 分配平台评价预算。 | P3 P10（P2 P5 P7） | `llm-agent` `auditing` `llm-formula` | [arXiv](https://arxiv.org/abs/2608.11250) · [v1](https://arxiv.org/pdf/2608.11250v1) · [速读](notes/cards/2026_AgonAlpha.md) |
+| 2026-07 | **X-Alpha** | 把研报抽象为可执行研究路径存入持久研究记忆，以跨周期记忆路由改写探索方向与搜索空间。 | P1 P7 P9（P2 P5 P6） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2607.08332) · [v3](https://arxiv.org/pdf/2607.08332v3) · [速读](notes/cards/2026_X-Alpha.md) |
+| 2026-07 | **MAPLE** | 单个神经模型一次训练输出多个低相关 Alpha：统一预测头、极端秩加权列表损失与成对相关正则，各 Alpha 子组合等权聚合。 | P7（P8） | `neural` | [arXiv](https://arxiv.org/abs/2607.24131) · [v1](https://arxiv.org/pdf/2607.24131v1) · [速读](notes/cards/2026_MAPLE.md) |
+| 2026-07 | **AlphaSeek**（ICIC 2026） | LLM 以研究轨迹为单位演化公式因子：方向自动生成、AST 去冗余，并在组合层自迭代。 | P1 P7 P8（P2 P5 P9） | `formulaic` `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2608.13913) · [v1](https://arxiv.org/pdf/2608.13913v1) · [发表版](https://doi.org/10.1007/978-981-92-3400-4_22) · [速读](notes/cards/2026_AlphaSeek.md) |
+| 2026-07 | **AlphaSchema** | 以五元交易语义计划为搜索对象，代理奖励模型与配额选择器在 LLM 之外分配评价预算，LLM 只把选中的计划实现为因子代码。 | P1 P3（P2 P6 P7） | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2607.26642) · [v1](https://arxiv.org/pdf/2607.26642v1) · [代码](https://github.com/JingyangYi/AlphaSchema) · [速读](notes/cards/2026_AlphaSchema.md) |
+| 2026-06 | **Agora/SJS** | 多智能体在密封评估下联合搜索交易信号与评价协议的自演化研究环境。 | P5 P6 | `llm-agent` `llm-formula` | [arXiv](https://arxiv.org/abs/2606.29194) · [v1](https://arxiv.org/html/2606.29194v1) · [速读](notes/cards/2026_Agora-SJS.md) |
+| 2026-05 | **QuantEvolver** | 用 RFT（GRPO + DiCo 奖励）把评价反馈写进轻量 LLM 参数，代替提示词循环。 | P3 P4 P7（P1） | `llm-agent` `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2605.15412) · [v1](https://arxiv.org/html/2605.15412v1) · [框架](https://github.com/QuantLLM/QuantEvolver) · [速读](notes/cards/2026_QuantEvolver.md) |
+| 2026-05 | **PRISM-VQ**（IJCAI 2026） | 用向量量化码本学离散隐因子、以码字路由生成动态载荷，并把先验因子直接纳入因子定价方程的选股模型。 | P2 P9（P5 P6 P8） | `neural` | [arXiv](https://arxiv.org/abs/2605.13407) · [v1](https://arxiv.org/pdf/2605.13407v1) · [发表版](https://doi.org/10.24963/ijcai.2026/492) · [代码](https://github.com/finxlab/PRISM-VQ) · [速读](notes/cards/2026_PRISM-VQ.md) |
+| 2026-05 | **AlphaMemo** | 以父子 AST 差异为编辑单元、按父因子质量分桶校正残差信用，并加置信门与否决记忆的 LLM 因子挖掘智能体。 | P4 P5（P1 P7） | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2606.20625) · [v2](https://arxiv.org/pdf/2606.20625v2) · [代码](https://github.com/jarrettyu/alphamemo) · [速读](notes/cards/2026_AlphaMemo.md) |
+| 2026-04 | **MarketSenseAI** | 对一个已部署的多智能体 LLM 选股系统做组合层验证：实时生成信号规避前视，用随机零分布检验组合是否胜过运气。 | P5 P6（P8） | `benchmark` `adjacent` | [arXiv](https://arxiv.org/abs/2604.17327) · [v1](https://arxiv.org/pdf/2604.17327v1) · [SSRN](https://doi.org/10.2139/ssrn.6607760) · [速读](notes/cards/2026_MarketSenseAI.md) |
+| 2026-03 | **Hubble** | DSL / AST 安全沙箱加正负双通道 RAG 与因子家族感知评分，持久化全部诊断。 | P1 P7 P10（P8 P9） | `llm-formula` | [arXiv](https://arxiv.org/abs/2604.09601) · [v2](https://arxiv.org/html/2604.09601v2) · [速读](notes/cards/2026_Hubble.md) |
+| 2026-03 | **FactorEngine**（ICDM 2026） | 图灵完备程序因子：LLM 演化宏观逻辑，贝叶斯优化微观参数，研报知识启动。 | P1 P2（P3 P6） | `llm-agent` `llm-formula` | [arXiv](https://arxiv.org/abs/2603.16365) · [v3](https://arxiv.org/html/2603.16365v3) · [速读](notes/cards/2026_FactorEngine.md) |
+| 2026-03 | **AlphaLogics** | 多智能体把市场逻辑做成可编译的先验，内外双循环交替优化逻辑与 DSL 因子。 | P1 P2（P3 P6 P10） | `llm-formula` | [arXiv](https://arxiv.org/abs/2603.20247) · [v1](https://arxiv.org/pdf/2603.20247v1) · [速读](notes/cards/2026_AlphaLogics.md) |
+| 2026-03 | **AgenticFactorInvesting** | 智能体闭环提出经济假设、生成公式并按固定闸门准入，再以线性与 LightGBM 聚合构建多空组合。 | P5 P8（P2 P6） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2603.14288) · [v2](https://arxiv.org/pdf/2603.14288v2) · [SSRN](https://doi.org/10.2139/ssrn.6416881) · [速读](notes/cards/2026_AgenticFactorInvesting.md) |
+| 2026-02 | **QuantaAlpha** | 把 LLM 挖掘过程视为可演化轨迹，对高质量轨迹做局部变异与交叉。 | P2 P7 | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2602.07085) · [v3](https://arxiv.org/html/2602.07085v3) · [v4](https://arxiv.org/html/2602.07085v4) · [代码](https://github.com/QuantaAlpha/QuantaAlpha) · [速读](notes/cards/2026_QuantaAlpha.md) |
+| 2026-02 | **FactorMiner**（KDD 2026（Vol. 2）） | 技能模块封装算子与评估协议，经验记忆记录应避开的高相关区域。 | P7（P3 P10） | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2602.14670) · [v2](https://arxiv.org/html/2602.14670v2) · [发表版](https://doi.org/10.1145/3770855.3818978) · [速读](notes/cards/2026_FactorMiner.md) |
+| 2026-02 | **AlphaPROBE** | 在因子谱系有向无环图上检索父节点，沿演化路径有偏地生成新因子。 | P1 P7（P8） | `formulaic` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2602.11917) · [v1](https://arxiv.org/html/2602.11917v1) · [代码](https://github.com/gta0804/AlphaPROBE) · [速读](notes/cards/2026_AlphaPROBE.md) |
+| 2026-01 | **Look-Ahead-Bench** | 在 LLM 交易智能体工作流中，用知识截止前后两个时期的超额收益落差衡量前视偏差，对比标准开源 LLM 与时点化模型。 | P6 | `benchmark` `adjacent` | [arXiv](https://arxiv.org/abs/2601.13770) · [v1](https://arxiv.org/pdf/2601.13770v1) · [代码](https://github.com/benstaf/lookaheadbench) · [速读](notes/cards/2026_Look-Ahead-Bench.md) |
+| 2026-01 | **AlphaCFG** | 用面向 alpha 的上下文无关文法约束语法、语义与长度，在其上做 RL 与 MCTS 搜索。 | P1（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2601.22119) · [v1](https://arxiv.org/pdf/2601.22119v1) · [代码](https://github.com/HanYang544/AlphaCFG) · [速读](notes/cards/2026_AlphaCFG.md) |
+| 2025-12 | **Alpha-R1** | 用 GRPO 训练 LLM 按市场状态推理因子启停，做因子筛选。 | P8 P9（P5 P6） | `llm-agent` `pool-combination` | [arXiv](https://arxiv.org/abs/2512.23515) · [v2](https://arxiv.org/html/2512.23515v2) · [代码](https://github.com/FinStep-AI/Alpha-R1) · [速读](notes/cards/2025_Alpha-R1.md) |
+| 2025-11 | **CogAlpha**（ACL 2026（Volume 1: Long Papers）） | 七层 LLM 代理生成代码级 Alpha，经质量检查后做思考演化。 | P1 P2（P6） | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2511.18850) · [v4](https://arxiv.org/pdf/2511.18850v4) · [发表版](https://doi.org/10.18653/v1/2026.acl-long.538) · [提示词](https://github.com/OpenFinMind/CogAlpha_Prompt) · [速读](notes/cards/2025_CogAlpha.md) |
+| 2025-10 | **TextToAlpha**（EMNLP 2026（Industry Track）） | LLM 抽取电话会指标、嵌入比对跨期变化，构成可解释的文本因子打分函数。 | P2 | `data-space` | [arXiv](https://arxiv.org/abs/2510.03195) · [v5](https://arxiv.org/pdf/2510.03195v5) · [发表版](https://doi.org/10.18653/2026.emnlp-industry.174) · [代码](https://github.com/JiH00nKw0n/Evolving-Signals-in-Corporate-Disclosures) · [速读](notes/cards/2025_TextToAlpha.md) |
+| 2025-09 | **Tree-GRPO**（ICLR 2026） | 以智能体步骤为节点做树搜索采样，用树内与树间的组相对优势从结果奖励构造过程信号。 | P3 P4 | `adjacent` | [arXiv](https://arxiv.org/abs/2509.21240) · [v3](https://arxiv.org/pdf/2509.21240v3) · [代码](https://github.com/AMAP-ML/Tree-GRPO) · [速读](notes/cards/2025_Tree-GRPO.md) |
+| 2025-09 | **AlphaSAGE**（ICLR 2026（Poster）） | AST + RGCN 编码公式结构，GFlowNet 按多信号奖励成比例采样多样因子。 | P4 P7 | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2509.25055) · [v3](https://arxiv.org/html/2509.25055v3) · [代码](https://github.com/BerkinChen/AlphaSAGE) · [速读](notes/cards/2025_AlphaSAGE.md) · [精读](notes/deep/2025_AlphaSAGE.md) |
+| 2025-08 | **TreEvo** | 把 LLM 的扁平思路改写为层次化思路树并在树上演化，扩大有效搜索空间、缓解位置偏差。 | P1 P3（P2 P7） | `llm-formula` | [arXiv](https://arxiv.org/abs/2508.16334) · [v2](https://arxiv.org/pdf/2508.16334v2) · [速读](notes/cards/2025_TreEvo.md) |
+| 2025-08 | **AlphaEval**（KDD 2026） | 免回测、可并行的公式 Alpha 评估框架：从预测力、时间稳定性、扰动稳健性、金融逻辑与多样性五个维度评价挖掘出的因子集。 | P3 P10（P2 P7 P8） | `pool-combination` `benchmark` | [arXiv](https://arxiv.org/abs/2508.13174) · [v2](https://arxiv.org/pdf/2508.13174v2) · [发表版](https://doi.org/10.1145/3770855.3817727) · [代码](https://github.com/dhj74/AlphaEval) · [速读](notes/cards/2025_AlphaEval.md) |
+| 2025-07 | **TLRS** | 以专家因子子序列匹配做轨迹级奖励塑形，并用奖励中心化稳定训练。 | P4 | `formulaic` | [arXiv](https://arxiv.org/abs/2507.20263) · [v1](https://arxiv.org/pdf/2507.20263v1) · [v2](https://arxiv.org/pdf/2507.20263v2) · [速读](notes/cards/2025_TLRS.md) |
+| 2025-07 | **EFS** | LLM 演化可执行的资产打分因子，用于只选 Top-m 资产的稀疏组合。 | P8（P7） | `llm-agent` `pool-combination` `llm-formula` | [arXiv](https://arxiv.org/abs/2507.17211) · [v2](https://arxiv.org/html/2507.17211v2) · [速读](notes/cards/2025_EFS.md) |
+| 2025-06 | **DeepMind AlphaEvolve** | 由 LLM 集成改写代码、自动评价器打分、程序库驱动演化的代码优化智能体；与 2021 年的因子挖掘论文 AlphaEvolve 无关。 | P1（P2 P3 P7） | `adjacent` | [arXiv](https://arxiv.org/abs/2506.13131) · [v1](https://arxiv.org/pdf/2506.13131v1) · [最小实现](https://github.com/google-deepmind/alphaevolve) · [速读](notes/cards/2025_DeepMind-AlphaEvolve.md) |
+| 2025-05 | **RD-Agent(Q)**（NeurIPS 2025） | 多智能体分别迭代因子与模型，用 Thompson 采样调度二者的联合优化。 | P8（P7） | `llm-agent` `llm-formula` | [arXiv](https://arxiv.org/abs/2505.15155) · [v2](https://arxiv.org/pdf/2505.15155v2) · [代码](https://github.com/microsoft/RD-Agent) · [速读](notes/cards/2025_RD-Agent-Quant.md) |
+| 2025-05 | **GiGPO**（NeurIPS 2025） | 多轮 LLM 智能体强化学习中，按回合与锚点状态两级分组估计相对优势，无需 critic 与额外 rollout。 | P4 | `adjacent` | [arXiv](https://arxiv.org/abs/2505.10978) · [v3](https://arxiv.org/pdf/2505.10978v3) · [代码](https://github.com/langfengQ/verl-agent) · [速读](notes/cards/2025_GiGPO.md) |
+| 2025-05 | **AlphaQCM**（ICML 2025） | 以分位数条件矩（QCM）估计累积折扣回报的方差，用作探索奖励。 | P4 | `formulaic` `pool-combination` | [论文](https://proceedings.mlr.press/v267/zhu25ag.html) · [代码](https://github.com/ZhuZhouFan/AlphaQCM) · [速读](notes/cards/2025_AlphaQCM.md) |
+| 2025-05 | **Alpha-Jungle**（AAAI 2026） | LLM 驱动的 MCTS 逐步精炼公式，多维评价并规避高频子树。 | P1 P7（P5 P8） | `llm-formula` | [arXiv](https://arxiv.org/abs/2505.11122) · [v3](https://arxiv.org/html/2505.11122v3) · [发表版](https://doi.org/10.1609/aaai.v40i2.37069) · [速读](notes/cards/2025_Alpha-Jungle.md) |
+| 2025-02 | **AlphaAgent**（KDD 2025） | 多智能体闭环，以 AST 原创性、假设一致性与复杂度正则对抗因子衰减。 | P7 P9（P2 P5） | `llm-formula` | [arXiv](https://arxiv.org/abs/2502.16789) · [v2](https://arxiv.org/pdf/2502.16789v2) · [发表版](https://doi.org/10.1145/3711896.3736838) · [代码](https://github.com/RndmVariableQ/AlphaAgent) · [速读](notes/cards/2025_AlphaAgent.md) |
+| 2025 | **CAVB**（IJCAI 2025（Main Track）） | 对抗变分贝叶斯学习共同隐因子，对比学习区分分位条件载荷，以历史因子均值预测收益。 | P2（P7） | `neural` | [论文](https://www.ijcai.org/proceedings/2025/842) · [IJCAI 2025 正式论文](https://www.ijcai.org/proceedings/2025/0842.pdf) · [Online Appendix](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5263270) · [发表版](https://doi.org/10.24963/ijcai.2025/842) · [速读](notes/cards/2025_CAVB.md) |
+| 2025 | **AlphaGAT**（IJCAI 2025） | CATimeMixer 生成神经 Alpha，再用 GAT + PPO 动态学习因子权重做组合选择。 | P2 P8（P7） | `neural` `pool-combination` | [论文](https://www.ijcai.org/proceedings/2025/834) · [IJCAI 2025 正式论文](https://www.ijcai.org/proceedings/2025/0834.pdf) · [发表版](https://doi.org/10.24963/ijcai.2025/834) · [速读](notes/cards/2025_AlphaGAT.md) · [精读](notes/deep/2025_AlphaGAT.md) |
+| 2024-12 | **Warm Start GP** | 用一条有效 alpha 的结构热启动遗传规划，只允许同结构受限交叉，在有限子空间内挖矿并增强原因子。 | P1 P7（P2 P3 P5） | `formulaic` | [arXiv](https://arxiv.org/abs/2412.00896) · [v1](https://arxiv.org/pdf/2412.00896v1) · [速读](notes/cards/2024_WarmStartGP.md) |
+| 2024-09 | **QFR**（IEEE Transactions on Signal Processing 2025） | 用贪婪基线训练 REINFORCE 策略，组合 IC 的信息比率未超过动态门槛时扣减终端奖励。 | P4 P9 | `formulaic` | [arXiv](https://arxiv.org/abs/2409.05144) · [v3](https://arxiv.org/pdf/2409.05144v3) · [发表版](https://doi.org/10.1109/tsp.2025.3576781) · [速读](notes/cards/2024_QFR.md) |
+| 2024-09 | **LLM Strategy Finding**（Findings of EMNLP 2025） | 从多模态财经材料抽取策略要素形成种子 Alpha，经多智能体评估后动态加权。 | P1 P8 | `llm-formula` `pool-combination` | [arXiv](https://arxiv.org/abs/2409.06289) · [v4](https://arxiv.org/html/2409.06289v4) · [发表版](https://doi.org/10.18653/v1/2025.findings-emnlp.1005) · [代码](https://github.com/kouzhizhuo/Automate-Strategy-Finding-with-LLM-in-Quant-investment) · [速读](notes/cards/2024_LLMStrategyFinding.md) |
+| 2024-08 | **HRFT/IRFT**（WWW 2025（Industry Track）） | Transformer 以符号-数值混合词表端到端生成含常数的高频风险因子公式。 | P2 | `data-space` | [arXiv](https://arxiv.org/abs/2408.01271) · [v5](https://arxiv.org/pdf/2408.01271v5) · [发表版](https://doi.org/10.1145/3701716.3715235) · [代码](https://github.com/wencyxu/IRF-LLM-accepted-at-WWW25-) · [速读](notes/cards/2024_HRFT.md) |
+| 2024-06 | **AlphaForge**（AAAI 2025） | 生成器-预测器挖掘因子，使用阶段按近期表现动态筛选并加权组合。 | P4 P8 P9（P3 P7） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2406.18394) · [v5](https://arxiv.org/html/2406.18394v5) · [发表版](https://doi.org/10.1609/aaai.v39i12.33365) · [代码](https://github.com/dulyhao/alphaforge) · [速读](notes/cards/2024_AlphaForge.md) · [精读](notes/deep/2024_AlphaForge.md) |
+| 2024-06 | **Alpha2** | 把公式生成改为带寄存器的程序构造，搜索中做维度检查，由 RL 引导 MCTS。 | P1（P3 P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2406.16505) · [v2](https://arxiv.org/pdf/2406.16505v2) · [伪代码](https://github.com/x35f/alpha2) · [速读](notes/cards/2024_Alpha2.md) |
+| 2024-02 | **RiskMiner**（ICAIF 2024） | 风险偏好 MCTS：合法中间表达式即时奖励，并惩罚与已有因子的重复。 | P1 P4（P7 P8） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2402.07080) · [v2](https://arxiv.org/pdf/2402.07080v2) · [发表版](https://doi.org/10.1145/3677052.3698613) · [速读](notes/cards/2024_RiskMiner.md) |
+| 2024-02 | **QuantAgent** | 内外双循环的自改进 LLM 智能体，持续积累交易信号知识库。 | P1（P4） | `llm-formula` | [arXiv](https://arxiv.org/abs/2402.03755) · [v1](https://arxiv.org/pdf/2402.03755v1) · [速读](notes/cards/2024_QuantAgent.md) |
+| 2024-02 | **Alpha-GPT 2.0** | 把人在回路的 LLM 交互扩展到研究、建模、分析的完整量化研究流程。 | P1（P8） | `llm-formula` `llm-agent` | [arXiv](https://arxiv.org/abs/2402.09746) · [v1](https://arxiv.org/html/2402.09746v1) · [速读](notes/cards/2024_Alpha-GPT2.md) |
+| 2024-01 | **Synergistic RL**（ICOIN 2024） | 在 AlphaGen 上扩展算子与长窗口，并用优质种子公式引导探索。 | P1（P7） | `formulaic` | [arXiv](https://arxiv.org/abs/2401.02710) · [v2](https://arxiv.org/pdf/2401.02710v2) · [发表版](https://doi.org/10.1109/icoin59985.2024.10572120) · [速读](notes/cards/2024_SynergisticRL.md) |
+| 2023-07 | **Alpha-GPT**（EMNLP 2025（System Demonstrations）） | 人机交互的 LLM 因子挖掘：想法生成、公式实现与结果复盘，配合遗传规划搜索。 | P1（P2） | `llm-formula` | [arXiv](https://arxiv.org/abs/2308.00016) · [v2](https://arxiv.org/pdf/2308.00016v2) · [发表版](https://doi.org/10.18653/v1/2025.emnlp-demos.14) · [速读](notes/cards/2023_Alpha-GPT.md) |
+| 2023-05 | **AlphaGen**（KDD 2023（ADS Track）） | 以 PPO 逐步生成 RPN 公式，用更新池并重估权重后的组合 IC 作为终端奖励。 | P7 P8（P1 P3） | `formulaic` `pool-combination` | [arXiv](https://arxiv.org/abs/2306.12964) · [v1](https://arxiv.org/pdf/2306.12964v1) · [发表版](https://doi.org/10.1145/3580305.3599831) · [代码](https://github.com/ICT-FinD-Lab/alphagen) · [速读](notes/cards/2023_AlphaGen.md) · [精读](notes/deep/2023_AlphaGen.md) |
+| 2023-03 | **Sequential Cauchy**（Journal of Financial Econometrics 2025） | 对按 p 值排序的假设逐步做 Cauchy 组合检验，在分布假设下给出小显著性水平下的渐近强 FWER 保证。 | P5（P7 P10） | `adjacent` | [arXiv](https://arxiv.org/abs/2303.13406) · [v2](https://arxiv.org/pdf/2303.13406v2) · [发表版](https://doi.org/10.1093/jjfinec/nbaf020) · [速读](notes/cards/2023_SequentialCauchy.md) |
+| 2022-09 | **Publication Bias**（Oxford Research Encyclopedia of Economics and Finance 2023） | 综述资产定价研究的发表偏差：四条元研究事实、经验贝叶斯收缩与 FDR 校正，并澄清样本外衰减等常见误读。 | P5（P9 P10） | `adjacent` | [arXiv](https://arxiv.org/abs/2209.13623) · [v3](https://arxiv.org/html/2209.13623v3) · [发表版](https://doi.org/10.1093/acrefore/9780190625979.013.888) · [复现实验](https://github.com/chenandrewy/PBR) · [速读](notes/cards/2022_PublicationBias.md) |
+| 2022-01 | **Trajectory Balance**（NeurIPS 2022） | 提出轨迹平衡目标，在完整轨迹上约束 GFlowNet 流量一致，改进长序列的信用分配。 | P4（P7） | `adjacent` | [arXiv](https://arxiv.org/abs/2201.13259) · [v4](https://arxiv.org/pdf/2201.13259v4) · [发表版](https://doi.org/10.52202/068431-0431) · [代码](https://github.com/GFNOrg/gflownet/tree/trajectory_balance) · [速读](notes/cards/2022_TrajectoryBalance.md) |
+| 2021-06 | **GFlowNet**（NeurIPS 2021） | 学习按奖励成比例采样离散对象的生成策略，用于生成多样的高奖励候选。 | P7（P3 P4） | `adjacent` | [arXiv](https://arxiv.org/abs/2106.04399) · [v2](https://arxiv.org/pdf/2106.04399v2) · [代码](https://github.com/GFNOrg/gflownet) · [速读](notes/cards/2021_GFlowNet.md) |
+| 2021-03 | **AlphaEvolve**（SIGMOD 2021（Data Science and Engineering Track）） | AutoML 进化搜索，引入矩阵 / 向量算子与行业关系，并剪枝冗余表达式。 | P2 P7（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2103.16196) · [v2](https://arxiv.org/pdf/2103.16196v2) · [发表版](https://doi.org/10.1145/3448016.3457324) · [速读](notes/cards/2021_AlphaEvolve.md) |
+| 2020-02 | **AutoAlpha** | 从低阶根基因逐层扩展的遗传规划，配合 PCA 近似的质量-多样性搜索。 | P1 P7（P3） | `formulaic` | [arXiv](https://arxiv.org/abs/2002.08245) · [v2](https://arxiv.org/pdf/2002.08245v2) · [速读](notes/cards/2020_AutoAlpha.md) |
+| 2019-12 | **DSR**（ICLR 2021） | 用 RNN 自回归生成表达式，以风险寻求策略梯度只按高分位样本更新，用于符号回归。 | P4（P1） | `adjacent` | [arXiv](https://arxiv.org/abs/1912.04871) · [v4](https://arxiv.org/pdf/1912.04871v4) · [代码](https://github.com/dso-org/deep-symbolic-optimization) · [速读](notes/cards/2019_DSR.md) |
+| 2016-01 | **Alpha101**（Wilmott Magazine 2016） | 公开 101 个实盘使用过的公式 Alpha，是后续自动挖掘的基础因子库与基准。 | — | `formulaic` | [arXiv](https://arxiv.org/abs/1601.00991) · [v3](https://arxiv.org/pdf/1601.00991v3) · [速读](notes/cards/2016_Alpha101.md) |
 
 <a id="by-problem"></a>
 
 ## 2. 按问题
 
-每个问题下的相关工作按首次公开时间从新到旧统一排列，逐篇标明时间与“主要针对 / 顺带涉及”，机制取自各自速读卡。机制的归纳与比较见[问题与应对机制](topics/problems.md)。
+按首次公开时间倒序排列。工作名称链接到速读卡或原文。各问题的机制比较见[问题与应对机制](topics/problems.md)。
 
 [P1 表达空间巨大，有效因子稀少](#p1) · [P2 表达能力与可解释性的权衡](#p2) · [P3 评价成本高](#p3) · [P4 学习信号稀疏、延迟且不可微](#p4) · [P5 低信噪比下的过拟合](#p5) · [P6 前视偏差与信息泄漏](#p6) · [P7 因子同质化与冗余](#p7) · [P8 挖掘目标与实际使用脱节](#p8) · [P9 非平稳与因子衰减](#p9) · [P10 评估口径不统一、难以复现](#p10)
 
 <a id="p1"></a>
 
-### P1 表达空间巨大，有效因子稀少（主要 25，涉及 8）
+### P1 表达空间巨大，有效因子稀少（主要 28，涉及 8）
 
-- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（主要针对）：把已评价因子当作可复用的搜索状态而在日志之外：跨分支但结构或行为相近的因子通过图上的边共享证据；繁殖力把“这个父节点历史上是否产出了推进质量前沿的子代”作为选父依据，而不只看它当前的分数；Graph Flow 把局部测量与邻域证据叠加后再决定往哪里扩展（第 3.3–3.4 节、式 10）。
+- 2026-12 [VariantTree](notes/cards/2026_VariantTree.md)（主要针对）：把后代改善概率与谱系状态纳入选父，并允许暂时被降权的父代恢复（第 3.2 节）。
+- 2026-12 [AlphaResearch](notes/cards/2026_AlphaResearch.md)（主要针对）：以库内因子为起点局部改写，用已有成功和失败记录限定下一轮方向（第 4 节）。
+- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（主要针对）：繁殖力取子代对冻结质量档案的超体积增量，按最佳三次尝试求均值，不足补零（v1 式 15–16）。
+- 2026-11 [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（主要针对）：从经济假设限定候选构造，结合测试反馈修订实现，并从历史经验继续选题（第 4.1–4.5 节）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（主要针对）：编译器准入与编译器闭合的图编辑动作，把候选限制在类型正确、无环、时间可用、可链接执行的程序空间内；另有只警告、不阻止准入的单位与量纲元数据检查，定位存量与流量混算等无意义运算（E16）。
-- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（主要针对）：把同一谱系内已验证的“有效/失败改写模式”写成结构化先验并持续注入变异与交叉提示，使 LLM 不必每代从零探索；按有效评价次数计，方法在约 75 次有效评价处即进入较高平台，而 RD-Agent 早期上升后停在中低水平、AlphaPROBE 需更多评价才追平（第 3 节、第 5.3 节、图 3）。
+- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（主要针对）：生成前融合谱系与全局改写先验，引导后代选择算子和变换方向（式 11–13）。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（顺带涉及）：类型化终端与算子限制合法树空间，知识提案验证后才可跨周期启用（原文第 3.1、3.3 节）。
-- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（主要针对）：LEGO 把文献的经济思想作为语义先验、把算子库定义作为可执行空间的边界，要求每个假设落到可得的价格与成交量代理上，而不是凭空搜索；可执行有效性奖励直接惩罚无法解析、无法计算或含负滞后（Ref 的 lag 为负）的表达式，把无效区域从搜索中挤出去（第 3.2–3.3 节、附录 B）。消融中把金融文献换成 2,000 篇非金融文献后，CSI300 的 AR 从 12.14% 降到 2.13%，S&P 500 从 6.94% 降到 2.90%（表 2）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：评价工具强制固定 DSL 文法，返回非法表达式与执行错误；搜索以 20 条种子因子库和 regime 描述为起点，近期已试因子记忆用于避免重复失败（第 4.1–4.3 节、附录 A.4、表 14）。
-- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（顺带涉及）：因子是类型化文法程序，教师与学生的分布都被限制在当前前缀的合法动作集 A(s_j) 上；生成时按意图规定必须使用的数据族与允许的持有期，减少无意义组合（第 3.1、3.3 节、附录 D）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：用经济机制目录约束研究方向；为每个计划只检索少量相关特征与算子，减少实现歧义；Realizer 的生成受 JSON 文法约束，无效规格带着校验反馈修复（第 2.1 节、附录 B.2）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：以轨迹而非单个表达式为优化单位，把有效的假设、代码与反馈沿轨迹继承；并行方向扩展、Mutation、Crossover 三个演化算子替代随机搜索；表达式须经 AST 校验并编译成可执行代码，复杂度项约束符号长度、自由参数数与原始特征使用数（第 3.2 节，式 5、10–11）。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：RMA 的 A 层以“能否用日频 OHLCV 表达”为硬条件剔除不可实现的研究方向，B/C 层把噪声文本压成可执行研究路径，路由再按主题限定本周期的机制家族与档案，使搜索从受数据契约约束的先验出发而不是从原始报告文本出发；候选还需通过静态检查、三对齐与执行检查才能进入评价（第 3.1–3.3 节）。对照“直接喂报告”的同一流程，RMA 使 mean held-out RankIC 提高 6.40%、RankICIR 提高 29.76%（表 2）。
-- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（主要针对）：搜索对象从公式或代码换成显式、有限的语义计划空间，代理奖励模型在实现前从大量采样计划中预选；失败计划以零奖励留在缓冲区，代理模型由此学会避开难以实现的语义结构（第 3 节、附录 A）。
-- 2026-06 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（顺带涉及）：生成被限制在十类 motif 与提示中的可用算子内，无效或语法重复的子表达式不进入记忆统计、也不计为失败（第 4.1、4.5 节）；motif 由实际 AST 差异而非请求的编辑标签决定，使同一编辑行为在不同表面写法间共享信用（第 4.3 节）。
+- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（主要针对）：以文献机制引导代理变量和算子选择，再检验表达式能否执行（第 3.2–3.3 节）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：从 20 条种子公式出发，限定表达式文法，复用近期失败反馈（表 14）。
+- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（顺带涉及）：类型化文法限制合法动作，经济意图约束数据族和持有期（附录 D）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：按计划限定可用特征和算子，依据校验反馈修复无效规格（第 2.1 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：依据研报可实现性和历史反馈限定搜索的机制与数据范围（第 3.1–3.2 节）。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：沿轨迹复用已验证步骤，并行探索不同假设，再局部改写或跨方向重组（式 10–11）。
+- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（主要针对）：显式枚举交易语义维度，用已评价计划预测新组合的奖励（第 3 节）。
 - 2026-05 [QuantEvolver](notes/cards/2026_QuantEvolver.md)（顺带涉及）：用因子 DSL 约束可生成的表达式，消融中去掉 DSL 后表现大幅下降。
-- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：白名单 AST 沙箱。
+- 2026-05 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（顺带涉及）：按实际结构变化复用编辑经验，无效或重复提案占用预算但不更新编辑统计量（第 4.3 节、附录 C.5）。
+- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：通过受限公式语言和语法树检查过滤不合规候选（第 3.1 节）。
 - 2026-03 [FactorEngine](notes/cards/2026_FactorEngine.md)（主要针对）：宏观逻辑演化与微观参数优化分离；从研报和专家因子抽取初始程序池。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（主要针对）：逻辑先于表达式，H_struct 经确定性编译得到 Γ，限定变量、算子族、参数范围与方向一致性，违反 Γ 的程序被拒绝并重生成；逻辑库本身随轮次增长，为后续生成提供可复用的先验而不是自由组合（第 3.2–3.3 节，附录 A.4，图 3）。消融：同一 DSL 算子集与参数范围下去掉 Γ 自由组合，在 GPT-3.5-Turbo、DeepSeek V3、Gemini-2.5-Flash 三个模型和两个市场上 IC 与 IR 一致下降（第 4.4 节，图 3）。
-- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（主要针对）：因子谱系图上的有偏演化。
+- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（主要针对）：在共同 DSL 内进一步用 Γ 缩小单条逻辑可生成的表达式集合。
+- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（主要针对）：按谱系检索父节点，将历次修改及其效果用于下一次公式生成。
 - 2026-01 [AlphaCFG](notes/cards/2026_AlphaCFG.md)（主要针对）：面向 alpha 的上下文无关文法与语义、长度约束。
 - 2025-11 [CogAlpha](notes/cards/2025_CogAlpha.md)（主要针对）：七层代理加自适应生成与多种改写模式，扩大有效搜索范围。
-- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（主要针对）：论文的核心论点是扁平思路导致位置偏差与冗余精修，把搜索限制在少数位置上反复改动，因而有效搜索空间远小于名义空间；层次化思路树把变异定位到明确的子树与叶子，配合剪枝抑制冗余分支，从而扩大实际可达的有效区域。证据包括：10 组配对样本中思路变化点的分布，树状表示明显比扁平表示更均匀（对均匀分布的 MSE 为 0.00869 对 0.01829，约降 52.49%）；配对变体的文本余弦相似度与因子 IC 相关性的联合分布上，扁平文本的相似度挤在 0.8–0.9 而 IC 相关散落 −1 到 1，树状表示的相似度分布更宽、正相关占多数（第 4.2.1 节、图 3）。
-- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（主要针对）：用 LLM 依据上下文中的历史程序与得分提出有针对性的 diff，代替需要人工设计、可能抓不住领域性质的手写变异算子（第 2.3、5 节），并用评价级联尽早过滤有错程序（第 2.4 节）→ 对应代码因子空间中随机变异大多无效、LLM 生成代码常不可执行的问题，用带反馈的 LLM 变异和前置执行检查提高有效候选比例；已收录的 FactorEngine（由 LLM 做宏观逻辑变异）与 CogAlpha（思考演化中的精炼、变异与重组）属同类 LLM 代码演化（见两者速读卡）。
+- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（主要针对）：在不同层次选择变异位置，区分重新选题、局部改写与参数调整（第 3.3 节）。
+- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（主要针对）：让模型根据历史程序和评价反馈定向修改代码，保留可复用的实现。
 - 2025-05 [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md)（主要针对）：MCTS 显式复用已探索结构。
-- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（主要针对）：用一条已知有效 alpha 的结构把搜索空间从无限收缩为该结构下的有限子空间，并用图 2 与图 4 的 10,000 条随机采样对比给出有效密度从不足 3% 升到 13% 以上的直接测量；同时避免了树深与树长无约束增长带来的 code bloat（第 2–3.2 节、图 2、图 4）。
+- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（主要针对）：以已有公式的树结构限定搜索范围，在固定树形内调整节点内容（第 3.2–3.3 节）。
 - 2024-09 [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md)（主要针对）：从文本、表格、图像材料中抽取种子因子，锚定搜索起点。
-- 2024-06 [Alpha2](notes/cards/2024_Alpha2.md)（主要针对）：寄存器程序表示与维度检查。
-- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（主要针对）：MCTS 显式复用已探索结构。
+- 2024-06 [Alpha2](notes/cards/2024_Alpha2.md)（主要针对）：用寄存器状态及量纲约束限定候选指令，再由树搜索选择扩展方向（第 4.1–4.3 节）。
+- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（主要针对）：树搜索复用前缀统计量，策略网络引导后续探索（第 4.3 节）。
 - 2024-02 [QuantAgent](notes/cards/2024_QuantAgent.md)（主要针对）：持续积累并检索的信号知识库。
 - 2024-02 [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md)（主要针对）：研究员想法贯穿研究、建模、分析全流程，作为搜索先验。
 - 2024-01 [Synergistic RL](notes/cards/2024_SynergisticRL.md)（主要针对）：扩展算子集与长窗口以扩大搜索空间，并在经验回放中注入优质种子公式。
 - 2023-07 [Alpha-GPT](notes/cards/2023_Alpha-GPT.md)（主要针对）：研究员想法与层次化字段检索。
-- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（顺带涉及）：动作掩码与栈规则。
+- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（顺带涉及）：按操作数和窗口约束屏蔽非法动作，表达式长度上限为 20 个词元（第 3.2 节、附录 C.1）。
 - 2020-02 [AutoAlpha](notes/cards/2020_AutoAlpha.md)（主要针对）：从低阶到高阶的层次化搜索。
-- 2019-12 [DSR](notes/cards/2019_DSR.md)（顺带涉及）：符号回归中把先验约束放在自回归采样时执行，直接屏蔽违规 token，样本无需事后拒绝即全部合法；论文还报告 GP 加入事后约束反而降低表现（第 3.1、4 节，附录 F）→ 对应公式因子生成中的语法、类型与无意义组合约束，以 mask 前置可把评价预算集中在合法表达式上；已收录的 AlphaSAGE 在语法合法动作中逐步采样，属同类做法（见 AlphaSAGE 速读卡）。
+- 2019-12 [DSR](notes/cards/2019_DSR.md)（顺带涉及）：采样下一步前屏蔽违反结构先验的动作，减少无效表达式占用的评价预算。
 
 <a id="p2"></a>
 
-### P2 表达能力与可解释性的权衡（主要 10，涉及 14）
+### P2 表达能力与可解释性的权衡（主要 22，涉及 15）
 
+- 2026-12 [Spectral Peer Factors](notes/cards/2026_SpectralPeerFactors.md)（主要针对）：用带方向的组合权重区分共享话题中经济敞口相反的股票，并与主题及均值嵌入主成分比较（第 3 节、表 2）。
+- 2026-12 [SWELL](notes/cards/2026_SWELL.md)（主要针对）：评分规则明确正例门槛，可回查高分原文。按公司分组交叉验证时，67 项条件中有 61 项的分类器优于向量余弦相似度，平均受试者工作特征曲线下面积分别为 0.86、0.76（表 1、结论）。
+- 2026-12 [LEXICON](notes/cards/2026_LEXICON.md)（主要针对）：计算载荷与分解贡献时共用因子到语言锚点的权重，单列个股特异项（第 4 节）。
+- 2026-12 [Kernel Conditional Factors](notes/cards/2026_KernelConditionalFactors.md)（主要针对）：以特征到载荷的函数保持条件因子结构，用核扩展非线性表达并由正则化控制因子数（第 1、4 节）。
+- 2026-12 [Economic Embeddings](notes/cards/2026_EconomicEmbeddings.md)（主要针对）：问题区分主题、方向和信息新颖性，可将信号拆至现金流、预期修正等模块并逐项构造组合检验（表 2、图 5）。
+- 2026-11 [Pooled Volatility Factors](notes/cards/2026_PooledVolatilityFactors.md)（顺带涉及）：把组内共享动态参数的模型写成具有个股载荷的动态因子模型，明确区分共享和保留的异质性（第 1.5 节）。
+- 2026-11 [Market-Specific Momentum](notes/cards/2026_Market-SpecificMomentum.md)（主要针对）：保留可直接查验的单变量非线性曲线。动量特征绝对值至少为 3 时，全局线性与分市场核回归的组合年化市场平均净收益分别为 −8.60% 和 −1.75%（表 5）。
+- 2026-11 [MC-JEPA](notes/cards/2026_MC-JEPA.md)（主要针对）：载荷提供可单独检验的风险暴露估计。把个股载荷投影到当日平均载荷上，再乘历史收盘价的变异系数，与未来 20 日市场贝塔的 RankIC 为 0.368（第 4.4 节）。
+- 2026-11 [KAPM](notes/cards/2026_KAPM.md)（主要针对）：用线性近似替换已训练的样条函数，分别检验两层非线性的贡献。市值加权下，仅保留内层或外层非线性的八因子策略夏普比率分别为 1.19、1.25（表 8）。
+- 2026-11 [Historical Visual Retrieval](notes/cards/2026_HistoricalVisualRetrieval.md)（主要针对）：编码器决定图形之间的距离，单次预测可分解为检索到的历史样本及其实际收益（式 1–8）。
+- 2026-11 [GIDF](notes/cards/2026_GIDF.md)（主要针对）：将股票关系引入载荷估计，保留共同因子与个股残差的分解。与仅含自环的对照比较，五个入场阈值中有三个的夏普差值通过 5% 显著性检验（第 3.3 节、表 4）。
+- 2026-11 [FToken](notes/cards/2026_FToken.md)（主要针对）：区分因子和股票两种注意力表示，比较单分支、同轴组合和双轴组合的预测误差与增量。结果支持分支互补，单用因子分支的 IC 低于股票分支（表 1、第 4.8 节）。
+- 2026-11 [Boolean Factor Portfolios](notes/cards/2026_BooleanFactorPortfolios.md)（主要针对）：将逻辑规则转换为分阶交互组合，分辨由条件组合方式产生的暴露（第 3 节）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（顺带涉及）：以受限的登记词表换取可审计性，并实测这一限制的代价：只用类型化搜索的因子簿行为广度不足，LLM 提议的广度与 QBX 局部搜索的深度结合后可以弥补。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（顺带涉及）：以分支消融、符号翻转、参与者互换和残差检验约束经济解释与增量（原文第 3.2 节、附录 D.2）。
-- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（顺带涉及）：放弃公式级表达以换取可微性，用训练后的 Shapley interaction index 提供 agent 级互补/替代解释（第 3.2.7 节）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：一致性项 C(h,d,f) 同时约束“假设文本—因子描述”与“描述—表达式”，把声称的经济逻辑是否落到实现作为准入条件，不通过则重生成（第 3.2 节，式 9）。
-- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：审稿者按五个维度审计冻结报告，其中“符号逻辑”要求表达式每一项的方向与所述市场机制一致（不一致即记符号警告），“常数依据”要求每个不寻常的系数或窗口都有经济、日历或搜索风险上的解释；第 5.3 节记录一次因“声称机制与所执行算子语义不符”而触发置零的干预。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：三对齐显式检查“假设—解释—可执行代码”三者一致，并对不一致做定点修复；167 条因子记录的成对人工复核中，同时通过解释—代码一致、代码金融合理、解释金融合理三项的比例由修复前 12.57% 升至 89.82%（第 4.5 节、附录 L）。
-- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：因子以任意 pandas 代码实现，但实现前先用五元语义计划声明交易逻辑，提示词还要求代码开头的注释逐项对应 Event、Context、Quality、Direction、Output（第 2 节、附录 D）。
-- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（主要针对）：在保留可解释因子结构的前提下引入神经表达：预测仍是“载荷 × 因子”的线性组合，隐因子来自离散码本，码字可通过与 13 个先验因子收益的 Spearman 相关解释（表 4 中最大的 |ρ| 约 0.12，如 S&P 500 的 Code 72 对应盈利、低风险、动量，呈质量成长型），并用 t-SNE 显示码字聚类跨越 GICS 行业、也不由市值或未来收益单独决定（第 5.5 节、图 5）；消融中同时报告去掉码本、先验与 MoE 三种结构后的退化（表 2）。
+- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（顺带涉及）：训练后比较五个网络的 32 种子集，用 Shapley 交互指数描述互补和替代关系（第 3.2.7 节）。
+- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：审稿者核查表达式方向、算子语义和参数选择能否支持声称的机制（表 2、第 5.3 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：核对解释与代码的一致性，分别审查两者的金融逻辑（附录 F）。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：分别核对假设与描述、描述与公式的一致性，未通过时重新生成（式 9）。
+- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：计划预先声明交易逻辑，代码注释须逐项对应五个语义维度（附录 D）。
+- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（主要针对）：保留载荷与因子的分项结构，用码字对应收益与先验收益的秩相关辅助解释。
 - 2026-03 [FactorEngine](notes/cards/2026_FactorEngine.md)（主要针对）：把因子表示扩展为可执行程序，超出固定符号文法。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（主要针对）：市场逻辑作为可读的中间表示 H = ⟨C, B⟩，一端连向自然语言的机制解释，另一端经 Γ 连向可执行的公式约束，使“因子为什么该有效”成为可审计的对象而非事后叙事；外循环在这个表示上迭代，把解释改进与因子改进解耦（第 3.1–3.3 节）。可重建性检验：用 LLM 给出的数学解释与金融解释反向重建公式，与原式比较截面排名与时序走势，在 90% 以上一致即视为等价，重复 100 次（第 4.3 节）；Alpha101、Alpha158、Alpha360、Alpha191 的数学解释一致率为 97.5%、98.1%、100.0%、94.9%，金融解释为 92.7%、95.5%、98.8%、93.8%（表 2）。
-- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（顺带涉及）：论文把“黑箱机器学习”列为要解决的两个问题之一，主张以透明符号公式替代神经因子，并给出每条因子的经济含义清单（第 2.2 节、第 6.5.2 节、Exhibit 15）。
-- 2026-02 [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（主要针对）：假设、描述、表达式之间的一致性校验。
+- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（主要针对）：把解释对应到可检查的程序约束，检验能否从解释重建因子行为。
+- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（顺带涉及）：用符号公式表达假设，另列因子名称和经济解释（§6.5.2、Exhibit 15）。
+- 2026-02 [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（主要针对）：从明确的符号规格编译代码，分别核查交易假设与公式、公式与实现的一致性（第 4.1 节）。
 - 2025-11 [CogAlpha](notes/cards/2025_CogAlpha.md)（主要针对）：以代码而非受限 DSL 表示 Alpha，扩大表达空间。
-- 2025-10 [TextToAlpha](notes/cards/2025_TextToAlpha.md)（主要针对）：把“文本 → 因子”的瓶颈放在抽取环节而不是下游模型，LLM 保留上下文限定词与语义等价（“sales growth” 与 “revenue increase” 视为同一指标的延续），使同一可解释的比值型分数能表达更多语义；代价是需要为每次抽取支付 LLM 调用成本，且分数依赖抽取与嵌入两个模型的质量（第 3–4 节，式 2–4；Limitations）。
-- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（顺带涉及）：因子同时以“可读的思路树”和“可执行代码”两种形式存在，树结构本身限制节点类型与层次语义（金融语义节点—统计算子节点—数据叶节点），使每个因子可自上而下审计；论文把可解释性作为选择符号范式而非神经网络范式的主要理由（第 1 节、第 3.2 节、附录 G.2）。
+- 2025-10 [TextToAlpha](notes/cards/2025_TextToAlpha.md)（主要针对）：保留业务限定词，用语义相似度识别改写，同时能追溯到哪些旧指标缺少对应项。
+- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（顺带涉及）：保留分层思路及对应代码，便于逐层检查金融意图和计算步骤（第 3.2 节、附录 G）。
 - 2025-08 [AlphaEval](notes/cards/2025_AlphaEval.md)（顺带涉及）：用 LLM 评分的 Logic Score 度量表达式的金融逻辑与可解释性，并以人工专家排序检验其一致性，使不同范式在可解释性上可比。
-- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：演化对象从单个函数扩展到整个代码文件与多个组件，并可选择演化解本身、构造函数或定制搜索算法等不同抽象层次（第 2.1 节）；数据中心调度任务选用其代码解而非深度强化学习，理由是可解释、可调试、可预测且易部署（第 3.3.1 节）→ 对应以程序而非受限 DSL 表示因子，在扩大表达能力的同时保留可读、可审计的代码形式；已收录的 FactorEngine 与 CogAlpha 都把因子表示扩展为可执行代码（见两者速读卡）。
+- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：在固定接口内演化多个程序组件，保留可检查的代码与差异。
 - 2025-02 [AlphaAgent](notes/cards/2025_AlphaAgent.md)（顺带涉及）：假设、描述、表达式之间的一致性校验。
 - 2025 [CAVB](notes/cards/2025_CAVB.md)（主要针对）：用隐式后验增强共同隐因子的分布表达能力，同时保留“公司特征 → 条件载荷 × 共同因子”的资产定价结构；结构可解释不等于每个神经隐因子都能被命名或审计（第 1–2 节、式 2–8）。
 - 2025 [AlphaGAT](notes/cards/2025_AlphaGAT.md)（主要针对）：神经网络直接输出 alpha。
-- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：结构固定的搜索保证产出的因子保持可辨认的结构，论文以此作为可解释性优于随机搜索的理由，并用“同结构、不同数据与函数”的四个券商实际使用 alpha 作为动机（第 3.1–3.4 节）。
+- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：保留可追溯至原公式的运算层次，同时放弃搜索其他树形的机会（第 3.3 节）。
 - 2024-08 [HRFT/IRFT](notes/cards/2024_HRFT.md)（主要针对）：符号-数值混合词表生成含常数的公式。
 - 2023-07 [Alpha-GPT](notes/cards/2023_Alpha-GPT.md)（顺带涉及）：把生成的公式反编译为自然语言解释，便于审计其声称的逻辑。
-- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（主要针对）：矩阵和向量算子与行业关系注入。
+- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（主要针对）：用显式指令表示跨股票关系、历史参数和当前预测之间的计算关系（第 4.1、5.4.2 节）。
 
 <a id="p3"></a>
 
-### P3 评价成本高（主要 10，涉及 17）
+### P3 评价成本高（主要 14，涉及 20）
 
-- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（顺带涉及）：以“父节点扩展尝试”而非 token 或轮次计预算，失败与重复也计入；繁殖力复用已评分子代相对冻结档案的增量来分配后续扩展预算；论文同时公开了每次运行的 LLM 调用时长与 token 量（第 4.1 节、附录 A.5、C.4）。
+- 2026-12 [VolSDEFactor](notes/cards/2026_VolSDEFactor.md)（主要针对）：池满后固定其余参数逐项移除因子，按移除后得分选出 5 个替换位置，再分别重拟合试验池（第 3.3、4.1 节）。
+- 2026-12 [VariantTree](notes/cards/2026_VariantTree.md)（主要针对）：将多种代码实现并入单次提案，在本地搜索分支和参数，减少逐个询问模型的需要（第 3 节）。
+- 2026-12 [SWELL](notes/cards/2026_SWELL.md)（主要针对）：每个条件只在建模时调用大模型标注数百段，后续披露沿用分类器。节省的是文本判定开销，仍需计算新段落的向量（图 1、附录 C）。
+- 2026-12 [QBX Process](notes/cards/2026_QBXProcess.md)（主要针对）：统计总处理器用时和每个不同预测所消耗的加权词元（表 4）。
+- 2026-12 [DIVO-Factors](notes/cards/2026_DIVO-Factors.md)（顺带涉及）：在评价前拒绝重复指纹和违反指令的候选，按运行报告调用量（表 4）。
+- 2026-11 [StockASkill](notes/cards/2026_StockASkill.md)（顺带涉及）：在同一工作站筛选 5,421 只 A 股，DuckDB 向量化计算耗时 0.38 秒，SQLite 配合 Python 循环耗时 28.45 秒（第 4.2、8.1 节，表 2）。
+- 2026-11 [S2E-Search](notes/cards/2026_S2E-Search.md)（顺带涉及）：固定遗传规划评价次数，仅调整各阶段的选择，比较同等预算下的配置收益与自适应收益（第 4.3–4.4 节）。
+- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（顺带涉及）：依历史子代贡献分配扩展机会，失败与重复计入预算，修复不另占扩展次数（v1 附录 A.5）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（顺带涉及）：节点级内容地址只重算编辑影响的依赖锥；准入与去重是微秒级 CPU 开销，每次 LLM 调用可以扩展为大量合法候选。
-- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（顺带涉及）：全部方法共用 B=200 个有效评价预算，无效、重复与执行失败的候选不计入预算；论文以“前 5 个绝对验证 IC 的均值随有效评价数的变化”比较搜索效率，而不是只看终点分数（附录 D、第 5.3 节、图 3）。
+- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（顺带涉及）：按有效评价次数跟踪迄今验证期绝对 IC 最高的五个因子的均值（图 3、式 23）。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（主要针对）：用 GP 承担候选级搜索，LLM 集中用于知识与周期诊断，减少部分调用和 token 开销（原文第 3.3–3.4、5.3 节）。
-- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：为降低 rollout 评价成本，奖励只在各市场 2018–2019 的数据子集上计算，而不是全程回测；动态采样也只保留有奖励方差的组（第 3.3 节、附录 C、附录 A 的数据说明）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：以短期未来窗口 IC/RankIC 作代理奖励，不在每条训练轨迹中做完整回测；训练 4B 小模型代替大模型推理（第 2.2 节、Limitations、附录 B.1）。
-- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（顺带涉及）：把公式在历史面板上的执行视为主要成本，按去重后的规范式计提交预算（|A| ≤ B，失败提交计入，缓存命中不计），偏好目标复用缓冲区中已评分的池，不必消耗预算采新的同策略样本（第 3 节、附录 B.1.2）。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：Queen 根据搜索状态摘要在 Explorer、Exploiter、Connector 三类工作者之间分配下一次评价。固定存档、角色与预算的调度对照中，Queen 的质量加权有效产出为 41.8/47.6，UCB 为 38.4/42.0；决策审计另报告解析、回退及与 UCB 选择的差异。该比较支持所测预算下的调度作用，不是减少单次求值成本的证明（Exp 5、表 4、附录 D、H）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：把预算、每轮生成数与是否继续都做成运行时的显式决策，而不是预先固定的方向数、轮数与因子数；STOP 的触发条件是边际证据不再明显，避免在饱和方向继续消耗评价（第 1.3 节、第 2.2 节、Eq. 3）。
-- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（主要针对）：所有实验臂固定在 10,000 次物理终端评分的同一账本下比较，探针成本按 3×4 显式计入、门控弃权也计费，重放不耗预算（附录 E）。
-- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（主要针对）：把每次平台模拟当作按次计费、耗时数分钟的稀缺资源，把“下一次调用给哪条血统”做成显式的序贯决策问题：上层 pending 感知 MCTS 在并行流水线之间分配，下层折半锦标赛把 16 个候选压到 1 个，31 次模拟即可完成 80 次才能完成的五轮修订（少 61%）；九种基线（单智能体、辩论投票、R&D-Agent-Quant、TradingAgents、AlphaAgent、AlphaGen、AutoAlpha、CVT-MAP-Elites、CMA-ME）在同一预算下重实现并对照（第 4.4 节、5.4 节、图 3、表 1）。
-- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（主要针对）：代理模型在 LLM 实现和回测之前给候选打分，配额选择器分配有限的实现与回测预算；论文还比较了同一计划重复实现的预算效率，据此选用单次实现（第 3 节、第 5 节、附录 E）。
+- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：用 2018–2019 年子样本计算奖励，省去逐个因子拟合预测器和回测组合的开销（附录 A、D）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：用短期预测指标代理训练奖励，省去每条轨迹的完整回测（第 2.2 节）。
+- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（顺带涉及）：按不同规范式的首次提交计费，含失败提交，缓存命中免计。偏好学习复用已评分的池（第 3 节、附录 C.1.3）。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：按搜索进展动态分配三类工作者的评价额度（表 4）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：按生成数扣减预算，逐轮调整分支规模并终止收益有限的方向（式 2–3）。
+- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（主要针对）：每组动作比较计入 12 次终端评分，即使放弃更新也计费，重用已接受的目标无需重新评价（附录 E）。
+- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（主要针对）：树搜索分配并行任务，分支内逐轮缩减要继续模拟的候选数（算法 1、图 3）。
+- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（主要针对）：先用代理模型预选，再分配有限的代码实现与回测名额（附录 A、E）。
 - 2026-05 [QuantEvolver](notes/cards/2026_QuantEvolver.md)（主要针对）：用 RFT 把经验写入轻量模型参数，代替不断增长的提示词上下文。
 - 2026-03 [FactorEngine](notes/cards/2026_FactorEngine.md)（顺带涉及）：微观参数用贝叶斯优化实例化，运行中不额外调用大模型。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：内循环在固定 Γ 下以 T_early = 3 早停，候选缓冲只在同一逻辑内比较，改进停滞即返回逻辑级证据摘要，把预算从“继续搜表达式”转向“换逻辑”或直接结束（算法 1–2，第 4.1 节）；论文对 agent 类基线统一试验数（20 次试验、5 轮演化）与每轮候选上限，使比较在相同 LLM 调用预算下进行（第 4.1 节）。
-- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（顺带涉及）：先在小资产集快速筛选，再在相关性剪枝后做全量验证。
-- 2025-09 [Tree-GRPO](notes/cards/2025_Tree-GRPO.md)（主要针对）：共享前缀的树搜索在同一 token 与工具调用预算下得到更多 rollout，在每题约 2 条完整轨迹的低预算下仍能学会多轮交互，并以四分之一预算超过链式方法（第 3.1、4.3 节，表 3）→ 对应 LLM 因子智能体中每轮生成与评价调用都计入成本的情形：从中间轮次分叉、复用已完成的前缀步骤，可在同等生成与评价预算下获得更多训练样本；已收录的 QuantEvolver 与 Alpha-R1 速读卡记录的是 GRPO 组相对优势，未见树结构采样。
-- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（主要针对）：把 LLM 的先验直接用作搜索的组织方式，使达到同等 IC 所需的评价次数大幅减少。论文报告在 CSI300 上，TreEvo 用比 XGBoost 与 LightGBM 少 5 倍、比其他传统方法少最多 200 倍的评价值取得更高 IC；LLM 驱动方法统一只用 200 次评价的预算，而 GP 为 40,000 次、AlphaGen/AlphaForge/QFR 至少 50,000 次、XGBoost/LightGBM 为 1,000 次（第 4.1.2、4.2.2 节、图 4）。TreeEvo 单次运行的实际开销为 20 分钟、65.4 万 token，EoH 为 40 分钟、63.2 万 token，ReEvo 为 18 分钟、41.4 万 token（附录 F.2、表 4）。
+- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：内循环早停后返回该逻辑下的最佳验证结果，供外循环比较与修订。
+- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（顺带涉及）：先对子集求值，再把通过相关性检查的候选送往全量验证（算法 1）。
+- 2025-09 [Tree-GRPO](notes/cards/2025_Tree-GRPO.md)（主要针对）：在已有交互记录上继续探索，省去共享前缀的重复生成与工具调用。
+- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（主要针对）：用语言模型引导候选生成，并在固定评价次数内按实测表现保留个体（第 3.4、4.1.2 节）。
 - 2025-08 [AlphaEval](notes/cards/2025_AlphaEval.md)（主要针对）：五项指标都是可独立并行计算的信号矩阵函数，不需要按时间顺序推进、带仓位与现金状态的组合回测。
-- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：评价级联先在小规模、低难度测试上筛掉不理想的候选，评价可异步分发到集群并行执行，整条流水线以总吞吐而非单次计算速度为优化目标，LLM 集成中用低延迟模型提高单位时间的候选数（第 2.3、2.4、2.6 节）→ 对应因子评价中先用短区间、小股票池或子样本做廉价初筛，只把通过者送全市场长周期回测，并按吞吐组织 LLM 生成与回测；已收录工作中未见明确借用评价级联，CogAlpha 先做代码与执行检查再按 IC 等指标过滤的流程与之相近（见 CogAlpha 速读卡）。
-- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：搜索被限制在有限子空间且结构不增长，论文据此论证计算负担下降；但未给出收敛所需的评价次数或运行时间统计（第 3.4 节）。
+- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：按测试难度逐级淘汰，并异步调度候选生成和并行评价。
+- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：受限交叉与点变异限制树的增长，控制单个候选的计算规模（第 3.4 节）。
 - 2024-06 [AlphaForge](notes/cards/2024_AlphaForge.md)（顺带涉及）：用可微预测器代替部分真实评价来引导生成。
-- 2024-06 [Alpha2](notes/cards/2024_Alpha2.md)（顺带涉及）：搜索阶段的维度预剪枝提前排除不可能合法的程序。
-- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（顺带涉及）：用预存的 IC 与互相关增量更新组合损失，避免每次重算。
-- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（顺带涉及）：原领域的真实检测昂贵，论文用廉价代理模型给奖励，生成器拟合代理诱导的分布后每轮只把一批多样样本送真实 oracle，再用新标注数据更新代理（第 4.3 节）；论文还指出这种批量生成的计算成本与批大小呈线性，而两两比较候选的方法至少为平方（第 1 节）→ 对应因子挖掘中用预测器或子样本评价作为代理奖励训练生成器，只把多样化的候选批次送全市场长周期回测；已收录工作中未见在 GFlowNet 中借用这一多轮代理流程，仓库专题“公式因子挖掘的三类训练方法”记录的 AlphaForge Predictor 属同类代理思路，但不是 GFlowNet。
-- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（顺带涉及）：冗余剪枝与指纹机制跳过重复计算。
+- 2024-06 [Alpha2](notes/cards/2024_Alpha2.md)（顺带涉及）：扩展节点前排除量纲不合法的指令，减少无效程序求值（第 4.3.3 节）。
+- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（顺带涉及）：缓存单因子 IC 和因子间相关系数，权重迭代期间复用这些统计量（式 7、附录 B）。
+- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（顺带涉及）：代理模型承担大批量打分，再对小批候选做昂贵评价并更新代理。
+- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（顺带涉及）：通过依赖关系剪枝和指纹缓存，避免对重复程序重新求值（第 4.2 节）。
 - 2020-02 [AutoAlpha](notes/cards/2020_AutoAlpha.md)（顺带涉及）：PCA 近似相似度降低去重成本。
 
 <a id="p4"></a>
 
-### P4 学习信号稀疏、延迟且不可微（主要 20，涉及 2）
+### P4 学习信号稀疏、延迟且不可微（主要 24，涉及 2）
 
-- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（主要针对）：用 DAPO 的组内相对优势替代 critic，同一文献提示下的 8 个补全互相比较，为“同一经济思想的不同落地方式”提供相对学习信号；奖励分解为可行性（有效）与经验质量（TMB）两项规则化信号，训练全程不依赖完整回测的对话式反馈（第 3.3–3.4 节、附录 C）。消融上去掉 DAPO 后 CSI300 AR 由 12.14% 降至 9.66%，S&P 500 由 6.94% 降至 3.14% 且 MDD 由 −14.84% 恶化到 −30.72%（表 2）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：奖励只在轨迹结束时按最终池的未来窗口表现给出，用 GRPO 组内相对优势做轨迹级信用分配，不训练单独的 critic；池完整度乘子惩罚保留因子过少的轨迹（第 4.4–4.5 节、附录 A.5）。
-- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：池级奖励经符号执行和联合拟合得到，不可微；论文把它转成满足奖励间隔的池对偏好，在相同腐化变量下比较两池的重建分数做偏好学习，不需要逐公式奖励（第 2.2、4.3 节）。
-- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：因子的经济价值只有写完整程序后才能评价，而生成是逐动作进行的；论文用“完整程序 + 组合边际贡献账本”作为教师的特权上下文，在学生的每个合法动作前缀上给出偏好，把终点标量变成动作级监督，学生在蒸馏时仍不接收结果输入（第 3.3 节、Eq. 5–7、Table 1）。
-- 2026-09 [AlphaRJM](notes/cards/2026_AlphaRJM.md)（主要针对）：持久记忆把跨公式的“奖励 + 结果类别”序列保留下来，弥补“只按当前池条件化”丢失的历史；SDE 评论家把不确定的未来折扣发现回报表示成可采样分布，用均值与离散度共同引导动作，形成比点估计更密的信用信号（第 1、3.2–3.4 节），并以分布式 Bellman 目标训练（式 20–23）。
+- 2026-12 [VolSDEFactor](notes/cards/2026_VolSDEFactor.md)（主要针对）：池分数增量减去接纳门槛后缩放、截断，作为终局奖励，用近端策略优化（PPO）更新生成策略（式 9–12）。
+- 2026-12 [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（主要针对）：将可执行性和回测筛选转化为样本保留条件，仅用通过检查的教师答案及推理轨迹做监督训练（式 7、第 3.2 节）。
+- 2026-12 [CoCo-Alpha](notes/cards/2026_CoCo-Alpha.md)（主要针对）：从交互记录提取技能，用条件教师对本策略生成的词元提供密集反馈，另保留轨迹级奖励（第 3 节）。
+- 2026-12 [AlphaResearch](notes/cards/2026_AlphaResearch.md)（主要针对）：以子代相对父代的质量变化为修改反馈，更新自然语言规则（式 10–16）。
+- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（主要针对）：按同一提示下各完整表达式的相对奖励训练生成策略（式 7–10）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：用组相对策略优化（GRPO）比较整条轨迹的终局奖励，更新生成策略（第 4.5 节）。
+- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：将完整池奖励转为成对偏好，以重建目标训练生成器，免去逐条分配奖励（第 4.3 节）。
+- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：教师将完整程序的组合贡献转为学生各前缀的动作分布（第 3.3 节）。
+- 2026-09 [AlphaRJM](notes/cards/2026_AlphaRJM.md)（主要针对）：跨公式保存终端奖励与结果类别，按动作估计后续发现回报的分布。
 - 2026-09 [AlphaPareto](notes/cards/2026_AlphaPareto.md)（主要针对）：把冻结 LLM 编码的当前因子池嵌入并入策略状态，让策略能感知池的组成；论文称这样把依赖因子池的非平稳 MDP 改写为增广状态下的平稳 MDP（第 3、4.1 节）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（主要针对）：联合 GRPO 按角色分配信用，Planner 在计划组合之间比较，Realizer 在同一计划的不同实现之间比较；奖励尺度和最低增益阈值用历史候选与高斯噪声因子组合的得分增益分位数校准（第 2.3 节、附录 B.2）。
-- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（主要针对）：用同前缀下多个兄弟动作的配对终端评分构造局部教师，替代只有轨迹级标量的 TB 信用分配；可靠性门控与梯度配比控制辅助信号的强度与寿命（第 3 节、组件 I–III）。
-- 2026-06 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（主要针对）：论文把问题定义为 search-level credit assignment——子因子的分数包含父因子继承的信号，直接把它当成“这次编辑的奖励”会强化只是保住了好起点的改动（第 1 节）。AlphaMemo 因此不训练策略、不算梯度，而是对每次“可执行父—子转移”记录实际发生的结构编辑与其相对信用，在线累积到 (g,m) 单元，并在下一轮用于 motif 选择（第 4.2、4.5 节、Algorithm 1）；记忆只用搜索期反馈更新，样本外不参与（第 6.1 节）。论文把这一步与 policy fine-tuning、RL、全轨迹回放区分开，理由是不需要另起训练循环、记忆表可读可改（第 5.4 节、附录 E 的 Q6）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（主要针对）：规划器比较不同计划组合的平均效用，实现器在同一组计划和检索结果下比较不同实现（式 9）。
+- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（主要针对）：固定前缀和后缀比较可替换动作，只将一致性足够的局部偏好蒸馏给前向策略（第 3 节）。
 - 2026-05 [QuantEvolver](notes/cards/2026_QuantEvolver.md)（主要针对）：组内相对优势更新。
-- 2025-09 [Tree-GRPO](notes/cards/2025_Tree-GRPO.md)（主要针对）：只用结果奖励，在每个分叉点比较兄弟子树回传的奖励，把轨迹级信号转成粒度随子树深度变化的过程信号；树内优势提供隐式步骤级偏好，树间优势提供更稳定的基线（第 3.2–3.3 节、表 4）→ 对应公式生成或多轮因子智能体只有终端 IC 的情形：在共享前缀处分叉，比较不同后续的 IC，得到前缀层面的相对信用；已收录的 QuantEvolver 与 Alpha-R1 只用回合级 GRPO 优势（见两者速读卡），未见借用树结构优势。
+- 2026-05 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（主要针对）：用已执行的改写反馈更新编辑统计量，生成模型参数保持固定（算法 1）。
+- 2025-09 [Tree-GRPO](notes/cards/2025_Tree-GRPO.md)（主要针对）：以同一棵树内的结果差异比较分支，叠加同题跨树优势以稳定估计。
 - 2025-09 [AlphaSAGE](notes/cards/2025_AlphaSAGE.md)（主要针对）：预测性能、结构对齐与新颖性的多信号奖励加轨迹平衡。
 - 2025-07 [TLRS](notes/cards/2025_TLRS.md)（主要针对）：专家子序列轨迹级塑形与奖励中心化。
-- 2025-05 [GiGPO](notes/cards/2025_GiGPO.md)（主要针对）：在不增加 rollout、不训练 critic 的前提下，从已采样轨迹中重复出现的状态回溯构造步骤级组，用同一状态下不同动作之后的折扣回报差异给出逐步信用，并与回合级优势相加（第 4.2–4.3 节）→ 对应公式逐 token 生成或多轮 LLM 因子智能体只在完成后得到 IC 的情形：同一批采样中重复出现的公式前缀或智能体状态可作为锚点，比较其后不同动作的最终奖励，得到比整条轨迹更细的信用；已收录的 QuantEvolver 与 Alpha-R1 使用的是回合级 GRPO 组相对优势（见两者速读卡），未见借用步骤级锚点分组。
+- 2025-05 [GiGPO](notes/cards/2025_GiGPO.md)（主要针对）：在已采样轨迹中寻找重复状态，比较后续不同动作的折扣回报，将步骤优势与回合优势相加，无需增加采样或训练价值网络（第 4.2–4.3 节）。
 - 2025-05 [AlphaQCM](notes/cards/2025_AlphaQCM.md)（主要针对）：奖励分布方差作为探索奖励。
-- 2024-09 [QFR](notes/cards/2024_QFR.md)（主要针对）：不带价值网络的 REINFORCE 加贪婪基线。
+- 2024-09 [QFR](notes/cards/2024_QFR.md)（主要针对）：用贪婪轨迹回报提供可直接计算的策略梯度基线。
 - 2024-06 [AlphaForge](notes/cards/2024_AlphaForge.md)（主要针对）：以可微预测器近似真实 fitness，通过预测评分为生成器提供梯度信号。
-- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（主要针对）：合法中间表达式即时奖励。
+- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（主要针对）：在结束前对已能构成合法公式的状态给出即时奖励（式 5）。
 - 2024-02 [QuantAgent](notes/cards/2024_QuantAgent.md)（顺带涉及）：外层循环以真实回测反馈驱动知识库更新，用于下一轮生成。
-- 2022-01 [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md)（主要针对）：用整条轨迹上的一个残差同时更新所有步的 log P_F，终端奖励一次分配到每个动作，而不是像 FM / DB 那样逐步回传；比特序列任务中 FM 的拟合随轨迹变短而改善，TB 对轨迹长度与动作空间大小都稳健（第 3、5.3.1 节，图 4）→ 对应公式 token 序列只有终端 IC、序列较长且词表大的情形，可用 TB 把终端奖励直接分到每个 token；已收录的 AlphaSAGE 即用 TB 损失训练公式生成的前向策略（见 AlphaSAGE 精读的“轨迹平衡与探索目标”）。
-- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（顺带涉及）：奖励只在终止状态给出，论文把终端奖励作为流网络的边界条件，用流守恒损失为每个中间状态提供训练目标，奖励本身无需可微，且训练可离策略、离线进行（第 2.2 节、命题 3）→ 对应公式只有完整生成后才有 IC、IC 对 token 不可微，已评价过的历史公式也可作为离策略训练轨迹复用；已收录的 AlphaSAGE 采用 GFlowNet 框架，但训练目标用的是后续的 Trajectory Balance（见 AlphaSAGE 精读的“轨迹平衡与探索目标”）。
-- 2019-12 [DSR](notes/cards/2019_DSR.md)（主要针对）：奖励只在表达式完成时出现且不可微，论文用策略梯度训练生成器，并以风险寻求目标只用批内高于 (1−ε) 分位数的样本、以该分位数为基线更新（第 3.2 节）→ 对应公式因子只有完整生成后才有 IC、IC 对 token 无梯度，且挖掘最终只保留少数高分因子，可用分位数基线把更新集中到高分尾部；已收录的 RiskMiner 采用同一思路的风险偏好优化，关注回报分布高分位而非均值（见 RiskMiner 速读卡）。
+- 2022-01 [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md)（主要针对）：用整条轨迹的对数流量残差更新沿途动作，终端奖励可直接影响序列开头。
+- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（顺带涉及）：把终端奖励作为边界条件，通过局部流守恒训练中间状态，无需对奖励求导。
+- 2019-12 [DSR](notes/cards/2019_DSR.md)（主要针对）：将完整表达式的终端奖励超过分位门槛的幅度作为策略梯度权重。
 
 <a id="p5"></a>
 
-### P5 低信噪比下的过拟合（主要 8，涉及 14）
+### P5 低信噪比下的过拟合（主要 11，涉及 16）
 
+- 2026-12 [QuantModelBench](notes/cards/2026_QuantModelBench.md)（顺带涉及）：开发期与后续 12 个月隔离，程序提交后不再向智能体返回测试表现（第 4.1 节）。
+- 2026-12 [QBX Process](notes/cards/2026_QBXProcess.md)（顺带涉及）：冻结候选后按时间分段和股票组别核验相对基线的增量，确认结果不反馈给搜索器（第 3.4 节）。
+- 2026-12 [Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md)（主要针对）：分别控制正式晋级的错误发现率与试用风险。对预设时点和个股，试用风险取无效试用规则的权重之和除以（1 + 累计正式晋级数）后的期望（第 3.3 节、式 14）。
+- 2026-12 [AlphaCheck](notes/cards/2026_AlphaCheck.md)（主要针对）：以初始池和简单调用为参照，对照搜索加深时挖掘期与测试期表现（图 1、表 13）。
+- 2026-11 [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（主要针对）：入池要求训练期年化夏普比率至少为 3，评分使用后续 485 个交易日（第 4.2 节、附录 B）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（顺带涉及）：以根身份去重的试验账本记录实际试验次数，为 deflated Sharpe 等多重检验校正提供分母；统计校正本身留作后续工作。
 - 2026-10 [FactorBench](notes/cards/2026_FactorBench.md)（顺带涉及）：用训练期固定因子方向，比较同一批因子在训练、验证、测试期的 IC、RankIC、ICIR，并计算因子内配对的训练–测试退化量，保留样本外符号反转。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（主要针对）：最差开发折适应度、复杂度约束与等预算零假设搜索诊断候选及搜索选择的过拟合（原文第 3.1、3.4 节）。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：适应度用 deflated t 统计量而非原始 RankIC，对日 IC 随机变号的噪声因子给出接近零的分数；只保留正 IC 期比例与正日 IC 占比达标的候选；所有臂共享同一常数的有效样本量做通胀校正，多重比较负担在报告时按共同评价预算施加一次；统计与稳定性门槛作为最终验证条件（第 3 节、附录 A、表 S4）。
-- 2026-09 [AlphaRJM](notes/cards/2026_AlphaRJM.md)（顺带涉及）：沿用 AlphaQCM 一类的分布式视角，把回报分布的离散度当作不确定性探索信号，避免过早集中在单次高 IC 结果上；图 2 显示过度扩散反而退化，表 4 显示去掉分布式损失会同时压低 IC 与 ICIR（第 4.4 节、附录 E.1）。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：预先冻结质量下限，再检查信号方向与跨期稳定性（附录 A、表 S4）。
+- 2026-09 [AlphaRJM](notes/cards/2026_AlphaRJM.md)（顺带涉及）：用估计回报的离散度调节探索，扩散过强时表现回落（图 2）。
 - 2026-09 [AlphaPareto](notes/cards/2026_AlphaPareto.md)（主要针对）：把 RRE（排序的时间稳定性）与 PFS（扰动稳健性）写入奖励，用各目标最低水平约束代替只看样本内 IC，针对“高 IC 但波动大、对扰动脆弱、样本外失效”的因子池（第 3、4.2 节）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：研究反馈只来自内层期，最终因子与模型冻结后只在外层期评估一次，以避免 test-set tuning；噪声校准使增益低于噪声水平的计划拿不到正的质量分；多折设置下，保留要求加权得分提升且多数折改进（主比较为单折）（第 1 节、第 2.1 节、附录 B.2、C.1）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：论文引用回测过拟合文献说明“每次接受都在测试期上选择”会带来选择效应，并以反馈窗与评估窗分离来消解；消融中“去掉动态决策（dynamics）”使扣费超额收益下降最多 3.8 个百分点，是研究中单项降幅最大者（第 1.2 节、第 4.2 节、表 2）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：复杂度正则（符号长度 SL、自由参数数 PC、原始特征数 log(1+|F_f|)）进入目标函数，与演化算子共同约束生成过程；消融中去掉复杂度控制后性能下降，但三项控制中影响最小（第 4.3 节，图 4）。
-- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：“选择风险”审计维度专门检查反复搜索是否产出已提交 alpha 的近似副本、或调参是否集中在狭窄的因子家族；评分用总体中位秩百分位而非原始分，使奖励对分数分布非平稳不敏感；论文引 DSR、Reality Check 等数据窥探文献作为解释框架，但未做多重检验校正（表 2、第 4.4 节、第 6 节）。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：选择阶段加入硬性滚动样本外过滤，在 normal 池 top-200 上使 mean held-out RankIC 与 RankICIR 分别提高 14.56% 与 17.85%；复杂度折扣的四种函数使 RankIC 提高 5.07–7.98%、平均复杂度下降 7.31–12.69%（第 4.5 节、附录表 18–19）。
-- 2026-06 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（主要针对）：摘要列出的四项挑战之一即“naively reusing past successes 带来的过拟合风险”。机制上有三层：残差信用把编辑收益相对同质量父因子桶做基准化，避免把父因子的高分重复计功（第 4.2 节、式 6）；置信门按样本数、准入率熵与残差方差折扣稀疏或不稳定的信用，n<2 时直接为 0（式 9）；不对称否决在重复失败后抑制该 (g,m)，正向证据只作软偏好（第 4.4 节、式 11）。消融给出同种子对照：CSI500 上“绝对信用”（直接用子因子 |ICIR| 作信用）的 ICIR 为 0.2468，低于残差信用的 0.2698（表 3）。论文自己限定这类机制是“经验复用的校准控制，不构成过拟合保证”（附录 E 的 Q5）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：以内层历史候选和噪声对照校准奖励，冻结因子与模型后再做外层评价（附录 B.2、C.1）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：候选筛选依据反馈期表现，限制反复择优对最终评价的干扰（第 1.2 节）。
+- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：检查是否反复调整同族公式或接近已提交结果，未做多重检验校正（表 2、第 6 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：按多个时间窗的表现筛选，并对复杂表达式折减评分（附录 G）。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：惩罚过长的表达式、过多的自由参数和原始特征（式 5）。
 - 2026-06 [Agora/SJS](notes/cards/2026_Agora-SJS.md)（主要针对）：最终评估数据对参与搜索的智能体保持密封。
-- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：以有限码本作为信息瓶颈、限制有效模型容量，使嵌入吸附到重复出现的截面原型上，配合对比损失与重构/辅助预测正则，抑制个股特异性噪声；论文把这一点列为主要设计理由之一（第 4.2 节）。需要区分的是，这里的机制是表示层面的容量约束与正则化，不是对搜索规模做多重检验校正。
-- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（主要针对）：用同股票池、同日期、同持仓数的 10,000 个随机等权组合构造零分布，固定股票池、观察日期与持仓数；不同选股仍可能带来不同的行业与风格暴露；报告的 p 值是对“选择技能是否超过运气”的直接检验，而不是只看单条收益曲线（第 3.1 节、表 3）。S&P 500 队列的强买组合月度均值 +2.18% 对基准 +1.15%，处于零分布第 99.7 百分位（p=0.003）；S&P 100 队列 +2.02% 对 +1.47%，第 83.4 百分位（p=0.166），论文据每日期均仅约 10 只持仓导致的检验功效不足来解释不显著，并明确称该队列“方向一致但未独立确认”（表 3、第 5.1 节）。需要区分的是，这是组合选择层面的零分布检验，不是对挖掘搜索规模的多重检验校正。迁移点：原领域解决的是“选股建议的收益是否只是运气”的问题 → 迁移到因子挖掘，对应单因子或因子池的显著性检验，即在同股票池、同日期、同持仓数下构造随机零分布，而不是只与指数或等权基准比较；已收录工作中 FactorBench 与 AlphaEval 提供跨方法基准，但未使用这一同构零分布设计。
-- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（主要针对）：论文把“大规模搜索即多重检验”作为核心动机，并用三层机制应对——生成阶段的经济理由约束收缩假设空间（作者称其相当于一个降低多重检验负担的贝叶斯先验，第 6.1 节）；显著性门槛由 2.0 提高到 3.0，并引入 Harvey & Liu (2021) 的 Scaled Intercept 式“增量解释力”要求（第 6.2 节）；样本外协议上，所有发现与智能体学习在 2020-12 前冻结，2021–2024 期间因子库与内部状态不再更新，声称是可防止“迭代造成隐式测试集反馈”的盲测（第 3.3 节、第 6.4 节）。第 6.3 节还以 López de Prado 的 False Strategy Theorem 与 Deflated Sharpe Ratio 作为设计依据，但只落实为多目标闸门这一“功能性启发式”，正文未给出 DSR 的计算（据原文脚注 10）。
+- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：以有限码本约束表示容量，辅以对比和重构损失。
+- 2026-05 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（主要针对）：按父因子质量分组估计编辑增益，压低样本少或贡献波动大的编辑权重（式 6、9）。
+- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（主要针对）：用同股票池、日期和持仓数的随机组合衡量选股结果的偶然性（第 3.1 节）。
+- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（主要针对）：要求 |t|>3.0，考察相对 FF5 等基准的边际信息，仅凭样本内数据晋升（§6.2–6.4）。
 - 2025-12 [Alpha-R1](notes/cards/2025_Alpha-R1.md)（顺带涉及）：用 PSR、DSR、PBO 等多重检验校正评估筛选结果的显著性。
 - 2025-05 [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md)（顺带涉及）：在评价中显式给过拟合风险打分。
 - 2025-02 [AlphaAgent](notes/cards/2025_AlphaAgent.md)（顺带涉及）：AST 节点数、参数数、特征数正则。
-- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：论文引用受限结构可降低过拟合风险的既有结果，并观察到增强后的 alpha 样本外 IC（均值 0.047）高于样本内（0.034），而原始 Alpha101 alpha 样本内外几乎相同（第 3.4 节、第 4.3 节、表 1）。
-- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（主要针对）：原领域解决的是“大量相关检验下，显著性检验本身会因重复尝试而膨胀”。方法给出的是检验侧的控制工具：给定一族候选因子的 p 值（每个因子对“真实 IC 或 alpha 为零”的单检验），SCC 在论文假设及尾部渐近条件下给出控制 FWER 的拒绝集 R；不要求检验统计量彼此独立，但不能对任意依赖或自适应生成的候选直接套用。模拟中这一点被量化：相关矩阵指数衰减 θ=0.95 时 Bonferroni/Holm 的实测 FWER 只有 1.76%，而 SCC 为 5.38%，接近名义 5%；对应地全局功效 SCC 高出约 10 个百分点（表 1、表 2）。迁移到因子挖掘对应的是：在候选冻结且每个检验的 p 值有效时，用 SCC 对明确定义的检验族作联合推断；同一数据上的自适应搜索仍需纳入零假设设计，完整计数本身不能恢复 p 值有效性。论文的两个应用之一（检验 Fama-French 五因子模型下哪些组合有非零 alpha）与“检验一批候选因子是否真的带来超额收益”在结构上同构。
+- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（顺带涉及）：固定结构限制拟合自由度，以挖掘期和后续时段的因子表现检验泛化（第 4.3 节）。
+- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（主要针对）：对一批已确定假设的有效 p 值做联合校正，区分全局拒绝与单项发现。
 - 2022-09 [Publication Bias](notes/cards/2022_PublicationBias.md)（主要针对）：原领域通过效应分布与发表选择模型估计收缩和 FDR；迁移到因子挖掘时，可研究候选选择造成的效应高估，但须重新定义效应、选择事件、依赖结构与识别假设，不能把自适应搜索产生的普通 t 值直接代入并视为有效校正（迁移分析，第 3 节）。
 
 <a id="p6"></a>
 
-### P6 前视偏差与信息泄漏（主要 6，涉及 13）
+### P6 前视偏差与信息泄漏（主要 12，涉及 15）
 
+- 2026-12 [QuantCrew](notes/cards/2026_QuantCrew.md)（主要针对）：隔离预测标签，扰动未来观测并检查此前决策是否不变（第 3 节）。
+- 2026-12 [Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md)（主要针对）：按标签结算所需时滞将证据分流，逐日锁定结果并在五日边界提交（第 2 节）。
+- 2026-12 [FinDO](notes/cards/2026_FinDO.md)（主要针对）：只允许查询当时已知且有效的版本，删除标签终点跨越样本切分边界的观测（第 3.3、4.2 节）。
+- 2026-12 [Economic Embeddings](notes/cards/2026_EconomicEmbeddings.md)（顺带涉及）：匿名化输入，并剔除模型知识截止窗口内的新闻。以 2023 年 12 月为分界，RIE 等权组合费前夏普比率从 6.38 降至 3.73（第 3.8 节、表 22）。
+- 2026-11 [S2E-Search](notes/cards/2026_S2E-Search.md)（主要针对）：按披露时间重建字段，编译和实证验证均受决策时点限制（表 1）。
+- 2026-11 [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（顺带涉及）：成池后剔除使用未来信息或无法追溯的因子，空位不补（第 4.2 节、附录 D）。
+- 2026-11 [LLM Trading Evidence Audit](notes/cards/2026_LLMTradingEvidenceAudit.md)（主要针对）：51 篇无法确认测试期完全晚于模型训练截止日期，其中 50 篇未报告截止后测试、实盘评估或时间一致模型等控制（第 3 节）。
+- 2026-11 [Anchor Audit](notes/cards/2026_AnchorAudit.md)（主要针对）：按逐股价格与成交量的变换规则检查公式是否会依赖未来公司行动（第 4 节）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（主要针对）：时间可用性效应系统在编译期、加载数据之前拒绝登记契约可见的前视，同时允许发布时点早于索引的合法时点预测值。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（主要针对）：前缀重放不变性、purged 开发折、OOS 隔离与 L5 冻结限制信息回流（原文第 3.1–3.2 节）。
 - 2026-10 [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md)（顺带涉及）：核查“OOS 验证集”的生成过程，发现留存目录写出前已按 OOS Sharpe 剔除非正结果，并提出在接触 OOS 之前冻结并哈希候选清单、只用 IS 数据筛选与去重、保留全部 OOS 结果与报错的干净评估协议。
-- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：有效性奖励把计算窗口分别向前延长 1 天、1 周、1 月、1 年后重算因子值，若原窗口的因子值改变即判为使用了未来数据并给 0 分；文献语料限定为 2015–2019 年发表，测试区间在 2019 年文献截止之后（附录 B 的有效性奖励、附录 A 的文献数据）。消融中把金融文献换成同期非金融文献，等于同时去掉这一先验，因此无法分离“语料时点控制”的单独贡献（表 2）。
-- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（顺带涉及）：Table 1 逐阶段列出信息边界——学生 rollout 不看结果、教师只看 t0=2024-12-31 前到期的标签、部署只用 t−1 前信息、RRG 记录须满足 u+h_g+1 ≤ t−1；论文也承认无法排除 2025 年后发布模型的预训练区间覆盖测试期（Table 1、第 3.5 节、Limitations）。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：描述子轴的准入规则是构造性的——一个量只有在不读取未来收益标签的前提下可算才能进入描述子，并且这一点通过检查调用图验证而不是估计相关性；描述子的稳健标准化统计量只在开发集上拟合一次并冻结，任何臂都不得在搜索中重新估计；开发窗口与锁定窗口严格不相交，锁定窗口只用于样本外重放；早期版本曾把 RankIC 与日 IC 统计量放进描述子，论文专门报告了这一污染诊断（附录 E、F.1）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：执行模块拒绝使用预测时点之后信息的因子规格；特征只用 t 日收盘后可得的信息，标签为 t+1 开盘到 t+2 开盘的超额收益；各时间段边界按标签重叠做 purge；股票池按历史每日指数成分构造（第 2.1 节、附录 B.2、C.1）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：论文把“循环反馈窗口与最终评估窗口重叠”列为核心动机之一，指出模型层面的训练/验证/测试切分并不等于搜索层面的切分，因为每个被接受的 alpha 都是按测试期表现选出的；解决方案是把数据切成训练、验证、反馈（2021-06 至 2023-06）、测试（2023-06 至 2026-05）四段，反馈窗与测试窗不相交，测试窗只在最后一次读取；同时修正了沿用代码中的两处前视问题并全量重跑基线（第 1.2 节、第 3.1 节、第 1.3 节）。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：候选执行后筛查未来信息泄漏，可修复的进入修复—复验、持续失败的在实证评价前丢弃（第 3.3 节、图 2 的 Numerical & Leakage Tests）；训练/验证/测试按 2011–2020、2021、2022–2025 划分，测试期只用于报告（第 4.1 节、附录 J）。
-- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：代码实现须通过前视泄漏筛查，提示词规定 t 时刻的信号只能使用 t 及之前的信息；因子筛选、相关性过滤和模型选择只用训练与验证窗口（第 3 节、附录 A、附录 D）。
+- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：禁用负滞后，追加未来数据后重算，原窗口因子值变化即拒绝（附录 B–C）。
+- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（顺带涉及）：教师只用截至 2024 年底到期的标签，调权只读取前一交易日已到期的收益（表 1）。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：描述子不读取未来收益，标准化参数只在开发窗口估计（附录 E、F.1）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：只用信号日收盘时已有的信息，并按标签跨度清除跨越切分边界的样本（附录 C.1）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：分离反馈窗与测试窗，将信息指标限定在指定区间，并排除误用于模型评分的训练期样本（第 1.2–1.3 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（顺带涉及）：静态检查负移位等操作，再截断序列或扰动未来数据复验（附录 F）。
+- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：限制信号在当时可用的信息内计算，筛选因子和选择模型限于训练与验证窗口（附录 A、D）。
 - 2026-06 [Agora/SJS](notes/cards/2026_Agora-SJS.md)（主要针对）：持有期评估数据不进入任何面向模型的输入。
-- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：股票池使用当期指数成分以规避幸存者偏差，先验因子只用截至 t−1 的信息、取前 20 日累计收益（附录 B、式 B.1），预处理用 RobustZScoreNorm 与按日截面排名归一化（第 5.1 节）。
-- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（主要针对）：以“实时生成”取代回溯回测——每个观察日的信号都由系统当场运行产生，而不是在已知结果后再生成；论文称 S&P 500 全部观察日、S&P 100 大部分观察日晚于底层 LLM 训练截止；固定队列限制了成分变化，但若按全区间持续在册筛选，仍可能引入事后样本选择，不能直接断言排除了幸存者偏差（第 2 节）。论文称这是避免前视偏差的主要防线，也是经验分析必须锚定这两个固定队列与观察日的原因。迁移点：原领域解决的是“已部署选股系统的信号无法追溯、只能在事后补生成”的问题 → 迁移到因子挖掘，对应 LLM 生成阶段的泄漏控制，即把信号产生时间固定在决策时点、让评估期落在模型知识截止之后；已收录工作中 Look-Ahead-Bench 用知识截止前后两期比较来度量同类泄漏，Auditing LLM Alpha-Factor Mining 用“接触 OOS 前冻结并哈希候选清单”约束同一风险，本文提供的是部署状态下的实时生成口径。
+- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：使用当期指数成分，先验序列只取截至 t−1 的信息。
+- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（主要针对）：在观察日实时生成评级，减少事后补生成信号的风险（第 2 节）。
 - 2026-03 [FactorEngine](notes/cards/2026_FactorEngine.md)（顺带涉及）：启动资料限定只用测试期之前发布的研报，控制知识泄漏。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：显式声明“无泄漏与统一评价协议”，早停、因子/逻辑选择与反馈全部只用 D_val，D_train 仅用于拟合与因子值计算，结果只在 D_test 报告（第 4.1 节）。该机制只覆盖系统内部的信息流，未处理 LLM 预训练语料与 2021–2024 测试区间重叠的风险（据原文，未见讨论）。
-- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（顺带涉及）：以 filtration 形式约定 f_{i,t}∈F_t=σ({X_{j,s}}_{j∈N,s≤t})（式 3.4）；截面预处理逐日进行而非用全样本矩，时序算子只用截至该日的历史；晋升阈值只在样本内计算，样本外不参与再排序或策略更新（第 3.3 节）。附录 A.1 用 ReAct 与思维链把“先写理由再写公式”形式化（式 A.1–A.2），并明确其为概念框架而非可估计的计量模型（附录 A.3）。
+- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：选择、反馈与早停限于验证集，合并训练与验证数据重训后才做最终测试。
+- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（顺带涉及）：公式只用截至当日的输入，样本外冻结因子库和智能体状态（式 3.4–3.5、§6.4）。
 - 2026-01 [Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md)（主要针对）：以模型知识截止时间为界，比较训练窗口内与截止后两个时期的超额收益变化，并以截止时间早于两期的时点化模型和量化基线作对照，区分记忆与真实预测；文中的 alpha decay 指这一前视偏差信号，与因子随时间衰减不是同一概念。
 - 2025-12 [Alpha-R1](notes/cards/2025_Alpha-R1.md)（顺带涉及）：用 point-in-time 成分、各模块数据截止表与前视内容审计控制泄漏。
 - 2025-11 [CogAlpha](notes/cards/2025_CogAlpha.md)（顺带涉及）：多智能体质量检查器中包含时间泄漏检查。
 
 <a id="p7"></a>
 
-### P7 因子同质化与冗余（主要 23，涉及 22）
+### P7 因子同质化与冗余（主要 25，涉及 27）
 
-- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（主要针对）：三类关系显式编码冗余来源，其中结构边与相关边直接度量结构相似与截面暴露相似（取绝对值，负相关也算冗余）；多样性效用按到固定参考集的近邻距离计算，并在选父时以非支配排序保留质量、繁殖力、多样性之间的权衡，而不压成标量（第 3.2–3.4 节、附录 A.4）。
+- 2026-12 [VariantTree](notes/cards/2026_VariantTree.md)（顺带涉及）：按得分顺序筛选并用绝对相关性排除与已保留因子重复的候选（第 4.4 节）。
+- 2026-12 [FinDO](notes/cards/2026_FinDO.md)（顺带涉及）：按共享概念、字段、算子和公式家族对重复信号降权，并与相关性筛选比较（式 3、表 3）。
+- 2026-11 [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（顺带涉及）：候选与各已选因子的训练期多头风格残差日收益的皮尔逊相关系数均须低于 0.6，比较时保留符号（附录 B.2）。
+- 2026-11 [KAPM](notes/cards/2026_KAPM.md)（主要针对）：对 8 个因子的 255 个非空子集进行贝叶斯模型比较。排名最前的三个因子构成的模型后验概率最高，为 21.713%（表 3）。
+- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（主要针对）：以高质量参考集中近邻的结构和暴露距离衡量多样性，强负相关同样视为冗余（v1 附录 A.3–A.4）。
+- 2026-11 [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（主要针对）：用因子收益的有效秩衡量多样性，与按提案名称统计的重复程度分开报告（第 3.3 节）。
+- 2026-11 [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（顺带涉及）：结合已有因子检查相关性，最新一批采用低于 0.7 的筛选阈值（表 1）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（顺带涉及）：精确字符串、结构/规范化、审计重写饱和、面板外延等价四级身份阶梯识别别名与重复，并以行为生态位占用惩罚降低入选因子间的相关性。
-- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（主要针对）：论文把“随机变异 + 适应度选择”导致的搜索集中、谱系接管作为核心问题；LSPS 在谱系层按质量与稀少度混合分配预算，并限制单谱系在活跃种群中的占比不超过 0.40；消融去掉 LSPS 后，谱系熵从 2.154 降到 0.405、平均成对 AST 距离从 0.747 降到 0.509、有效结构数从 41.90 降到 37.89（第 1 节、第 3 节、表 3）。
+- 2026-10 [LineageEvo](notes/cards/2026_LineageEvo.md)（主要针对）：按谱系选择父代，单一谱系在活跃种群中的占比不超过 40%，精英档案独立保留高分因子（附录 D）。
 - 2026-10 [FactorBench](notes/cards/2026_FactorBench.md)（顺带涉及）：以截面 Spearman 相关度量方法内冗余、方法间收敛和对 Alpha101 的重复，并用 Pearson 相关做稳健性检验。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（顺带涉及）：家族分层、定向移民和搜索期克隆替换维持结构多样性，最终另按持仓相关去冗余（原文第 3.3 节、附录 C.2）。
-- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（主要针对）：联合目标内加入 agent 间秩相关矩阵的可微 −log det 惩罚，在训练过程中压制同质化而非事后过滤；步成本 O(Nn²+n³)，对资产数 N 线性（式 10 后、表 3）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：池得分中加入多样性项（协方差谱的归一化熵）与稳定性项；池满时，候选须替换最弱或最冗余成员后仍提升池得分才能入池；反馈中返回候选与当前池的相似度（第 4.3 节、附录 A.1）。
-- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：池上下文参与被遮盖子结构的重建；R_inner 惩罚各成员与池内相关最高邻居（最坏邻居，不是平均）超过 δ 的部分，形式是平方 hinge；规范化后的重复成员替换为随机合法公式（第 4.2–4.3 节、式 8）。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：论文把“反复探索冗余的因子家族”列为现有系统的两个核心失效之一，用 QD 存档直接对抗模式坍缩：每个小生境只留精英、覆盖只在一个新细胞的精英越过预注册质量下限 q* 后才计入，使覆盖奖励依赖新小生境的实际质量；Connector 通过互近邻图（k=4）跨小生境重组。表 1 中 GoAnt 在价格—成交量（PV）与订单簿（L2）两个数据类别上的质量加权有效产出为 41.8 与 47.6，分别比最强基线 AutoAlpha 高 57% 与 97%，同时 distinct 因子数 34/37（AutoAlpha 为 24/22），保留下来的因子两两 |Spearman| 均值 0.31/0.28（AutoAlpha 0.36/0.37）；去掉地图的 No-Map 对照质量加权仅 8.7/7.6、distinct 9/8。角色消融（附录表 S3）显示单个角色都不足以复现完整群体：Exploiter 单独 11.6/10.4、Explorer 单独 24.3/26.1、含 Connector 的两两组合占 116/128 个细胞、缺 Connector 的两两组合只有 92/101，去掉 Connector 的损失（−8.7/−10.9）大于去掉 Exploiter（−6.0/−7.4）。
+- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（主要针对）：用行列式惩罚抑制多网络输出趋同，单步正则计算成本随股票数线性增长（式 10、表 3）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（顺带涉及）：以协方差谱的归一化熵奖励多样性，池满时检验替换冗余成员的增益（附录 A.1）。
+- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：对每一对成员先逐日取截面秩相关的绝对值，再按日平均。每个成员只对最相似邻居超过阈值的部分计平方惩罚（式 8）。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：按执行与结构特征分区竞争，跨区重组，达标后才计入覆盖（第 3 节）。
 - 2026-09 [AlphaPareto](notes/cards/2026_AlphaPareto.md)（主要针对）：以池内因子信号协方差特征值的归一化熵 DH 作为多样性奖励；prompt 也要求 LLM 识别池内表达式同质化和信息盲区（第 4.2.1 节、附录 B）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（主要针对）：Planner 每轮须覆盖不同机制与主题，并满足相邻轮的新颖性要求；同一计划的两个实现须计算结构不同；筛选时与已有因子的平均绝对相关不得高于 0.90；GRPO 奖励中的 D 项对与历史档案相似的预测变化给递减奖励（第 2.1–2.3 节、附录 B.1、D.5）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：单独的 alpha 筛选阶段专治“成员各自有效但彼此冗余”；案例中保留 91 条中的 89 条，但单次 swap 就让测试期 ARR 移动超过 1 个百分点，加入两条同族 volume z-score 因子使子集降到阶段最低，替换两条相对成交量成员为两条成交量增长成员后升到阶段最佳（第 2.3 节、第 4.5 节、图 2）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：冗余惩罚 S(f) 以 AST 最大公共同构子树大小度量新因子与已有因子库的最大结构相似度；Mutation 只做局部正交改写以保留已验证逻辑、避免语义漂移，Crossover 跨并行方向重组以扩大多样性（第 3.2 节，式 7–8、10–11）。消融中去掉冗余控制退化最明显：IC 降幅最大，ARR 下降 6.91%，MDD 上升 12.10%（第 4.3 节，图 4）。
-- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（顺带涉及）：沿用 AlphaSAGE 的 GFlowNet 奖励成比例分布与多模态采样，OPD 只在已访问状态的合法兄弟集合内重分配概率，不改变全局奖励比例（第 3 节）。
-- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：自相关阈值 0.85 从审稿警告升级为提议者侧的硬性排序前闸门，近重复在排名之前被删除；与已提交祖先的冗余作为建议性记录；五个代表 alpha 的自相关分别为 0.1827、0.4498、0.4173、0.4968、0.6321，均低于 0.70 的上限（表 2、表 3、第 5.2 节）。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：论文把“搜索空间近视”列为核心瓶颈之一——候选级反馈无法告诉系统何时该离开已探索的研究方向，仅调整动量窗口等会产出机制相同的“表面不同”候选；记忆驱动路由据此按周期切换主题与机制家族。跨周期信号多样性上，记忆路由相对固定路由使平均绝对相关下降 35.6%（0.2106→0.1357）、P90 相关从 0.5374 降至 0.3489、有效秩从 27.01 升至 45.22（表 3）；新颖性注入的 10 次事件中父代池平均相关全部下降，平均降 5.90%、有效秩升 12.87%（第 4.5 节、附录表 17）；生成级还有去重与相关性控制，以及入库时 0.60 的相关上限（第 3.3、4.1 节）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（主要针对）：选题约束机制覆盖，奖励降低重复预测变化的贡献，与参照因子的日截面相关绝对值的均值须不超过 0.90（式 8、表 9）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：在保留集和剔除集之间交换同族因子，检验成员替换对组合的影响（图 2）。
+- 2026-08 [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（顺带涉及）：保留按奖励比例采样的全局目标，辅助学习只调整已访问状态中的合法动作分布（第 3 节）。
+- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（顺带涉及）：提议者在排序前剔除平台自相关指标超过 0.85 的候选（第 4.3 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：跨周期调整主题，周期内补充新种子，组合时限制信号相关性（第 3、4.1 节）。
 - 2026-07 [MAPLE](notes/cards/2026_MAPLE.md)（主要针对）：多样性正则直接惩罚 Alpha 间成对绝对相关；论文还报告，加正则之前，统一预测头已把 Alpha 间平均相关从仅用股票内路径时的 0.998 降到 0.944（第 3.3 节、第 5.1 节表 3）。
-- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：探索名额按 Event-Context 覆盖度的新颖性得分分配，优先选少见组合；导出因子池按 |corr|<0.7 贪心去冗余（附录 A）。
-- 2026-06 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（顺带涉及）：准入失败记忆专门惩罚“反复因质量或相关性被拒”的 (g,m)，与 |ρ|≤0.70 的准入规则配合（式 3、第 4.4 节）；去掉失败惩罚后 CSI500 的 ICIR 由 0.2698 降到 0.2047、Sharpe 由 0.3994 降到 0.2429（表 3）。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：用候选与库内公式的最大公共同构子树大小衡量结构相似度并施加惩罚（式 7–8）。
+- 2026-07 [AlphaSchema](notes/cards/2026_AlphaSchema.md)（顺带涉及）：优先探索少见组合，按奖励排序入池时要求与已选因子的绝对相关低于 0.7（附录 A）。
 - 2026-05 [QuantEvolver](notes/cards/2026_QuantEvolver.md)（主要针对）：多样性与互补性奖励。
-- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：因子家族感知评分。
-- 2026-02 [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（主要针对）：复杂度、结构相似度与输出相关性控制。
-- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（主要针对）：经验记忆记录应避开的高相关区域。
-- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（主要针对）：谱系图上的多样性检索。
+- 2026-05 [AlphaMemo](notes/cards/2026_AlphaMemo.md)（顺带涉及）：准入要求信息系数均值与标准差之比（ICIR）的绝对值至少为 0.10，池内最大绝对相关不超过 0.70，反复失败会影响后续选择（式 3、11）。
+- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：结合拥挤度与相似度评分，最终前五名中每个家族最多占两席（第 3 节、表 1）。
+- 2026-02 [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（主要针对）：从低相关种子展开多方向规划，在生成和筛选阶段分别检查结构与实际输出（第 4.1–4.2 节）。
+- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（主要针对）：用已有库和批内信号检查重复，将高相关结构写入后续检索的记忆（第 3.3–3.4 节）。
+- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（主要针对）：检索时同时考虑表达式结构、语义与求值结果的差异。
 - 2026-01 [AlphaCFG](notes/cards/2026_AlphaCFG.md)（顺带涉及）：价值目标中加入与因子池的结构相似度惩罚，并处理同构表达式。
 - 2025-09 [AlphaSAGE](notes/cards/2025_AlphaSAGE.md)（主要针对）：结构对齐与新颖性奖励下覆盖多个高奖励模式。
-- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（顺带涉及）：剪枝算子显式删除结构冗余或语义中性的子树；论文用五个独立运行所发现最优因子之间的 IC 相关性热图做对照，指出 ReEvo 存在显著冗余（一致的高正相关）、EoH 出现两个方向上的极端绝对相关，而 TreEvo 的非对角系数明显更低、更稀疏，说明其探索了更广的功能空间（第 4.2.3 节、图 8）。
+- 2025-08 [TreEvo](notes/cards/2025_TreEvo.md)（顺带涉及）：用新树变异引入不同思路，剪枝移除冗余或语义中性的分支（第 3.3 节）。
 - 2025-08 [AlphaEval](notes/cards/2025_AlphaEval.md)（顺带涉及）：以协方差特征值熵 DE 度量因子集的多样性，信号越共线熵越低。
 - 2025-07 [EFS](notes/cards/2025_EFS.md)（顺带涉及）：层次聚类去重与基于随机矩阵理论的去噪和软去重。
-- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：程序数据库借鉴 MAP-Elites 与岛模型，在改进最优程序与保持多样性之间权衡；多指标优化把不同“好”的定义下的高分程序放入提示，以激发更多样的候选（第 2.4、2.5 节）→ 对应用分岛或按行为特征分格的候选池，防止搜索集中到少数高分模板；已收录的 FactorEngine 采用多岛并行演化促进多样搜索（见 FactorEngine 速读卡）。
+- 2025-06 [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md)（顺带涉及）：程序库保留不同评价维度上的高分实现，为后续变异提供不同起点。
 - 2025-05 [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md)（顺带涉及）：相关性去重。
 - 2025-05 [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md)（主要针对）：高频子树规避。
 - 2025-02 [AlphaAgent](notes/cards/2025_AlphaAgent.md)（主要针对）：AST 相似度。
 - 2025 [CAVB](notes/cards/2025_CAVB.md)（顺带涉及）：通过分位多头间的对比学习避免不同载荷函数学成难以区分的表示；作用对象是载荷网络的分位表示，不是直接惩罚 K 个隐因子的相关性，也没有维护去冗余的公式因子池（第 2.2 节）。
 - 2025 [AlphaGAT](notes/cards/2025_AlphaGAT.md)（顺带涉及）：Stage I 损失惩罚因子间协方差矩阵的非对角项。
-- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（主要针对）：传统 GP 的 10 次运行各取前 10 条 alpha，平均 Spearman 相关达 0.87，其中 7 次运行产出完全相同的因子；本框架从 10 个不同起点并行搜索，平均相关降到约 0.60 且不产出相同因子，机制上靠拒绝重复个体与“不同起点—不同结构”并行（第 4.1–4.2 节、图 6）。
+- 2024-12 [Warm Start GP](notes/cards/2024_WarmStartGP.md)（主要针对）：使用不同起点，在各自种群更新时去重（算法 1、第 4.2 节）。
 - 2024-06 [AlphaForge](notes/cards/2024_AlphaForge.md)（顺带涉及）：入库同时检查 IC、ICIR 和相关性阈值；生成器损失中的多样性项。
-- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（顺带涉及）：中间奖励中加入与已有因子的 MutIC 重复惩罚。
+- 2024-06 [Alpha2](notes/cards/2024_Alpha2.md)（顺带涉及）：将候选与已挖因子的最大相关性写入评价分数（第 4.3.2 节）。
+- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（顺带涉及）：中间奖励扣减候选与已有因子的平均互相关项（式 5）。
 - 2024-01 [Synergistic RL](notes/cards/2024_SynergisticRL.md)（顺带涉及）：扩大算子与窗口后组合中的因子相关性下降。
-- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（主要针对）：用加入因子池后的组合 IC 边际贡献作为奖励。
-- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（顺带涉及）：原领域关注检验统计量依赖对校正有效性与功效的影响。固定维度理论要求两两二元正态与零假设下均值为零；维度增长时，另要求相关矩阵最大特征值一致有界、两两相关平方一致小于 1。强共同依赖可能违反这些高维条件，但块对角结构或较高相关本身并不必然违反；论文将放宽强依赖条件列为未来研究（第 2.3 节脚注 4）。迁移到因子挖掘对应的是：高度重复的候选可能使检验统计量接近完全相关，应核对高维依赖条件；减少冗余不等于已满足全部检验假设，收益序列相关也不直接等于检验统计量相关。
-- 2022-01 [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md)（顺带涉及）：在保持按奖励比例采样的同时改进分布拟合与样本多样性，分子任务中 TB 生成的 top-1000 分子相似度始终低于 FM，比特序列任务中发现模式更快（第 5.2、5.3.1 节）→ 对应用多模式采样缓解因子模式坍缩；已收录的 AlphaSAGE 借用 TB 使采样覆盖多个高奖励公式模式（见 AlphaSAGE 速读卡）。
-- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（主要针对）：以按奖励成比例采样为目标，覆盖奖励函数的多个模式，避免回报最大化收敛到一个或少数几个好样本（第 1–2 节）→ 对应生成器向少数高分模板坍缩、新因子彼此高度相关的问题；已收录的 AlphaSAGE 借用这一目标，使采样分布覆盖多个高奖励公式模式（见 AlphaSAGE 速读卡）。
-- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（主要针对）：冗余算子与冗余 Alpha 的剪枝和指纹去重，以及对与既有 Alpha 超出相关性阈值者的剔除。
+- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（主要针对）：联合拟合权重决定保留对象，允许高相关但组合后互补的因子共存（算法 1、表 3）。
+- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（顺带涉及）：检验统计量的依赖限制高维近似的适用范围，须与因子值或组合收益的相关性分开核对。
+- 2022-01 [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md)（顺带涉及）：约束通往同一终点的各条路径，使终点总概率与奖励成比例，支持多模式采样。
+- 2021-06 [GFlowNet](notes/cards/2021_GFlowNet.md)（主要针对）：按对象奖励分配采样概率，保留多个高奖励模式，并校正构造路径数造成的偏重。
+- 2021-03 [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（主要针对）：进化期间剔除与已选策略在验证期组合收益相关性高于 15% 的候选。该阈值保留了较强负相关的策略（第 5.4.1 节、表 2）。
 - 2020-02 [AutoAlpha](notes/cards/2020_AutoAlpha.md)（主要针对）：质量-多样性搜索。
 
 <a id="p8"></a>
 
-### P8 挖掘目标与实际使用脱节（主要 15，涉及 13）
+### P8 挖掘目标与实际使用脱节（主要 20，涉及 17）
 
-- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（顺带涉及）：单因子质量里包含方向对齐的 Top-20% 收益（头部暴露组合的远期收益均值），最终池以 LightGBM 组合信号在 TopK-Drop 组合上评价，而不是只看单因子 IC（式 6、附录 B.2、C.5）。
+- 2026-12 [QuantModelBench](notes/cards/2026_QuantModelBench.md)（主要针对）：同时报告排序质量、扣费后收益、夏普比率和最大回撤，检验预测改善能否转化为组合表现（图 3）。
+- 2026-12 [Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md)（顺带涉及）：分开记录正式参与、试用参与、排序效果与扣费组合表现（表 5–6）。
+- 2026-12 [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（顺带涉及）：对照单因子、全库及加入现有因子库后的指标，区分排序增益与组合收益（表 3–4）。
+- 2026-11 [StockASkill](notes/cards/2026_StockASkill.md)（主要针对）：把回撤、整手及资金约束纳入组合求解和订单调整，另设 8% 跟踪止损（第 5 节，表 3）。
+- 2026-11 [Pooled Volatility Factors](notes/cards/2026_PooledVolatilityFactors.md)（主要针对）：用组合波动率评价协方差预测，再对照个股风险排序和离散程度误差，解释为何整体尺度误差较小未必带来更低组合风险（表 1、8）。
+- 2026-11 [LLM Trading Evidence Audit](notes/cards/2026_LLMTradingEvidenceAudit.md)（顺带涉及）：75 篇中 38 篇未扣费、30 篇使用固定费率、7 篇根据数据估计价差、冲击或借券成本（表 1）。
+- 2026-11 [Global Seasonality](notes/cards/2026_GlobalSeasonality.md)（主要针对）：剔除高换手的星期因子后，按日历特征与期限的配对等权，分别比较扣除滑点和佣金前后的表现（第 3.6 节）。
+- 2026-11 [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（顺带涉及）：质量兼顾 RankIC 均值绝对值、稳定性和方向对齐的前 20% 股票收益（v1 式 6、附录 B）。
+- 2026-11 [Boolean Factor Portfolios](notes/cards/2026_BooleanFactorPortfolios.md)（主要针对）：将持续性与双边换手关联，分别测量单个交互组合的成本和加入组合后的增益（第 4、6.3、7.1 节）。
+- 2026-11 [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（顺带涉及）：另按提交因子构建组合，检验超额收益、夏普比率与最大回撤（表 2）。
 - 2026-10 [FactorBench](notes/cards/2026_FactorBench.md)（主要针对）：把交付的因子池经统一选因子、合成与组合构建，报告扣除交易成本（long–short 另计融券成本）后的 long-only 与 long–short 表现，并做成本、调仓频率和合成方式的敏感性分析。
-- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（顺带涉及）：目标函数含滚动窗口组合 Sharpe 项，把组合层目标纳入训练（式 12）；评估也用 top-decile 多头组合的 AR/SR/MDD。
-- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：TMB 不比较 IC，而比较池化后的分组收益跨组极差，以容纳非单调的因子—收益关系；论文据此说明 S&P 500 上 AR 为正而 IC、RankIC 接近零的现象——边际预测相关不能完全解释组合表现（第 1 节、第 4.2 节）。线性端点价差（只比第 1 与第 K 组）的对照在 CSI300 上 IC 更高（0.031 对 0.026）但 MDD 明显更大（−15.60% 对 −6.15%）、S&P 500 AR 更低（0.77% 对 6.94%）（表 2、第 4.3 节）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：入池按候选对组合信号的边际贡献决定，不看单因子质量本身，训练奖励也基于组合后的池信号；案例中几个单因子 RankIC 更高的波动调整变体因边际池增益为负被拒（第 4.3 节、第 5.4 节、表 20）。
-- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：以完整池为生成和学习对象，奖励直接取联合拟合的 ridge 组合预测表现，而不是单条公式的边际贡献；第 5.4 节据池容量实验指出，池大小的效果应通过组合预测器检验（第 3、5.4 节）。
-- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：信用函数直接度量“换入后 Top-K 组合收益的变化再扣替代成本”，库筛选也用这一组合口径而非 IC 峰值；消融中把 EC-OPD 换成 SFT/OPD/PPO/GRPO 后，IC 类指标未必同步下降但 ARR 与 Sharpe 明显更低（Eq. 4、第 3.4 节、Table 4）。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：论文把 Execution Trap 作为首要诊断：在保守的全价差成本假设下，RankIC 较高的因子仍可能出现负净收益，单独优化预测代理指标无法直接约束这一偏离。对应机制是三层分离——搜索适应度只含 deflated 信号质量，换手进入描述子轴，净收益只做事后验证与样本外闸门，外加一组冻结的准入闸门（|RankIC|≥0.01、|t_dsr|≥2.0、正 IC 期占比≥0.52、正日 IC 占比≥0.60、样本内与后段 IC 差≤0.02、平均有效价差≤25 bps、净累计收益>0、毛净保留率>0、净收益最大回撤>−0.50）。arm 7 把入档适应度换成原始净收益后，质量加权产出从 41.8/47.6 跌到 9.9/6.8，distinct 降到 11/8，是全部消融中最差的一档（表 1）。论文同时指出这一分歧在日频量价面板上只是二阶修正、在订单簿数据上才占主导，因此两类数据都跑（第 3 节的 Execution Trap 与 Formulation）。
-- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：保留和奖励都以因子集合加入后 LightGBM 预测得分的增益衡量，多样性也在“对模型预测的改变量”空间中度量，不只看单因子指标（第 2.1 节、第 2.3 节、附录 D.6）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：论文指出自动化通常止于因子生成，因子库被直接交给一个固定预测器、没有组合层面的选择与模型搜索；本文用同一控制器依次做 alpha 筛选与模型搜索，目标函数是带成本的组合指标而非 IC；主表中所有 agentic 基线 IC 在 0.023–0.034 但扣费超额收益多为负，本文是唯一在四种 alpha 设置下均为正的方法（第 1.2 节、第 2.3–2.4 节、表 1）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：把“方向—挖掘—组合回测”接成闭环，新因子在冗余约束下与已有 SOTA 因子库交互，组合层直接在 ARR/IR/MDD/CR 的加权目标上迭代，并按历史收益的条件期望在权重与模型配置两个方向间分配搜索（第 3.2 节，式 12–15）。
+- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（顺带涉及）：训练目标含滚动组合夏普比率，测试另用预测值最高的 10% 股票构造多头组合（式 12、第 4.1.4 节）。
+- 2026-10 [AlphaRLM](notes/cards/2026_AlphaRLM.md)（顺带涉及）：以分组收益极差识别非单调关系，再检验组合表现（附录 D.2）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：按池得分增量筛选，单因子 RankIC 更高的变体也可能因负贡献被拒（表 20）。
+- 2026-10 [AlphaPADI](notes/cards/2026_AlphaPADI.md)（主要针对）：外层奖励取岭回归合成信号与目标的日度截面秩相关均值，训练时保留正负方向（式 8–9）。
+- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：以换入候选后的组合收益变化扣除替换成本，作为生成与筛选依据（式 4、第 3.4 节）。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（主要针对）：换手参与分区，净收益与回撤用于后续准入检查（表 S4）。
+- 2026-09 [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（顺带涉及）：用新因子组加入基准特征后对下游预测器的作用评价研究计划（式 7–8）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（主要针对）：将扣费组合表现纳入子集评分，继续搜索与因子库匹配的预测模型（第 2.3–2.4 节）。
 - 2026-07 [MAPLE](notes/cards/2026_MAPLE.md)（顺带涉及）：极端秩加权损失把学习信号集中在只做多 top-k 组合实际使用的头部排名，相关惩罚取绝对值的理由也来自只做多约束；各 Alpha 先各自成组合再等权聚合（第 3.2–3.3 节、附录 A.4）。
-- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：以 TopK–DropN（K=30、N=5）组合而非仅 IC 评价，组合收益按买入 5 bp、卖出 15 bp 计交易成本，并额外扫描 2/3 bp 至 20/40 bp 六档成本与不同 N_drop，报告换手（N 从 1 增至 15 时日均换手放大约 14 倍，N≥10 后边际收益被 20–50 bp 往返成本抵消）（第 5.1 节、附录 D–F）。
-- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（顺带涉及）：评价直接落在组合层面而非单因子 IC：等权强买组合对等权基准与 ETF（RSP、EQWL）比较复合收益，并对月度组合收益做 Jensen 回归与上下行分解，用于考察市场 beta 暴露，但回归 alpha 未达显著，不能据此排除全部风险暴露解释——β̂=0.865、α̂=+1.18%/月（t=1.45，p=0.17），下行月超额（+1.31%）反而高于上行月（+0.82%）（第 6 节、图 10）。论文据此把强买信号定位为上游的“股票池过滤器”，可接在任意的组合构建方法之前，而不是一个逐日 alpha 预测（第 6 节）。迁移点：原领域论证的是“选股信号应以组合层增益而非单票评级高低来评价” → 迁移到因子挖掘，对应单因子 IC 与组合增益脱节的检验方式，即把信号当准入过滤再交给既有组合器；已收录工作中 FactorBench 与 Det-MASO 也从组合层评价因子池。
-- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（顺带涉及）：把换手率纳入候选评分。
-- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（主要针对）：选股目标是“在严格控制换手与交易成本下最大化风险调整收益”（第 1 节）；闸门与记忆对高换手、快速衰减的候选施加惩罚（第 6.3 节），因子库最终以线性和 LightGBM 两种方式聚合为可交易组合，并在 3 bps 单边成本下报告净表现（第 5.2、7.2–7.3 节）。
-- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（顺带涉及）：组合阶段用动态因子整合器形成每日信号，回测计入交易成本。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（主要针对）：在组合层依据收益与风险指标选择调权或调整预测模型（式 12–15）。
+- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（顺带涉及）：在限制每日替换只数的组合中检验费用与换手敏感性。
+- 2026-04 [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（顺带涉及）：将强买入评级作为股票筛选条件，评价实际持有期内的组合表现（第 6 节）。
+- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（顺带涉及）：把高分组换手与多空收益差纳入评价，补充单因子预测指标（第 3.3 节）。
+- 2026-03 [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（主要针对）：惩罚高换手与快速衰减，再用线性模型或 LightGBM 聚合信号（§5.2、§6.3）。
+- 2026-02 [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（顺带涉及）：动态合成入选因子，按多头组合检验交易表现。
 - 2025-12 [Alpha-R1](notes/cards/2025_Alpha-R1.md)（主要针对）：用 LLM 推理决定因子启停。
 - 2025-08 [AlphaEval](notes/cards/2025_AlphaEval.md)（顺带涉及）：以相对秩熵 RRE 度量相邻期排序稳定性，并验证其与年化换手显著负相关，作为可交易性的免回测代理。
 - 2025-07 [EFS](notes/cards/2025_EFS.md)（主要针对）：稀疏组合选股。
@@ -358,44 +468,58 @@
 - 2025 [AlphaGAT](notes/cards/2025_AlphaGAT.md)（主要针对）：GAT-PPO 学习动态权重。
 - 2024-09 [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md)（主要针对）：动态优化因子权重。
 - 2024-06 [AlphaForge](notes/cards/2024_AlphaForge.md)（主要针对）：挖掘阶段扩大候选池，使用阶段再按近期表现动态选因子、动态加权。
-- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（顺带涉及）：终端奖励取加入因子后因子池组合 IC 的变化。
+- 2024-02 [RiskMiner](notes/cards/2024_RiskMiner.md)（顺带涉及）：以更新后的池内线性组合 IC 作为终端奖励（第 4.2 节、图 3）。
 - 2024-02 [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md)（顺带涉及）：新增组合构建与交易清单的风险过滤。
-- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（主要针对）：组合 IC 边际贡献作为奖励。
+- 2023-05 [AlphaGen](notes/cards/2023_AlphaGen.md)（主要针对）：用更新后的组合 IC 评价生成策略，直接反馈下游线性模型的预测表现（算法 2）。
 
 <a id="p9"></a>
 
-### P9 非平稳与因子衰减（主要 9，涉及 4）
+### P9 非平稳与因子衰减（主要 10，涉及 4）
 
-- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（主要针对）：由市场状态聚类确定 agent 数并把 agent 与 regime 一一绑定（式 4、14），context-conditioned 调度器按当前市场状态重分配生成能力，无需推理期 regime 标签（第 3.2.4 节）。
-- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：推理时逐日按当日 regime 描述重新搜索、更新保留池，信号集随市场状态变化（第 1 节、第 4 节、第 5.1 节）。
-- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：RRG 只读取“信号日后 h_g 日收益已到期”的记录，按当日市场状态匹配后向全样本均值收缩，并保证每个因子至少保留等权份额的 (1−α) 部分；EviPool 每 10 个池日按滞后证据重新进出，使资格集随市场证据变化（第 3.2、3.5 节、Eq. 8–9、图 4）。
-- 2026-08 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：第 1 节以 McLean–Pontiff 的“因子公开后收益衰减”为动机，方向生成阶段持续抓取最新论文与新闻，使研究选题随文献更新；训练/验证/测试按时间切分，测试区间延伸到 2025-12（第 1 节、第 4.1 节）。论文未直接度量衰减，属机制层面的对应。
-- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：系统被设计为持续研究而非一次性挖掘，每周期依据上一周期的真实结果改写研究主题与搜索空间，记忆随时间累积并使探索行为随之改变（论文明确“self-evolution 指记忆与研究行为的反馈驱动更新，不改变底层 LLM 参数”，第 1 节）；评价端用扩张历史、每 128 个交易日重拟合、h+1 日 embargo 的滚动协议（第 4.1 节、附录 J）。
-- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（主要针对）：阶段二以离散码作为路由条件，让不同专家在时间维度上专精不同市场状态，从而生成随截面结构变化的动态载荷；图 6 显示 S&P 500 上专家激活显著异质（8 个专家两两共 28 组 Wilcoxon 符号秩检验全部 p<0.001，专家 2 均值约 7.09%、专家 6 约 16.46%），激活尖峰的 Jaccard 重叠仅 6.8%，低于 8.11% 的基准，说明专家并非同步响应（第 5.6 节）。论文还报告最优点专家数随市场不同（CSI 300 为 M_e=2，S&P 500 为 M_e=8），并认为更有效的市场更需要专家分工（第 5.4 节）。
-- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（顺带涉及）：负向检索提示应避开的拥挤模板。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：论文以“跨周期稳健”为动机，把市场逻辑当作可复用资产而非一次性产物：同一逻辑跨多轮复用并持续吸收反馈，持久设置下 IC 从第 1 轮的 0.0199 升至第 5 轮的 0.0232、ICIR 从 0.1792 升至 0.2137，而每轮即弃的瞬时逻辑 IC 从 0.0182 降至 0.0165、ICIR 从 0.1776 降至 0.1320（第 4.6 节，表 3）。该机制针对的是“逻辑被充分探索前就换方向”造成的浪费，未直接度量因子随时间或拥挤而衰减（据原文）。
+- 2026-12 [DIVO-Factors](notes/cards/2026_DIVO-Factors.md)（主要针对）：分时段、股票子集与期限复核已入选因子的表现变化（第 4–5 节）。
+- 2026-12 [AlphaCheck](notes/cards/2026_AlphaCheck.md)（顺带涉及）：在后续 16 个月重评同一批池的表现，检查排名能否维持（表 6）。
+- 2026-10 [Det-MASO](notes/cards/2026_Det-MASO.md)（主要针对）：训练时分配状态专长，推理时调度器直接根据市场特征更新权重（式 14、第 3.2.4 节）。
+- 2026-10 [AlphaPilot](notes/cards/2026_AlphaPilot.md)（主要针对）：按每日市场描述重新搜索并更新保留池（第 5.1 节）。
+- 2026-10 [AlphaLedger](notes/cards/2026_AlphaLedger.md)（主要针对）：动态更新股票资格与状态权重，每个因子至少保留等权份额的 70%（第 3.2、3.5 节）。
+- 2026-07 [X-Alpha](notes/cards/2026_X-Alpha.md)（主要针对）：研究方向随反馈更新，组合模型按扩展历史滚动重估（附录 H、J）。
+- 2026-07 [AlphaSeek](notes/cards/2026_AlphaSeek.md)（顺带涉及）：随新闻和文献更新研究方向，未直接测量已入选因子的衰减（第 1、3.2 节）。
+- 2026-05 [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（主要针对）：截面原型变化可改变专家路由与个股载荷。
+- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（顺带涉及）：负向检索提示拥挤模板，固定选中公式后再考察跨期表现（第 3.2、4 节）。
 - 2025-12 [Alpha-R1](notes/cards/2025_Alpha-R1.md)（主要针对）：根据市场状态推理因子启停。
 - 2025-02 [AlphaAgent](notes/cards/2025_AlphaAgent.md)（主要针对）：把原创性约束写入生成目标以对抗衰减。
-- 2024-09 [QFR](notes/cards/2024_QFR.md)（主要针对）：奖励中加入信息比率，抑制 IC 随时间的剧烈波动。
+- 2024-09 [QFR](notes/cards/2024_QFR.md)（主要针对）：对组合 IC 的信息比率设置随训练进度提高的门槛。
 - 2024-06 [AlphaForge](notes/cards/2024_AlphaForge.md)（主要针对）：滚动窗口动态选因子。
 - 2022-09 [Publication Bias](notes/cards/2022_PublicationBias.md)（顺带涉及）：原领域结合收益自相关与样本外衰减曲线，区分发表偏差与期望收益变化；迁移时应分别考察短期选择效应和长期收益变化，不能将全部衰减归因于过拟合或拥挤（迁移分析，第 4.2 节）。
 
 <a id="p10"></a>
 
-### P10 评估口径不统一、难以复现（主要 6，涉及 7）
+### P10 评估口径不统一、难以复现（主要 19，涉及 7）
 
+- 2026-12 [QuantModelBench](notes/cards/2026_QuantModelBench.md)（主要针对）：统一提交接口、滚动评估与组合规则，分别披露完成率和有效试验的金融指标（第 4 节、表 11）。
+- 2026-12 [QuantCrew](notes/cards/2026_QuantCrew.md)（主要针对）：将论文主张绑定到实验规格与原文证据，核验时区分可比、近似和无法裁决的结果（第 3 节）。
+- 2026-12 [QBX Process](notes/cards/2026_QBXProcess.md)（主要针对）：保存提名、重复和重放记录，分别报告同股跨期和跨股票泛化（表 1、6）。
+- 2026-12 [FinDO](notes/cards/2026_FinDO.md)（主要针对）：用数据版本、实验、因子和决策之间的关系重建证据来源（第 3、6 节）。
+- 2026-12 [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（主要针对）：分开评价公式匹配、解释、单因子表现、全库回测和相对 10 个随机种子均值基线的增量（第 4.1、4.3 节）。
+- 2026-12 [DIVO-Factors](notes/cards/2026_DIVO-Factors.md)（主要针对）：将因子与生成环境、动作顺序及审计重放签名绑定（第 3.4 节）。
+- 2026-12 [AlphaCheck](notes/cards/2026_AlphaCheck.md)（主要针对）：比较重复运行及同一因子池的输入顺序扰动，分开估计两种波动（表 2、12）。
+- 2026-11 [S2E-Search](notes/cards/2026_S2E-Search.md)（主要针对）：固定证据来源与验证规则，记录配置、失败类型及数据来源供重放（第 4.5 节）。
+- 2026-11 [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（主要针对）：统一回放交易、风格中性化和评分流程，对同批候选设置多种选择对照（第 4.1–4.2 节）。
+- 2026-11 [LLM Trading Evidence Audit](notes/cards/2026_LLMTradingEvidenceAudit.md)（主要针对）：用同一规则核对时间窗口、资产数量、成本、试验次数及多重比较校正等披露（第 2 节）。
+- 2026-11 [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（主要针对）：固定各设置下的任务接口与评分规则，给定假设与自主选题使用不同分数，仅比较各自的组内排名（第 3.2–3.3 节）。
+- 2026-11 [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（主要针对）：保留假设、实现和测试记录，候选保存后再追加独立语义审核意见（第 4.3、4.6 节）。
+- 2026-11 [Anchor Audit](notes/cards/2026_AnchorAudit.md)（主要针对）：固定因子池后成对重算，再与重新挖掘比较，区分数据表示与搜索路径的影响（第 7 节）。
 - 2026-10 [QBX](notes/cards/2026_QBX.md)（主要针对）：携带证据的 IR、内容身份与试验账本统一留痕，并把多种挖掘器的适配器接入同一评估器、去重漏斗和选择协议。
 - 2026-10 [FactorBench](notes/cards/2026_FactorBench.md)（主要针对）：共享数据、目标、切分与执行契约，用适配器接入各方法的官方实现，逐次记录上游提交、配置、预算、耗时与交付因子。
 - 2026-10 [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（顺带涉及）：协议版本、内容哈希与追加式记录固定研究条件和补丁生效边界（原文附录 A、F）。
 - 2026-10 [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md)（主要针对）：逐项核对汇总指标所对应的统计总体与计数阶段，按全量队列记账并保留不可评分记录，公开实现的修正以版本化方式全部重算。
-- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：定义了一个与地图无关的 effective-yield 协议——所有臂只从各自的评价记录中读取结果，候选须越过同一个预注册下限 q*=随机基因组合分布的 95 分位（在任何臂运行前校准并冻结），多样性固定在一个方法无关的四因子家族 × 五换手分箱网格上统计（ρ=0.7，附录另给 0.3/0.5/0.9 全扫），使有存档与无存档的系统遵循共同评价口径；静态对照用“运行结束时的不变量断言”定义（中心、细胞数、边界、合并/分裂/重拟合、缩放器重估全部为 0，违反即中止），并公开断言表；附录记录的静态对照诊断说明，仅关闭重绘并不充分定义静态存档（附录 A、B、表 S1）。
-- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：指出前作评估代码的两处前视缺陷并给出修正，使所有方法在同一修正管线、同一切分、同一成本假设下重跑；并明确排除 R&D-Agent-Quant 作为基线，理由是它的循环在它所报告的那一段上选因子（第 1.2–1.3 节、第 3.3 节）。
-- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（主要针对）：论文的出发点之一是 30 篇 LLM 交易论文的审计结论——时点数据控制、训练测试切分、样本外评价、交易成本、换手与工件可得性普遍报告不足；对应做法是把评测交给一个作者无法修改的外部平台（数据、模拟器、闸门、评级与提交约束都由平台控制），并公开提示词、每次搜索决策、平台记录、审稿文本与逐条可执行 FASTEXPR（第 1、5.1、5.5 节）。作者声称 60 次提交的提示词到因子的完整轨迹全部释放（第 5.5 节、补充材料）。
-- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：持久化保存每个候选的多维诊断和提示词元数据。
-- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：所有基线共享股票池、时间切分、OHLCV 输入、top-outside 规则与成本模型，并输出逐日截面分数（因子方法为基准因子加生成因子上的 LightGBM，深度基线为模型预测），使差异只来自信号构造；agent 与 LLM 基线的试验数、演化轮次、每轮候选上限对齐（第 4.1 节）。
-- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（顺带涉及）：技能模块中封装标准化评估协议。
+- 2026-09 [GoAnt](notes/cards/2026_GoAnt.md)（顺带涉及）：统一质量下限，按四类因子与五档换手构成的公共网格评价（附录 A、B）。
+- 2026-08 [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（顺带涉及）：在修正后的统一切分与交易成本设定下重跑对照方法（第 1.3、3.3 节）。
+- 2026-08 [AgonAlpha](notes/cards/2026_AgonAlpha.md)（主要针对）：保存提示、搜索决策、平台记录和审稿意见，按提交追溯评价过程（第 5.1、5.5 节）。
+- 2026-03 [Hubble](notes/cards/2026_Hubble.md)（主要针对）：按候选记录相关性、收益差、换手率、覆盖率、复杂度及生成信息（第 3 节）。
+- 2026-03 [AlphaLogics](notes/cards/2026_AlphaLogics.md)（顺带涉及）：统一股票池、切分、量价输入、组合和成本，智能体对照另设相同调用与候选上限。
+- 2026-02 [FactorMiner](notes/cards/2026_FactorMiner.md)（顺带涉及）：用统一程序计算预测与冗余指标，记录每个候选的准入或拒绝理由（第 3.2、3.4 节）。
 - 2025-08 [AlphaEval](notes/cards/2025_AlphaEval.md)（主要针对）：在同一平台、同一数据切分下用统一的多维指标评测八个挖掘模型，并开源实现与评估工具。
-- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（顺带涉及）：计算只需要原始 p 值，无需重采样或估计相关矩阵；统计有效性仍依赖论文假设，实现只有排序、tan 变换、后缀累加三步，且不随样本变化重估阈值；论文把这条性质作为相对重采样方案（Christensen et al. 2022 的 AR(1) 模拟临界值）的实际优势提出——后者要为每条序列单独生成临界值、计算量大、且依赖可能被设定错误的依赖结构（第 4.1 节）。迁移到因子挖掘对应的是：SCC 提供计算较简洁的联合推断步骤，但需另行交代候选族、p 值来源与分布条件；未见已收录因子挖掘工作直接借用。
+- 2023-03 [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md)（顺带涉及）：给定同一族原始 p 值与名义水平，可由排序和后缀求和重算拒绝集，无需模拟临界值或估计相关矩阵。
 - 2022-09 [Publication Bias](notes/cards/2022_PublicationBias.md)（顺带涉及）：原领域将原文报告值与统一复现值对照，区分实现、策略定义及显著性的差异；迁移到因子挖掘时，需要先对齐标签、切分、股票池与组合构造，再判断结果是否复现（迁移分析，第 2.1、4.4 节）。
 
 <a id="setups"></a>
@@ -404,163 +528,116 @@
 
 各篇论文实验设置的摘要；口径差异的比较见[评估口径](topics/evaluation_protocol.md)。
 
-“—”表示该项没有可列出的信息，可能未披露或不适用；具体证据范围见速读卡。市场列的“不适用”表示实验对象不是股票因子挖掘。标签期限与实际持有期分别说明，二者不必相同。
+按市场排列。市场简称用于检索，各研究的成分时点与筛选规则可能不同。标签期限与持有期分别列明。“—”表示暂无可列信息。
 
-### 3.1 市场、股票池与频率
-
-| 工作 | 市场 / 股票池 | 频率 |
-| --- | --- | --- |
-| [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md) | A 股 40 只股票（BaoStock 便利样本） | 日频 |
-| [AlphaEval](notes/cards/2025_AlphaEval.md) | A 股（Qlib）、S&P 500 | 日频 |
-| [GoAnt](notes/cards/2026_GoAnt.md) | A 股（价格—成交量面板与订单簿 L2 快照，标的数与股票池未披露） | 日频（PV）与订单簿 L2 快照（快照频率未披露） |
-| [Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md) | AAPL、MSFT、GOOGL、NVDA、TSLA（五只美股大盘科技股） | 日频（月度调仓） |
-| [Agora/SJS](notes/cards/2026_Agora-SJS.md) | CSI1000 | 日频 |
-| [Synergistic RL](notes/cards/2024_SynergisticRL.md) | CSI300 | 日频 |
-| [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md) | CSI300、CSI1000 | 日频 |
-| [AlphaRLM](notes/cards/2026_AlphaRLM.md) | CSI300、CSI1000、S&P 500 | 日频 |
-| [AlphaGen](notes/cards/2023_AlphaGen.md) | CSI300、CSI500 | 日频 |
-| [RiskMiner](notes/cards/2024_RiskMiner.md) | CSI300、CSI500 | 日频 |
-| [Alpha2](notes/cards/2024_Alpha2.md) | CSI300、CSI500 | 日频 |
-| [AlphaForge](notes/cards/2024_AlphaForge.md) | CSI300、CSI500 | 日频 |
-| [FactorEngine](notes/cards/2026_FactorEngine.md) | CSI300、CSI500 | 日频 |
-| [AlphaPilot](notes/cards/2026_AlphaPilot.md) | CSI300、CSI500 | 日频 |
-| [AlphaPROBE](notes/cards/2026_AlphaPROBE.md) | CSI300、CSI500、CSI1000 | 日频 |
-| [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md) | CSI300、CSI500、CSI1000、S&P 500 | 日频 |
-| [AlphaSAGE](notes/cards/2025_AlphaSAGE.md) | CSI300、CSI500、CSI1000、S&P500 | 日频 |
-| [X-Alpha](notes/cards/2026_X-Alpha.md) | CSI300、CSI500、CSI1000、S&P500、HSI90 | 日频 |
-| [QFR](notes/cards/2024_QFR.md) | CSI300、CSI500、CSI1000、SPX、DJI、NDX | 日频 |
-| [TLRS](notes/cards/2025_TLRS.md) | CSI300、CSI500、CSI1000、SPX、DJI、NDX | 日频 |
-| [AlphaDiverse](notes/cards/2026_AlphaDiverse.md) | CSI300、CSI500、CSI1000、沪深 A 股全市场 | 日频、分钟级 |
-| [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md) | CSI300、CSI500、CSI800、CSI1000、S&P500、NASDAQ100 | 日频 |
-| [AlphaRJM](notes/cards/2026_AlphaRJM.md) | CSI300、CSI500、CSI800（CSI1000 为附录补充） | 日频 |
-| [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md) | CSI300、CSI500、NASDAQ100 | 日频 |
-| [MAPLE](notes/cards/2026_MAPLE.md) | CSI300、CSI500、NI225、SP500 | 日频 |
-| [AlphaPADI](notes/cards/2026_AlphaPADI.md) | CSI300、CSI500、S&P500 | 日频 |
-| [TreEvo](notes/cards/2025_TreEvo.md) | CSI300、CSI500、SPX、NDX | 日频 |
-| [AlphaQCM](notes/cards/2025_AlphaQCM.md) | CSI300、CSI500、沪深全市场（Market）；附录另测 S&P 500 | — |
-| [CosmosAlpha](notes/cards/2026_CosmosAlpha.md) | CSI300、CSI500（时点成分） | 日频 |
-| [AlphaPareto](notes/cards/2026_AlphaPareto.md) | CSI300、CSI800、全市场（附录另测 S&P 500） | 日频 |
-| [AlphaCFG](notes/cards/2026_AlphaCFG.md) | CSI300、S&P500 | 日频 |
-| [Det-MASO](notes/cards/2026_Det-MASO.md) | CSI300、S&P500 | 日频 |
-| [PRISM-VQ](notes/cards/2026_PRISM-VQ.md) | CSI300、S&P500（当期成分） | 日频 |
-| [CogAlpha](notes/cards/2025_CogAlpha.md) | CSI300（主）、CSI500、S&P500、HSI、HSCI | 日频 |
-| [AlphaSchema](notes/cards/2026_AlphaSchema.md) | CSI300（主）、CSI500（附录） | 日频 |
-| [QuantaAlpha](notes/cards/2026_QuantaAlpha.md) | CSI300（另在 CSI500、S&P 500 做零样本迁移） | 日频 |
-| [AutoAlpha](notes/cards/2020_AutoAlpha.md) | CSI300（挖掘）、CSI800（回测） | 日频 |
-| [AlphaSeek](notes/cards/2026_AlphaSeek.md) | CSI300（零样本迁移 CSI500） | 日频 |
-| [FactorMiner](notes/cards/2026_FactorMiner.md) | CSI500、CSI1000、CSI300、Binance 64 个加密资产 | 10 分钟 |
-| [AlphaAgent](notes/cards/2025_AlphaAgent.md) | CSI500、S&P 500 | 日频 |
-| [EvoQuantLab](notes/cards/2026_EvoQuantLab.md) | CSI500、S&P 500、Crypto（数字资产） | 日频（权益）；小时频（Crypto） |
-| [AlphaLogics](notes/cards/2026_AlphaLogics.md) | CSI500、S&P500 | 日频 |
-| [LineageEvo](notes/cards/2026_LineageEvo.md) | CSI500、S&P500 | 日频 |
-| [AlphaMemo](notes/cards/2026_AlphaMemo.md) | CSI500、S&P500（Qlib） | 日频 |
-| [QBX](notes/cards/2026_QBX.md) | CSI500（主）、CSI300；机制实验用 AAPL | 日频（面板）；1 小时（AAPL 机制实验） |
-| [AlphaLedger](notes/cards/2026_AlphaLedger.md) | CSI500（统一账户比较）；EviPool 动态池（A 股全市场）；另列 CSI300、CSI1000 指数池 | 日频 |
-| [AlphaGAT](notes/cards/2025_AlphaGAT.md) | DJIA、HSI、CSI100、CRYPTO | — |
-| [EFS](notes/cards/2025_EFS.md) | FF25、FF32、FF49、FF100（Fama-French 组合）；US50、HSI45、CSI300 | 月度（FF）；日频（US50、HSI45、CSI300） |
-| [HRFT/IRFT](notes/cards/2024_HRFT.md) | HS300、S&P500 | 1 分钟 |
-| [AlphaEvolve](notes/cards/2021_AlphaEvolve.md) | NASDAQ（筛选后 1026 只） | 日频 |
-| [Hubble](notes/cards/2026_Hubble.md) | S&P 500（501 只） | 日频 |
-| [TextToAlpha](notes/cards/2025_TextToAlpha.md) | S&P100 | 季度披露 × 月度收益 |
-| [FactorBench](notes/cards/2026_FactorBench.md) | S&P100、恒生指数、CSI300、FTSE100、Nikkei225 | 日频 |
-| [Alpha-R1](notes/cards/2025_Alpha-R1.md) | S&P500、CSI300（另有 Russell2000、CSI1000 泛化检验） | 日频 |
-| [MarketSenseAI](notes/cards/2026_MarketSenseAI.md) | S&P500（467 只固定队列）、S&P100（94 只固定队列） | 日频数据、月度观察与调仓 |
-| [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md) | SSE50、CSI300、S&P500 | 日频 |
-| [AgonAlpha](notes/cards/2026_AgonAlpha.md) | U.S. TOP3000（WorldQuant BRAIN，delay one） | 日频 |
-| [Alpha101](notes/cards/2016_Alpha101.md) | WorldQuant 自有数据，股票池未公开（论文未披露具体市场与股票范围） | 日频 |
-| [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md) | — | — |
-| [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md) | — | — |
-| [Tree-GRPO](notes/cards/2025_Tree-GRPO.md) | 不适用（11 个单跳/多跳问答与网页智能体数据集） | 不适用 |
-| [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md) | 不适用（数学构造问题、矩阵乘法算法、Google 计算栈工程任务） | 不适用 |
-| [QuantAgent](notes/cards/2024_QuantAgent.md) | 中国 A 股 500 只股票 | 日频 |
-| [Warm Start GP](notes/cards/2024_WarmStartGP.md) | 中国 A 股全市场 | 日频 |
-| [Alpha-GPT](notes/cards/2023_Alpha-GPT.md) | 中国与美国股票的日内量价数据（未给出具体股票池） | 日内 |
-| [QuantEvolver](notes/cards/2026_QuantEvolver.md) | 单资产 5 分钟方向预测（Benchmark A）、数字资产小时频截面（Benchmark B）、CSI300 ETF 成分股（Benchmark Γ） | 5 分钟、小时频、日频 |
-| [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md) | 美股 CRSP（NYSE/AMEX/NASDAQ 普通股） | 日频 |
-| [CAVB](notes/cards/2025_CAVB.md) | 美股 NYSE、AMEX、NASDAQ；流动性筛选后的逐期股票数未披露 | 月频 |
-| [Publication Bias](notes/cards/2022_PublicationBias.md) | 美股（207 个截面预测因子） | 月频 |
-| [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md) | 美股（Kenneth French 100 个组合）；另 Nasdaq 与 S&P500 ETF 高频 | 月频；另 1 分钟 |
-| [GiGPO](notes/cards/2025_GiGPO.md) | 非金融：ALFWorld、WebShop、搜索增强问答（NQ、TriviaQA、PopQA、HotpotQA 等） | — |
-| [DSR](notes/cards/2019_DSR.md) | 非金融：Nguyen 符号回归基准（12 个表达式） | — |
-| [GFlowNet](notes/cards/2021_GFlowNet.md) | 非金融：超网格合成任务、分子生成 | — |
-
-### 3.2 样本外区间、标签与交易成本
-
-| 工作 | 样本外区间 | 收益标签 / 持有期说明 | 交易成本 |
-| --- | --- | --- | --- |
-| [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md) | 2024 至 2025 | 5 日收益（复权收盘价 5 日变化） | — |
-| [AlphaEval](notes/cards/2025_AlphaEval.md) | A 股 2021-01-01 至 2024-12-31；S&P 500 2017-01-01 至 2020-12-31 | ΔT 日远期收益（未指定时 ΔT=1，即次日收益） | — |
-| [GoAnt](notes/cards/2026_GoAnt.md) | 开发窗口与更晚的锁定窗口，仅给数据区间 2023 至 2026，起止日期未披露 | 未来收益作为 RankIC 的标签（收益期限未披露）；另有执行感知净收益 | 有分类别的成本模型但未披露费率公式，仅给准入门限平均有效价差 ≤25 bps |
-| [Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md) | 第一期 2021-04-01 至 2021-09-30；第二期 2024-07-01 至 2024-12-31 | 五只股票的目标权重（组合收益），持有 1 个月 | — |
-| [Agora/SJS](notes/cards/2026_Agora-SJS.md) | 2020-01 至 2025-12（测试段）；2026-01 至 2026-05（密封 holdout） | 5 日开盘到开盘收益 | 单边 9 bps（双边 0.04% 佣金 + 0.05% 印花税） |
-| [Synergistic RL](notes/cards/2024_SynergisticRL.md) | 2020-01-01 至 2021-12-31 | 20 日收益 | — |
-| [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md) | 2021-01-01 至 2024-11-30 | 10 日与 30 日收益 | 每笔 0.15% |
-| [AlphaRLM](notes/cards/2026_AlphaRLM.md) | 2021-01-01 至 2024-12-30 | 次日收益 | 开仓 0.05%、平仓 0.15%，最低 5 元 |
-| [AlphaGen](notes/cards/2023_AlphaGen.md) | 2020-01-01 至 2021-12-31 | 20 日收益（Ref(close,-20)/close-1，按收盘价买卖） | — |
-| [RiskMiner](notes/cards/2024_RiskMiner.md) | 2021-01-01 至 2022-12-31 | 5 日与 10 日收益 | — |
-| [Alpha2](notes/cards/2024_Alpha2.md) | 2021-01-01 至 2023-12-31 | 20 日收益 | — |
-| [AlphaForge](notes/cards/2024_AlphaForge.md) | 2018 至 2022，逐年测试并年度重训 | Ref(VWAP,-21)/Ref(VWAP,-1)-1（约 20 日 VWAP 收益） | 每日最多换 5 只（论文未给费率） |
-| [FactorEngine](notes/cards/2026_FactorEngine.md) | 2017-01-01 至 2024-12-31 | 1、3、5、10 日远期收益（多滞后评价） | 佣金双边 1.5×10⁻⁴、卖出印花税 5×10⁻⁴、滑点 8×10⁻⁴ |
-| [AlphaPilot](notes/cards/2026_AlphaPilot.md) | 2025-07-11 至 2026-03-02（逐日推理） | 次日收益（IC/RankIC 用次日收益；训练奖励用 21 日与 63 日未来窗口） | 10 bps |
-| [AlphaPROBE](notes/cards/2026_AlphaPROBE.md) | 2022-07-01 至 2025-06-30 | 20 日远期收益 | 往返 0.1% |
-| [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md) | 中国 2022 至 2024；S&P 500 2018 至 2020 | 20 个交易日远期收益 Ref(close,-20)/close-1 | — |
-| [AlphaSAGE](notes/cards/2025_AlphaSAGE.md) | 中国市场 2022-01-01 至 2024-12-31；美国市场 2018-01-01 至 2020-12-31 | — | — |
-| [X-Alpha](notes/cards/2026_X-Alpha.md) | 2022-01-01 至 2025-12-31 | 10 日与 30 日开盘到开盘收益 | 买入 0.026%、卖出 0.076%（含 0.05% 印花税）、每单最低 5 元 |
-| [QFR](notes/cards/2024_QFR.md) | 2021-01-01 至 2024-01-01 | 5 日收益 | — |
-| [TLRS](notes/cards/2025_TLRS.md) | 2021-01-01 至 2024-01-01 | 未来 5 日收益 | — |
-| [AlphaDiverse](notes/cards/2026_AlphaDiverse.md) | 2026-01 至 2026-08（外层，只评估一次；内层 2022-05 至 2025-12） | t+1 开盘至 t+2 开盘的超额收益 | 回测收益不扣交易成本（毛收益） |
-| [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md) | 2023-06 至 2026-05 | — | — |
-| [AlphaRJM](notes/cards/2026_AlphaRJM.md) | 2022-01-01 至 2024-12-31 | 20 日收益（h=20；另有 h=42 长周期） | — |
-| [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md) | CSI300 2017-01-01 至 2020-08-01；CSI500 与 NASDAQ100 2024-01-01 至 2025-06-30 | 次日收益 | 买入 0.05%、卖出 0.15%、每笔最低 5 元 |
-| [MAPLE](notes/cards/2026_MAPLE.md) | 2021 至 2024 | 5 日收益 | CSI300、CSI500 买入约 0.006%、卖出约 0.056%；NI225 双边 0.002%；SP500 约 0（附录 C.1 情景） |
-| [AlphaPADI](notes/cards/2026_AlphaPADI.md) | 2023-01-01 至 2025-12-31 | 20 日收益 | 买入 0.05%（c_buy=0.0005）、卖出 0.15%（c_sell=0.0015） |
-| [TreEvo](notes/cards/2025_TreEvo.md) | 2021-01-01 至 2024-01-01 | 5 日收益 | — |
-| [AlphaQCM](notes/cards/2025_AlphaQCM.md) | 2021-01-01 至 2022-12-31 | 20 日未来收益 | — |
-| [CosmosAlpha](notes/cards/2026_CosmosAlpha.md) | 2021-01-01 至 2025-12-31 | 次一交易日收盘对收盘收益 | — |
-| [AlphaPareto](notes/cards/2026_AlphaPareto.md) | 2024-07-01 至 2025-06-30 | 20 日收益 | 单边 15 bp、最低 5 元（全市场月度调仓回测） |
-| [AlphaCFG](notes/cards/2026_AlphaCFG.md) | 2021-01-01 至 2024-12-31（2020 年数据按设计剔除） | 20 日远期收益（Ref(close,-20)/close-1） | — |
-| [Det-MASO](notes/cards/2026_Det-MASO.md) | 2024-03-01 至 2026-03-01 | 20 个交易日远期收益 | — |
-| [PRISM-VQ](notes/cards/2026_PRISM-VQ.md) | 2022 至 2024（训练 2009–2019，验证 2020–2021） | 5 日远期收益（t+1 开盘至 t+5 收盘） | 买入 5 bp、卖出 15 bp（附录另扫六档） |
-| [CogAlpha](notes/cards/2025_CogAlpha.md) | CSI300、CSI500 2021-01-01 至 2024-12-01；S&P500 2016-01-01 至 2020-12-01；HSI、HSCI 2021-01-01 至 2025-12-01 | 10 日收益（另用 30 日收益） | 开仓 0.05%、平仓 0.15%，最低 5 元 |
-| [AlphaSchema](notes/cards/2026_AlphaSchema.md) | 2023-01-01 至 2025-12-31 | 5 日前向 close-to-close 收益 | 买入 0.05%、卖出 0.15%，单笔最低 5，次日开盘成交，开启涨跌停过滤 |
-| [QuantaAlpha](notes/cards/2026_QuantaAlpha.md) | 2022-01-01 至 2025-12-26 | 次日收益 y_t = P_{t+2}/P_{t+1} - 1 | 买入 0.05%、卖出 0.15% |
-| [AutoAlpha](notes/cards/2020_AutoAlpha.md) | 2017-09-01 至 2019-07-31 | 1 日与 5 日收益 | 0.3%（未区分买卖） |
-| [AlphaSeek](notes/cards/2026_AlphaSeek.md) | 2022-01-01 至 2025-12-26 | 次一交易日收益 | — |
-| [FactorMiner](notes/cards/2026_FactorMiner.md) | 2025 年（训练 2024-Q1 至 2024-Q4） | 同频非重叠的下一步收益比（10 分钟） | — |
-| [AlphaAgent](notes/cards/2025_AlphaAgent.md) | 2021-01 至 2024-12 | 次日收益 | CSI500 买入万 5、卖出万 15；S&P 500 仅卖出万 5 |
-| [EvoQuantLab](notes/cards/2026_EvoQuantLab.md) | CSI500 2026-05-06 至 2026-08-17；S&P500 2026-05-01 至 2026-08-14；Crypto 2026-04-01 至 2026-06-09 | 次日截面收益（Crypto 为下一小时截面收益） | 权益回测为扣费前毛收益；Crypto 单边 5 bps，不含永续资金费 |
-| [AlphaLogics](notes/cards/2026_AlphaLogics.md) | 2021-01 至 2024-12 | 次一交易日收益 | CSI500 买 0.0005、卖 0.0015；S&P500 仅卖 0.0005 |
-| [LineageEvo](notes/cards/2026_LineageEvo.md) | 2022-05-01 至 2026-04-30 | Ref($close,-2)/Ref($close,-1)-1（次一交易日收益） | 买入 0.15%、卖出 0.25%，单笔最低 5（Qlib 默认） |
-| [AlphaMemo](notes/cards/2026_AlphaMemo.md) | 2022-01 至 2025-12-26（验证 2021） | 20 日远期收益 | — |
-| [QBX](notes/cards/2026_QBX.md) | 2022-07 起（扩展数据至 2026-05） | 20 日远期收益 | — |
-| [AlphaLedger](notes/cards/2026_AlphaLedger.md) | 2025-01-02 至 2026-07-31 | 20 日远期收益 | 买入 5 bps、卖出 15 bps |
-| [AlphaGAT](notes/cards/2025_AlphaGAT.md) | 股票市场 2022-01 至 2023-06；CRYPTO 2023-09 至 2024-04 | 资产价格变动真值 y_t（论文未给收益公式与预测期限） | 交易费率 0.25% |
-| [EFS](notes/cards/2025_EFS.md) | FF 1971-07 至 2023-05；US50 2019-01 至 2025-12；HSI45 2022-01 至 2025-03；CSI300 2022-01 至 2025-05 | 下一期收益（FF 为下月、日频市场池为次日），按 RankIC 评价 | 10 bp 单次交易（附录另做 0/5/10/20 bp 敏感性） |
-| [HRFT/IRFT](notes/cards/2024_HRFT.md) | S&P500 2023-10-31 至 2023-12-29；HS300 2023-08-31 至 2023-10-31 | 一日远期已实现波动率 RV | — |
-| [AlphaEvolve](notes/cards/2021_AlphaEvolve.md) | 2013 至 2017 年按 988/116/116 天切分，测试为最后 116 个交易日（未给具体日期） | 次日收益（(今日收盘价−昨日收盘价)/昨日收盘价） | — |
-| [Hubble](notes/cards/2026_Hubble.md) | 2025-06-01 至 2026-03-13（发现期 2022-01-01 至 2025-05-31） | 前向 h 期收益（论文未给出 h 的具体取值） | — |
-| [TextToAlpha](notes/cards/2025_TextToAlpha.md) | 2010-01 至 2024-12（全样本，无样本外切分） | 次月股票收益 | — |
-| [FactorBench](notes/cards/2026_FactorBench.md) | 2024-01 至 2025-10 | 20 日收益 | 每交易 1 美元 10 个基点 |
-| [Alpha-R1](notes/cards/2025_Alpha-R1.md) | 2025-01-01 至 2025-12-31 | 5 日持有期收益 | 双边 10 bps |
-| [MarketSenseAI](notes/cards/2026_MarketSenseAI.md) | S&P500：2024-09 至 2026-03；S&P100：2023-05 至 2026-03 | 一个月买入持有收益 | — |
-| [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md) | SSE50 2023-01 至 2024-01；CSI300、S&P500 为 2021-01 至 2023-06 的三段滚动测试（2021H1、2022H1、2023H1） | 未来收益（IC 为 alpha 值与未来收益的相关；论文未说明持有期） | 未给费率；以每日最多换 5 只、日换手上限约 38% 控制成本 |
-| [AgonAlpha](notes/cards/2026_AgonAlpha.md) | 2019-01-01 至 2023-12-31（平台评测窗口，全部提交进入样本外跟踪） | 平台综合评价分对应的截面 alpha 收益（论文未给收益公式与持有期） | — |
-| [Alpha101](notes/cards/2016_Alpha101.md) | 无样本外切分；统计区间 2010-01-04 至 2013-12-31，1006 个交易日 | 无显式预测标签；alpha 直接给出内部持仓，按日频 P&L 统计，平均持有期 0.6–6.4 日 | 不计交易成本与价格冲击（表 1 注明） |
-| [Trajectory Balance](notes/cards/2022_TrajectoryBalance.md) | — | — | — |
-| [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md) | — | — | — |
-| [Tree-GRPO](notes/cards/2025_Tree-GRPO.md) | 不适用 | 不适用（答案精确匹配 EM；网页智能体用 F1） | — |
-| [DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md) | 不适用 | 不适用（目标为算法正确性与指标改进，如矩阵乘法的秩、内核加速比） | — |
-| [QuantAgent](notes/cards/2024_QuantAgent.md) | — | 未来收益（论文未说明持有期） | — |
-| [Warm Start GP](notes/cards/2024_WarmStartGP.md) | 2022-01 至 2024-10（因子层）；组合层 2023-01 至 2024-10 | 5 日 VWAP 累计收益 | 0.6‰ |
-| [Alpha-GPT](notes/cards/2023_Alpha-GPT.md) | — | 未来收益（论文未说明持有期） | — |
-| [QuantEvolver](notes/cards/2026_QuantEvolver.md) | — | 未来 5 分钟涨跌方向（A）；未来一小时的截面收益排名（B）；未来收益（Γ） | — |
-| [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md) | 2021-01 至 2024-12（晋升仅用 2020-12 前） | 次日收益 | 单边 3 bps |
-| [CAVB](notes/cards/2025_CAVB.md) | 2010 至 2022 年（由 1980 年起、20 年训练 + 10 年验证 + 1 年测试、13 次年度滚动推出） | 次月收益；模型以超额收益定义因子结构，正文未细化无风险收益处理 | 月度调仓 30 bps；未明确单边 / 双边与换手计费基数 |
-| [Publication Bias](notes/cards/2022_PublicationBias.md) | 无统一样本外；另报告样本结束后 1–3 年与 10 年 | — | — |
-| [Sequential Cauchy](notes/cards/2023_SequentialCauchy.md) | 1963-07 至 2022-11 滚动窗口 | — | — |
-| [GiGPO](notes/cards/2025_GiGPO.md) | — | 任务完成与否（ALFWorld、WebShop 成功率）与问答正确率 | — |
-| [DSR](notes/cards/2019_DSR.md) | — | 拟合输入 X 到标量 y 的映射（符号回归，无金融标签） | — |
-| [GFlowNet](notes/cards/2021_GFlowNet.md) | — | 超网格任务为给定奖励函数的成比例采样；分子任务为预训练代理模型预测的结合能 | — |
+| 工作 | 市场 / 股票池与频率 | 样本外区间或评价范围 | 标签与持有规则 | 交易成本 |
+| --- | --- | --- | --- | --- |
+| <a id="setup-spectral-peer-factors-2026"></a>[Spectral Peer Factors](notes/cards/2026_SpectralPeerFactors.md) | 100 只美国上市股票 · 日频 | 2019–2025 完整年份，按公司五折留出 | 当日收益解释，未设未来收益预测标签 | 不适用（同期风险解释） |
+| <a id="setup-llm-trading-evidence-audit-2026"></a>[LLM Trading Evidence Audit](notes/cards/2026_LLMTradingEvidenceAudit.md) | 91 篇论文，其中 75 篇包含交易测试 · 文献审计，无统一交易频率 | 69 篇披露测试窗口，中位数 12 个月 | 主交易实验的证据披露与控制措施 | 区分未扣费、固定费率和基于数据估计成本 |
+| <a id="setup-auditing-llm-alpha-2026"></a>[Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md) | A 股 40 只股票（BaoStock 便利样本） · 日频 | 2024 至 2025 | 5 日收益（复权收盘价 5 日变化） | 被审计记录的费用口径未明确 |
+| <a id="setup-alphaeval-2025"></a>[AlphaEval](notes/cards/2025_AlphaEval.md) | A 股（Qlib）、S&P500 · 日频 | A 股 2021-01-01 至 2024-12-31；S&P 500 2017-01-01 至 2020-12-31 | ΔT 日远期收益（未指定时 ΔT=1，即次日收益） | 图 2 的组合未说明是否扣费 |
+| <a id="setup-goant-2026"></a>[GoAnt](notes/cards/2026_GoAnt.md) | A 股（价格—成交量面板与订单簿 L2 快照，标的数与股票池未披露） · 日频（PV）与订单簿 L2 快照（快照频率未披露） | 开发窗口与更晚的锁定窗口，仅给数据区间 2023 至 2026，起止日期未披露 | 未来收益作为 RankIC 的标签（收益期限未披露）；另有执行感知净收益 | 有分类别的成本模型但未披露费率公式，仅给准入门限平均有效价差 ≤25 bps |
+| <a id="setup-look-ahead-bench-2026"></a>[Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md) | AAPL、MSFT、GOOGL、NVDA、TSLA（五只美股大盘科技股） · 日频（月度调仓） | 第一期 2021-04-01 至 2021-09-30；第二期 2024-07-01 至 2024-12-31 | 五只股票的目标权重（组合收益），持有 1 个月 | 组合回测未说明是否扣费 |
+| <a id="setup-agora-sjs-2026"></a>[Agora/SJS](notes/cards/2026_Agora-SJS.md) | CSI1000 · 日频 | 2020-01 至 2025-12（测试段）；2026-01 至 2026-05（密封 holdout） | 5 日开盘到开盘收益 | 单边 9 bps（双边 0.04% 佣金 + 0.05% 印花税） |
+| <a id="setup-synergisticrl-2024"></a>[Synergistic RL](notes/cards/2024_SynergisticRL.md) | CSI300 · 日频 | 2020-01-01 至 2021-12-31 | 20 日收益，多头策略最少持有 20 日 | 多头回测未说明是否扣费 |
+| <a id="setup-alpha-jungle-2025"></a>[Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md) | CSI300、CSI1000 · 日频 | 2021-01-01 至 2024-11-30 | 10 日与 30 日收益 | 每笔 0.15% |
+| <a id="setup-alpharlm-2026"></a>[AlphaRLM](notes/cards/2026_AlphaRLM.md) | CSI300、CSI1000、S&P500 · 日频 | 2021-01-01 至 2024-12-30 | 次日可交易收益，下游按截面秩归一化（第 4.1 节、附录 F） | 开仓 0.05%、平仓 0.15%，最低 5 元 |
+| <a id="setup-alphagen-2023"></a>[AlphaGen](notes/cards/2023_AlphaGen.md) | CSI300、CSI500 · 日频 | 2020-01-01 至 2021-12-31 | 收盘价 C[t+20]/C[t]−1，回测每日选 50 只、最多交易 5 只 | 多头回测未说明是否扣费 |
+| <a id="setup-riskminer-2024"></a>[RiskMiner](notes/cards/2024_RiskMiner.md) | CSI300、CSI500 · 日频 | 2021-01-01 至 2022-12-31 | 5 日与 10 日收盘价收益，多头策略按 5 日信号每周调仓 | 多头回测未说明是否扣费 |
+| <a id="setup-alpha2-2024"></a>[Alpha2](notes/cards/2024_Alpha2.md) | CSI300、CSI500 · 日频 | 2021-01-01 至 2023-12-31 | 20 日收益 | CSI300 回测未说明是否扣费 |
+| <a id="setup-alphaforge-2024"></a>[AlphaForge](notes/cards/2024_AlphaForge.md) | CSI300、CSI500 · 日频 | 2018 至 2022，逐年测试并年度重训 | Ref(VWAP,-21)/Ref(VWAP,-1)-1（约 20 日 VWAP 收益） | 每日最多换 5 只（论文未给费率） |
+| <a id="setup-factorengine-2026"></a>[FactorEngine](notes/cards/2026_FactorEngine.md) | CSI300、CSI500 · 日频 | 2017-01-01 至 2024-12-31 | 1、3、5、10 日远期收益（多滞后评价） | 佣金双边 1.5×10⁻⁴、卖出印花税 5×10⁻⁴、滑点 8×10⁻⁴ |
+| <a id="setup-alphapilot-2026"></a>[AlphaPilot](notes/cards/2026_AlphaPilot.md) | CSI300、CSI500 · 日频 | 2025-07-11 至 2026-03-02（逐日推理） | 次日收益（IC/RankIC 用次日收益；训练奖励用 21 日与 63 日未来窗口） | 10 bps |
+| <a id="setup-martingale-cegar-2026"></a>[Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md) | CSI300、CSI500 · 逐日更新，每 5 个交易日决定晋级 | 2018 年至 2026-12-03 结算，2016–2017 年预热 | 5 日收益，另有逐日准入时钟 | 佣金 2.5 bp、过户费 0.1 bp、单边滑点 5 bp，卖出印花税按调整前后 10 / 5 bp |
+| <a id="setup-varianttree-2026"></a>[VariantTree](notes/cards/2026_VariantTree.md) | CSI300、CSI500 · 日频 | 2017-01 至 2024-12，逐年滚动 | t+1 开盘至 t+2 开盘收益 | 单边佣金 1.5 bp，卖出印花税 5 bp，滑点 8 bp |
+| <a id="setup-alphaprobe-2026"></a>[AlphaPROBE](notes/cards/2026_AlphaPROBE.md) | CSI300、CSI500、CSI1000 · 日频 | 2022-07-01 至 2025-06-30 | 20 日远期收益，多头持有 20 日 | 往返 0.1% |
+| <a id="setup-alphasage-2025"></a>[AlphaSAGE](notes/cards/2025_AlphaSAGE.md) | CSI300、CSI500、CSI1000、S&P500 · 日频 | 中国市场 2022-01-01 至 2024-12-31；美国市场 2018-01-01 至 2020-12-31 | 标签期限未明确，CSI300/500 多头与 S&P500 多空均持有 20 日，CSI1000 未单列 | 组合回测未明确费率 |
+| <a id="setup-alphag-opd-2026"></a>[AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md) | CSI300、CSI500、CSI1000、S&P500 · 日频 | 中国 2022 至 2024；S&P 500 2018 至 2020 | 20 个交易日远期收益 Ref(close,-20)/close-1 | 组合回测未说明是否扣费 |
+| <a id="setup-x-alpha-2026"></a>[X-Alpha](notes/cards/2026_X-Alpha.md) | CSI300、CSI500、CSI1000、S&P500、HSI90 · 日频 | 2022-01-01 至 2025-12-31 | 10 日与 30 日开盘到开盘收益 | 买入 0.026%、卖出 0.076%（含 0.05% 印花税）、每单最低 5 元 |
+| <a id="setup-alphadiverse-2026"></a>[AlphaDiverse](notes/cards/2026_AlphaDiverse.md) | CSI300、CSI500、CSI1000、沪深 A 股全市场 · 日频、分钟级 | 2026-01 至 2026-08（外层，只评估一次；内层 2022-05 至 2025-12） | t+1 开盘至 t+2 开盘的超额收益 | 回测收益不扣交易成本（毛收益） |
+| <a id="setup-alpharesearch-2026"></a>[AlphaResearch](notes/cards/2026_AlphaResearch.md) | CSI300、CSI500、CSI800 · 日频 | 2023-01-01 至 2026-10-31 | t+1 至 t+2 的收盘价收益 | 买卖各 0.05%，最低佣金 5，考虑涨跌停 |
+| <a id="setup-volsdefactor-2026"></a>[VolSDEFactor](notes/cards/2026_VolSDEFactor.md) | CSI300、CSI500、CSI800、CSI1000 · 日频 | 2022–2024 年，2010–2019 年拟合，2020 年搜索，2021 年选池 | 未来 H 个交易日对数收益的样本标准差，正文未明确 H 的取值 | 不适用，仅评价波动率预测 |
+| <a id="setup-autoscientist-quant-2026"></a>[AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md) | CSI300、CSI500、CSI800、CSI1000、S&P500、NASDAQ100 · 日频 | 2023-06 至 2026-05 | 未来收益，期限未明确。持有得分前 50 只，每日最多替换 5 只 | 日频策略已扣费，费率未明确。A 股报告超额收益，美股报告绝对收益（第 3.2 节） |
+| <a id="setup-alpharjm-2026"></a>[AlphaRJM](notes/cards/2026_AlphaRJM.md) | CSI300、CSI500、CSI800（CSI1000 为附录补充） · 日频 | 2022-01-01 至 2024-12-31 | 20 日收益（h=20；另有 h=42 长周期） | 累计净值未扣费（附录 D.2） |
+| <a id="setup-rd-agent-quant-2025"></a>[RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md) | CSI300、CSI500、NASDAQ100 · 日频 | CSI300 2017-01-01 至 2020-08-01；CSI500 与 NASDAQ100 2024-01-01 至 2025-06-30 | 次日收益 | 买入 0.05%、卖出 0.15%、每笔最低 5 元 |
+| <a id="setup-maple-2026"></a>[MAPLE](notes/cards/2026_MAPLE.md) | CSI300、CSI500、NI225、S&P500（SP500） · 日频 | 2021 至 2024 | 5 日收益 | CSI300、CSI500 买入约 0.006%、卖出约 0.056%；NI225 双边 0.002%；SP500 约 0（附录 C.1 情景） |
+| <a id="setup-alphapadi-2026"></a>[AlphaPADI](notes/cards/2026_AlphaPADI.md) | CSI300、CSI500、S&P500 · 日频 | 2023-01-01 至 2025-12-31 | 20 日收益 | 买入 0.05%（c_buy=0.0005）、卖出 0.15%（c_sell=0.0015） |
+| <a id="setup-tlrs-2025"></a>[TLRS](notes/cards/2025_TLRS.md) | CSI300、CSI500、S&P500（SPX）、DJI、NDX（v2 表 V；CSI1000 仅训练对照） · 日频 | 2021-01-01 至 2024-01-01 | 未来 5 日收益 | 回测未明确费率 |
+| <a id="setup-treevo-2025"></a>[TreEvo](notes/cards/2025_TreEvo.md) | CSI300、CSI500、S&P500（SPX）、NDX · 日频 | 2021-01-01 至 2024-01-01 | 5 日收益 | 累计收益未说明是否扣费 |
+| <a id="setup-alphaqcm-2025"></a>[AlphaQCM](notes/cards/2025_AlphaQCM.md) | CSI300、CSI500、沪深全市场（Market）；附录另测 S&P500 · 以单日截面和多日滚动窗口计算因子（第 3.1 节） | 2021-01-01 至 2022-12-31 | 20 日未来收益 | 不适用，仅评价样本外 IC |
+| <a id="setup-cosmosalpha-2026"></a>[CosmosAlpha](notes/cards/2026_CosmosAlpha.md) | CSI300、CSI500（时点成分） · 日频 | 2021-01-01 至 2025-12-31 | 次一交易日收盘对收盘收益 | 主表扣费前；v2 表 32 另测 CSI300 单边 0、5、10、20 bp |
+| <a id="setup-qfr-2024"></a>[QFR](notes/cards/2024_QFR.md) | CSI300、CSI500（测试），训练另含 CSI1000、S&P500（SPX）、DJI、NDX · 日频 | 2021-01-01 至 2024-01-01 | 5 日收益 | v3 假设零滑点，未明确佣金及税费 |
+| <a id="setup-anchor-audit-2026"></a>[Anchor Audit](notes/cards/2026_AnchorAudit.md) | CSI300、CSI500，另用 S&P500 审计复权漂移 · 日频 | 四个开发折（2015–2016、2017–2018、2019–2020、2021），2022–2024 和 2025–2026 为回顾窗口 | 收盘到收盘的未来 20 日收益，截止日前剔除跨界标签 | 主审计比较 IC，附录 S20 多头回测买入 5 bp、卖出 15 bp，另测零费率和双倍费率 |
+| <a id="setup-alphapareto-2026"></a>[AlphaPareto](notes/cards/2026_AlphaPareto.md) | CSI300、CSI800、全市场（附录另测 S&P500） · 日频 | 2024-07-01 至 2025-06-30 | 20 日收益 | 单边 15 bp、最低 5 元（全市场月度调仓回测） |
+| <a id="setup-alphacfg-2026"></a>[AlphaCFG](notes/cards/2026_AlphaCFG.md) | CSI300、S&P500 · 日频 | 2021-01-01 至 2024-12-31（2020 年数据按设计剔除） | 20 日远期收益（Ref(close,-20)/close-1） | 限制每日替换数量，未明确费率 |
+| <a id="setup-det-maso-2026"></a>[Det-MASO](notes/cards/2026_Det-MASO.md) | CSI300、S&P500 · 日频 | 2024-03-01 至 2026-03-01 | 20 个交易日远期收益 | 毛收益，未扣交易成本 |
+| <a id="setup-lexicon-2026"></a>[LEXICON](notes/cards/2026_LEXICON.md) | CSI300、S&P500 · 日频 | 2022–2024 | 未来 5 日收益 | 主表毛收益，附录 E 另测单边 5 bp 及中国市场佣金加印花税 |
+| <a id="setup-prism-vq-2026"></a>[PRISM-VQ](notes/cards/2026_PRISM-VQ.md) | CSI300、S&P500（当期成分） · 日频 | 2022 至 2024（训练 2009–2019，验证 2020–2021） | 5 日远期收益（t+1 开盘至 t+5 收盘） | 买入 5 bp、卖出 15 bp（附录另扫六档） |
+| <a id="setup-hrft-2024"></a>[HRFT/IRFT](notes/cards/2024_HRFT.md) | CSI300（HS300）、S&P500 · 1 分钟 | S&P500 2023-10-31 至 2023-12-29；HS300 2023-08-31 至 2023-10-31 | 一日远期已实现波动率 RV | 净值曲线未明确费用口径 |
+| <a id="setup-cogalpha-2025"></a>[CogAlpha](notes/cards/2025_CogAlpha.md) | CSI300（主）、CSI500、S&P500、HSI、HSCI · 日频 | CSI300、CSI500 2021-01-01 至 2024-12-01；S&P500 2016-01-01 至 2020-12-01；HSI、HSCI 2021-01-01 至 2025-12-01 | 10 日收益（另用 30 日收益） | 开仓 0.05%、平仓 0.15%，最低 5 元 |
+| <a id="setup-alphaschema-2026"></a>[AlphaSchema](notes/cards/2026_AlphaSchema.md) | CSI300（主）、CSI500（附录） · 日频 | 2023-01-01 至 2025-12-31 | 5 日前向 close-to-close 收益 | 买入 0.05%、卖出 0.15%，单笔最低 5，次日开盘成交，开启涨跌停过滤 |
+| <a id="setup-quantaalpha-2026"></a>[QuantaAlpha](notes/cards/2026_QuantaAlpha.md) | CSI300（另在 CSI500、S&P500 做零样本迁移） · 日频 | 2022-01-01 至 2025-12-26 | 收盘价 C[t+2]/C[t+1]−1，回测按次日开盘成交 | 买入 0.05%、卖出 0.15% |
+| <a id="setup-autoalpha-2020"></a>[AutoAlpha](notes/cards/2020_AutoAlpha.md) | CSI300（挖掘）、CSI800（回测） · 日频 | 2017-09-01 至 2019-07-31 | 1 日与 5 日收益 | 0.3%（未区分买卖） |
+| <a id="setup-alphaseek-2026"></a>[AlphaSeek](notes/cards/2026_AlphaSeek.md) | CSI300（零样本迁移 CSI500） · 日频 | 2022-01-01 至 2025-12-26 | 次一交易日收益 | 未明确交易费用 |
+| <a id="setup-divo-factors-2026"></a>[DIVO-Factors](notes/cards/2026_DIVO-Factors.md) | CSI300，另有跨股票池诊断 · 日频 | 2022-01-01 至 2025-12-26 | 未来 5 期收益 | 未据交易成本评价净收益 |
+| <a id="setup-alphacheck-2026"></a>[AlphaCheck](notes/cards/2026_AlphaCheck.md) | CSI300，另测 CSI500、S&P500（后者报告 RankIC） · 日频 | 2022-07 至 2025-06，后续窗口 2025-07 至 2026-10 | 未来 20 个交易日收益 | 多头回测买卖各 5 bp，信号日收盘成交 |
+| <a id="setup-factorminer-2026"></a>[FactorMiner](notes/cards/2026_FactorMiner.md) | CSI500、CSI1000、CSI300、Binance 64 个加密资产 · 10 分钟 | 2024 年选定 40 个因子，2025 年冻结检验。另测中证 500 的 110 因子库至 2026-03 | 同频非重叠的下一步收益比（10 分钟） | 组合诊断未给出扣费结果 |
+| <a id="setup-alphaagent-2025"></a>[AlphaAgent](notes/cards/2025_AlphaAgent.md) | CSI500、S&P500 · 日频 | 2021-01 至 2024-12 | 次日收益 | CSI500 买入万 5、卖出万 15；S&P 500 仅卖出万 5 |
+| <a id="setup-alphalogics-2026"></a>[AlphaLogics](notes/cards/2026_AlphaLogics.md) | CSI500、S&P500 · 日频 | 2021-01 至 2024-12 | IC 按次期收益算截面 Spearman 相关，LightGBM 训练标签未单列 | CSI500 买 0.0005、卖 0.0015；S&P500 仅卖 0.0005 |
+| <a id="setup-lineageevo-2026"></a>[LineageEvo](notes/cards/2026_LineageEvo.md) | CSI500、S&P500 · 日频 | 2022-05-01 至 2026-04-30 | Ref($close,-2)/Ref($close,-1)-1（次一交易日收益） | 买入 0.15%、卖出 0.25%，单笔最低 5 |
+| <a id="setup-evoquantlab-2026"></a>[EvoQuantLab](notes/cards/2026_EvoQuantLab.md) | CSI500、S&P500、Crypto（数字资产） · 日频（权益）；小时频（Crypto） | CSI500 2026-05-06 至 2026-08-17；S&P500 2026-05-01 至 2026-08-14；Crypto 2026-04-01 至 2026-06-09 | 次日截面收益（Crypto 为下一小时截面收益） | 权益回测为扣费前毛收益；Crypto 单边 5 bps，不含永续资金费 |
+| <a id="setup-alphamemo-2026"></a>[AlphaMemo](notes/cards/2026_AlphaMemo.md) | CSI500、S&P500（Qlib） · 日频 | 2022-01 至 2025-12-26（验证 2021） | 20 日远期收益 | 毛收益，未扣交易成本 |
+| <a id="setup-coco-alpha-2026"></a>[CoCo-Alpha](notes/cards/2026_CoCo-Alpha.md) | CSI500（主表） · 每 5 个交易日调仓 | 2024-02-01 至 2025-12-31 | 后续总收益，期限未披露 | 训练奖励的 IR 已扣费，费率与主表组合扣费口径未明确 |
+| <a id="setup-qbx-2026"></a>[QBX](notes/cards/2026_QBX.md) | CSI500（主）、CSI300；机制实验用 AAPL · 日频（面板）；1 小时（AAPL 机制实验） | 2022-07 起（扩展数据至 2026-05） | 实测为 20 日远期收益，提示词写次日收益 | 不适用，主评价为预测相关性 |
+| <a id="setup-alphaledger-2026"></a>[AlphaLedger](notes/cards/2026_AlphaLedger.md) | CSI500（统一账户比较）；EviPool 动态池（A 股全市场）；另列 CSI300、CSI1000 指数池 · 日频 | 2025-01-02 至 2026-07-31 | 20 日远期收益 | 买入 5 bps、卖出 15 bps |
+| <a id="setup-alphagat-2025"></a>[AlphaGAT](notes/cards/2025_AlphaGAT.md) | DJIA、HSI、CSI100、CRYPTO · 输入窗口 30 期，未说明每期时长 | 股票市场 2022-01 至 2023-06；CRYPTO 2023-09 至 2024-04 | 资产价格变动真值 y_t（论文未给收益公式与预测期限） | 交易费率 0.25% |
+| <a id="setup-efs-2025"></a>[EFS](notes/cards/2025_EFS.md) | FF25、FF32、FF49、FF100（Fama-French 组合）；US50、HSI45、CSI300 · 月度（FF）；日频（US50、HSI45、CSI300） | FF 1971-07 至 2023-05；US50 2019-01 至 2025-12；HSI45 2022-01 至 2025-03；CSI300 2022-01 至 2025-05 | 下一期收益（FF 为下月、日频市场池为次日），按 RankIC 评价 | 10 bp 单次交易（附录另做 0/5/10/20 bp 敏感性） |
+| <a id="setup-alphaevolve-2021"></a>[AlphaEvolve](notes/cards/2021_AlphaEvolve.md) | NASDAQ（筛选后 1026 只） · 日频 | 2013 至 2017 年按 988/116/116 天切分，测试为最后 116 个交易日（未给具体日期） | 单日收益 (P_t − P_{t−1})/P_{t−1}，示例信号使用截至 t−1 的特征，成交时点未说明 | 多空组合未说明是否扣费 |
+| <a id="setup-text-to-alpha-2025"></a>[TextToAlpha](notes/cards/2025_TextToAlpha.md) | S&P100 · 季度披露 × 月度收益 | 2010-01 至 2024-12（全样本，无样本外切分） | 次月股票收益 | 多空组合未说明是否扣费 |
+| <a id="setup-factorbench-2026"></a>[FactorBench](notes/cards/2026_FactorBench.md) | S&P100、恒生指数、CSI300、FTSE100、Nikkei225 · 日频 | 2024-01 至 2025-10 | 20 日收益 | 每交易 1 美元 10 个基点 |
+| <a id="setup-gidf-2026"></a>[GIDF](notes/cards/2026_GIDF.md) | S&P500 历史成分股 · 日频 | 2015–2024 年，五个两年测试窗口 | 拟合当日收益，按残差反转交易，损益从当日收盘计至次日收盘 | 主表为费前，敏感性分析按交易额收取 1、2、5 基点 |
+| <a id="setup-pooled-volatility-factors-2026"></a>[Pooled Volatility Factors](notes/cards/2026_PooledVolatilityFactors.md) | S&P500 历史成分股 · 月度估计并调仓，按日收益评价 | 1990-01 至 2025-02，滚动 10 年估计 | 下一月个股已实现波动率及协方差，评价组合年化标准差 | 报告换手率，未扣除交易成本 |
+| <a id="setup-alpha-r1-2025"></a>[Alpha-R1](notes/cards/2025_Alpha-R1.md) | S&P500、CSI300（另有 Russell2000、CSI1000 泛化检验） · 日频 | 2025-01-01 至 2025-12-31 | 5 日持有期收益 | 双边 10 bps |
+| <a id="setup-marketsenseai-2026"></a>[MarketSenseAI](notes/cards/2026_MarketSenseAI.md) | S&P500（467 只固定队列）、S&P100（94 只固定队列） · 日频数据、月度观察与调仓 | S&P500：2024-09 至 2026-03；S&P100：2023-05 至 2026-03 | 一个月买入持有收益 | 毛收益，未扣交易成本 |
+| <a id="setup-hubble-2026"></a>[Hubble](notes/cards/2026_Hubble.md) | S&P500（501 只） · 日频 | 2025-06-01 至 2026-03-13（发现期 2022-01-01 至 2025-05-31） | 前向 h 期收益（论文未给出 h 的具体取值） | 多空价差未扣交易成本 |
+| <a id="setup-llmstrategyfinding-2024"></a>[LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md) | SSE50、CSI300、S&P500 · 日频 | SSE50 2023-01 至 2024-01；CSI300、S&P500 为 2021-01 至 2023-06 的三段滚动测试（2021H1、2022H1、2023H1） | 未来收益（IC 为 alpha 值与未来收益的相关；论文未说明持有期） | 未给费率；以每日最多换 5 只、日换手上限约 38% 控制成本 |
+| <a id="setup-agonalpha-2026"></a>[AgonAlpha](notes/cards/2026_AgonAlpha.md) | U.S. TOP3000（WorldQuant BRAIN，delay one） · 日频 | 2019-01-01 至 2023-12-31（平台评测窗口，全部提交进入样本外跟踪） | 平台综合评价分对应的截面 alpha 收益（论文未给收益公式与持有期） | 平台评分未明确费用口径 |
+| <a id="setup-alpha101-2016"></a>[Alpha101](notes/cards/2016_Alpha101.md) | WorldQuant 自有数据，股票池未公开（论文未披露具体市场与股票范围） · 日频 | 无样本外切分；统计区间 2010-01-04 至 2013-12-31，1006 个交易日 | 无显式预测标签；alpha 直接给出内部持仓，按日频 P&L 统计，平均持有期 0.6–6.4 日 | 不计交易成本与价格冲击（表 1 注明） |
+| <a id="setup-tree-grpo-2025"></a>[Tree-GRPO](notes/cards/2025_Tree-GRPO.md) | 不适用（11 个单跳/多跳问答与网页智能体数据集） · 不适用 | 不适用 | 不适用（答案精确匹配 EM；网页智能体用 F1） | 不适用，推理与网页任务 |
+| <a id="setup-deepmind-alphaevolve-2025"></a>[DeepMind AlphaEvolve](notes/cards/2025_DeepMind-AlphaEvolve.md) | 不适用（数学构造问题、矩阵乘法算法、Google 计算栈工程任务） · 不适用 | 不适用 | 不适用（目标为算法正确性与指标改进，如矩阵乘法的秩、内核加速比） | 不适用，算法发现 |
+| <a id="setup-qbx-process-2026"></a>[QBX Process](notes/cards/2026_QBXProcess.md) | 中国 A 股 14 只，研究 8 只，另 2 只仅确认、4 只仅最终测试 · 订单簿聚合为 10 秒柱 | 2024-10 至 2024-12 | t+10 秒至 t+40 秒的中间价对数收益，以基点计 | 不适用，仅评估秩相关 |
+| <a id="setup-quantagent-2024"></a>[QuantAgent](notes/cards/2024_QuantAgent.md) | 中国 A 股 500 只股票 · 日频 | 2023 年实验，未划分独立样本外区间 | 未来收益（论文未说明持有期） | 未说明是否扣费 |
+| <a id="setup-warmstartgp-2024"></a>[Warm Start GP](notes/cards/2024_WarmStartGP.md) | 中国 A 股全市场 · 日频 | 2022-01 至 2024-10（因子层）；组合层 2023-01 至 2024-10 | 5 日 VWAP 收益，VWAP[t+6]/VWAP[t+1]−1 | 0.6‰ |
+| <a id="setup-mc-jepa-2026"></a>[MC-JEPA](notes/cards/2026_MC-JEPA.md) | 中国 A 股，组合回测使用沪深 300 历史成分股 · 1 分钟价量 | 2023-01 至 2025-12 | 未来 120 分钟、1 日、5 日和 20 日收益，以及市场贝塔、波动率与成交量等，组合持有 20 个交易日 | 按净交易额买入 5 基点、卖出 15 基点 |
+| <a id="setup-alpha-gpt-2023"></a>[Alpha-GPT](notes/cards/2023_Alpha-GPT.md) | 中国与美国股票的日内量价数据（未给出具体股票池） · 日内 | 未明确 IC 实验的时间切分 | 未来收益（论文未说明持有期） | 表 5 未说明是否扣费 |
+| <a id="setup-autoalphabench-2026"></a>[AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md) | 以中证 1000 为组合参照，未明确股票池 · 日频及日内数据 | 组合评价为 2023-01 至 2026-09 | 封存期评价任务质量，另用因子收益衡量多样性。持有期限未明确 | 组合评价未说明是否扣费 |
+| <a id="setup-global-seasonality-2026"></a>[Global Seasonality](notes/cards/2026_GlobalSeasonality.md) | 全球 50 个期货市场 · 日频，次日收盘执行 | 1995-01 至 2026-06，逐年扩展训练窗 | 未来 1、5、21、42、63、84、105 或 126 日的波动率调整收益，扣除市场漂移 | 按合约计滑点与佣金（表 A1） |
+| <a id="setup-market-specific-momentum-2026"></a>[Market-Specific Momentum](notes/cards/2026_Market-SpecificMomentum.md) | 全球 50 个期货市场 · 日频，次日收盘执行 | 1995-01 至 2026-06，逐年扩展训练窗，训练与测试间隔 22 个交易日 | 未来 1、5 或 21 日的波动率调整收益 | 按合约计滑点与佣金（表 A1） |
+| <a id="setup-findo-2026"></a>[FinDO](notes/cards/2026_FinDO.md) | 公式搜索用 20 只 A 股，组合验证用当期沪深 300 成分股 · 日频信号，另以约月频选股 | 公式评价 2025-01-02 至 2026-08-17，组合信号 2023-01-03 至 2024-12-26，均为回顾性实验 | 公式标签使用每只股票未来 20 个交易观测 | 组合单边佣金 3 个基点、滑点 5 个基点，卖出另收印花税 5 个基点 |
+| <a id="setup-quantevolver-2026"></a>[QuantEvolver](notes/cards/2026_QuantEvolver.md) | 单资产 5 分钟方向预测（Benchmark A）、数字资产小时频截面（Benchmark B）、CSI300 ETF 成分股（Benchmark Γ） · 5 分钟、小时频、日频 | 多评价窗口，未给出统一测试区间 | 未来 5 分钟涨跌方向（A）；未来一小时的截面收益排名（B）；未来收益（Γ） | 多空检验未说明费用与资金费率 |
+| <a id="setup-quantcrew-2026"></a>[QuantCrew](notes/cards/2026_QuantCrew.md) | 因子定价用 32 个组合，组合策略含纽约证券交易所 36 只股票样本 · 因子定价为月频 | 按复现对象分别确定，因子定价覆盖 606 个月 | 因子定价检验月度定价误差，各任务无统一预测标签 | 纽约证券交易所原始样本的策略对照不计交易成本 |
+| <a id="setup-s2e-search-2026"></a>[S2E-Search](notes/cards/2026_S2E-Search.md) | 固定股票池，未明确市场 · 季度财报，日频评价 | 2022 年用于选择，2023 年用于时点对照，2024-01-02 至 2026-05-15 仅作探索 | 信号滞后 1 日，预测未来 5 日收益 | 多空收益未给出扣费口径 |
+| <a id="setup-alpha-gpt2-2024"></a>[Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md) | 未报告实证样本 · 未报告数据频率 | 未报告实证结果 | 建模示例预测周收益，未给实证标签定义 | 不适用，未报告回测 |
+| <a id="setup-kernel-conditional-factors-2026"></a>[Kernel Conditional Factors](notes/cards/2026_KernelConditionalFactors.md) | 模拟资产面板 · 不适用 | 模拟实验，无历史样本外窗口 | 含噪观测对应的无噪声收益 | 不适用 |
+| <a id="setup-stockaskill-2026"></a>[StockASkill](notes/cards/2026_StockASkill.md) | 沪深 300 与中证 500 历史成分股，速度测试覆盖 5,421 只 A 股 · 日频，每 21 个交易日调仓 | 2018-01 至 2024-10 | 组合收益与回撤，RankIC 对应的收益期限未明确 | 往返 15 bp，含印花税 5 bp、佣金 2.5 bp、滑点 7.5 bp |
+| <a id="setup-factorllm10-2026"></a>[FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md) | 沪深 300（Qlib 公开数据） · 未说明回测频率 | 仅明确 LightGBM 训练期为 2016–2020 年，未明确回测区间 | 全库、相对 Alpha158 的单因子增量及独立因子评测均未明确收益期限 | 全库回测未说明是否扣费 |
+| <a id="setup-report2alpha-bench-2026"></a>[Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md) | 沪深 A 股可交易股票 · 日频、分钟等输入，日频评分 | 2024-01-02 至 2025-12-31，共 485 个交易日 | 风格调整后高分五组相对全部十组的日收益 | 主评分不计交易成本，附录 E.2 另测单边 10 个基点 |
+| <a id="setup-auto-alpha-2026"></a>[Auto-Alpha](notes/cards/2026_Auto-Alpha.md) | 沪深 A 股，剔除 ST 及上市不足 60 日的股票 · 日频及日内数据，组合按周调仓 | 固定因子库历史回测 2020-01-02 至 2026-11-03，非独立样本外测试 | 信号日后第 1 日至第 2 日的成交量加权均价收益 | 买入 1、卖出 6 个基点，每只股票每个方向最低 5 元，另加单边 10 个基点滑点 |
+| <a id="setup-ftoken-2026"></a>[FToken](notes/cards/2026_FToken.md) | 纳斯达克 1,026 只、纽约证交所 1,737 只、S&P500 中 474 只，固定股票池 · 日频 | 纳斯达克、纽约证交所为 2013–2017 年末段 237 个交易日，标普 500 为 2016–2022 年末段 352 个交易日 | 原始五特征任务为 1 日收益，Alpha158 任务为滞后 1 日的下一日收盘至收盘收益，按截面标准化 | 原始任务未扣费，Alpha158 主实验买卖各 5 基点 |
+| <a id="setup-historical-visual-retrieval-2026"></a>[Historical Visual Retrieval](notes/cards/2026_HistoricalVisualRetrieval.md) | 纽约证交所、美国证券交易所、纳斯达克普通股 · 日频价量图，按周调仓 | 2001–2025 年 | 未来 5 个交易日收益，微调使用截面排名 | 市值高于纽约证交所第 80 百分位的股票单边 10 基点，其余单边 20 基点，多空两端含建仓 |
+| <a id="setup-swell-2026"></a>[SWELL](notes/cards/2026_SWELL.md) | 美国S&P500 年报样本，484 个股票代码 · 年报段落，按月检验公司特征 | 按公司分组交叉验证，2020–2025 年回顾性检验，无独立样本外收益测试 | 段落是否满足评分条件，公司级得分与次月收益另作相关检验 | 不适用，评价分类与收益相关性 |
+| <a id="setup-economic-embeddings-2026"></a>[Economic Embeddings](notes/cards/2026_EconomicEmbeddings.md) | 美国个股新闻与公司盈利公告 · 新闻按日，公告按事件 | 新闻 2004 年至 2026 年 3 月，盈利公告 2012 年 4 月至 2025 年 12 月 | 新闻预测下一开盘至再下一开盘收益，盈利公告预测公告日及次日累计异常收益 | 新闻等权指数衰减组合每 100% 换手收 10 或 20 基点，以纽约证交所市值第 20 百分位区分大、小股票 |
+| <a id="setup-kapm-2026"></a>[KAPM](notes/cards/2026_KAPM.md) | 美国普通股，剔除市值低于纽约证交所第 20 百分位的股票 · 月频 | 1987–2023 年，逐年扩窗重估 | 下月个股收益 | 分组多空组合未明确费用口径 |
+| <a id="setup-quantmodelbench-2026"></a>[QuantModelBench](notes/cards/2026_QuantModelBench.md) | 美国股票及 JKP 美国因子组合 · 月频，按月调仓 | 因子择时 7 个、选股 5 个锚点，各滚动测试后续 12 个月 | 因子组合或个股的下月超额收益 | 交易成本 10 个基点 |
+| <a id="setup-boolean-factor-portfolios-2026"></a>[Boolean Factor Portfolios](notes/cards/2026_BooleanFactorPortfolios.md) | 美国非金融普通股（NYSE、AMEX、NASDAQ） · 月频 | 1973–2004 年估计权重，2005–2024 年样本外评价，单组合成本分析覆盖 1995–2024 年 | 下一月股票收益 | 按个股当月报价相对半价差中位数对每笔买卖计费 |
+| <a id="setup-agentic-factor-investing-2026"></a>[AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md) | 美股 CRSP（NYSE/AMEX/NASDAQ 普通股） · 日频 | 2021-01 至 2024-12（测试期冻结因子库） | 次日收益 | 单边 3 bps |
+| <a id="setup-cavb-2025"></a>[CAVB](notes/cards/2025_CAVB.md) | 美股 NYSE、AMEX、NASDAQ；流动性筛选后的逐期股票数未披露 · 月频 | 2010 至 2022 年（由 1980 年起、20 年训练 + 10 年验证 + 1 年测试、13 次年度滚动推出） | 次月收益；模型以超额收益定义因子结构，正文未细化无风险收益处理 | 月度调仓 30 bps；未明确单边 / 双边与换手计费基数 |
+| <a id="setup-sequential-cauchy-2023"></a>[Sequential Cauchy](notes/cards/2023_SequentialCauchy.md) | 美股三组各 100 个组合，另有 IXIC 与 SPY 高频样本（按 v2 第 4.2 节标记） · 月频；另 1 分钟 | 1963-07 至 2022-11 按 240 个月滚动，另有 1996–2020 年高频日内检验 | 组合定价截距与高频漂变爆发检验，无统一远期收益标签 | 不适用，多重检验 |
+| <a id="setup-publication-bias-2022"></a>[Publication Bias](notes/cards/2022_PublicationBias.md) | 美股（207 个截面预测因子） · 月频 | 无统一样本外；另报告样本结束后 1–3 年与 10 年 | 按各原论文构造的多空组合原始收益及其均值的 t 统计量 | 不适用，发表选择与效应估计 |
+| <a id="setup-gigpo-2025"></a>[GiGPO](notes/cards/2025_GiGPO.md) | 非金融：ALFWorld、WebShop、搜索增强问答（NQ、TriviaQA、PopQA、HotpotQA 等） · 不适用 | 交互任务报告 3 个种子均值。问答用 NQ 和 HotpotQA 训练，覆盖 7 个数据集（表 1–2） | 任务完成与否（ALFWorld、WebShop 成功率）与问答正确率 | 不适用，智能体与问答任务 |
+| <a id="setup-dsr-2019"></a>[DSR](notes/cards/2019_DSR.md) | 非金融：Nguyen 符号回归基准（12 个表达式） · 不适用 | 各任务用测试集评价训练选出的表达式，另以符号等价判定是否恢复真式 | 拟合输入 X 到标量 y 的映射（符号回归，无金融标签） | 不适用，符号回归 |
+| <a id="setup-trajectory-balance-2022"></a>[Trajectory Balance](notes/cards/2022_TrajectoryBalance.md) | 非金融：超网格、分子和序列生成 · 不适用 | 网格分布误差、留出样本上的拟合以及高奖励样本的多样性 | 目标采样概率与终点奖励成正比 | 不适用，分布学习 |
+| <a id="setup-gflownet-2021"></a>[GFlowNet](notes/cards/2021_GFlowNet.md) | 非金融：超网格合成任务、分子生成 · 不适用 | 超网格上比较经验分布误差，生成任务比较高奖励样本的多样性 | 超网格任务为给定奖励函数的成比例采样；分子任务为预训练代理模型预测的结合能 | 不适用，超网格与分子生成 |
 
 <a id="by-route"></a>
 
@@ -568,53 +645,59 @@
 
 各路线内按首次公开时间从新到旧排列；同一篇工作可以属于多条路线。
 
-### 公式 / 符号 / 代码因子挖掘（`formulaic`，25 篇）
+### 公式 / 符号 / 代码因子挖掘（`formulaic`，31 篇）
 
 以公式、符号表达式、DSL、AST、文法或可执行程序表示的因子生成与搜索，包括遗传规划、AutoML、RL / MCTS / GFlowNet 与代码演化。
 
-[CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（2026-11） · [QBX](notes/cards/2026_QBX.md)（2026-10） · [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（2026-10） · [AlphaRLM](notes/cards/2026_AlphaRLM.md)（2026-10） · [AlphaPADI](notes/cards/2026_AlphaPADI.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AlphaRJM](notes/cards/2026_AlphaRJM.md)（2026-09） · [AlphaPareto](notes/cards/2026_AlphaPareto.md)（2026-09） · [AlphaSeek](notes/cards/2026_AlphaSeek.md)（2026-08） · [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（2026-08） · [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（2026-02） · [AlphaCFG](notes/cards/2026_AlphaCFG.md)（2026-01） · [AlphaSAGE](notes/cards/2025_AlphaSAGE.md)（2025-09） · [TLRS](notes/cards/2025_TLRS.md)（2025-07） · [AlphaQCM](notes/cards/2025_AlphaQCM.md)（2025-05） · [Warm Start GP](notes/cards/2024_WarmStartGP.md)（2024-12） · [QFR](notes/cards/2024_QFR.md)（2024-09） · [AlphaForge](notes/cards/2024_AlphaForge.md)（2024-06） · [Alpha2](notes/cards/2024_Alpha2.md)（2024-06） · [RiskMiner](notes/cards/2024_RiskMiner.md)（2024-02） · [Synergistic RL](notes/cards/2024_SynergisticRL.md)（2024-01） · [AlphaGen](notes/cards/2023_AlphaGen.md)（2023-05） · [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（2021-03） · [AutoAlpha](notes/cards/2020_AutoAlpha.md)（2020-02） · [Alpha101](notes/cards/2016_Alpha101.md)（2016-01）
+[VolSDEFactor](notes/cards/2026_VolSDEFactor.md)（2026-12） · [VariantTree](notes/cards/2026_VariantTree.md)（2026-12） · [FinDO](notes/cards/2026_FinDO.md)（2026-12） · [S2E-Search](notes/cards/2026_S2E-Search.md)（2026-11） · [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（2026-11） · [Boolean Factor Portfolios](notes/cards/2026_BooleanFactorPortfolios.md)（2026-11） · [Anchor Audit](notes/cards/2026_AnchorAudit.md)（2026-11） · [QBX](notes/cards/2026_QBX.md)（2026-10） · [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（2026-10） · [AlphaRLM](notes/cards/2026_AlphaRLM.md)（2026-10） · [AlphaPADI](notes/cards/2026_AlphaPADI.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AlphaRJM](notes/cards/2026_AlphaRJM.md)（2026-09） · [AlphaPareto](notes/cards/2026_AlphaPareto.md)（2026-09） · [AlphaG-OPD](notes/cards/2026_AlphaG-OPD.md)（2026-08） · [AlphaSeek](notes/cards/2026_AlphaSeek.md)（2026-07） · [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（2026-02） · [AlphaCFG](notes/cards/2026_AlphaCFG.md)（2026-01） · [AlphaSAGE](notes/cards/2025_AlphaSAGE.md)（2025-09） · [TLRS](notes/cards/2025_TLRS.md)（2025-07） · [AlphaQCM](notes/cards/2025_AlphaQCM.md)（2025-05） · [Warm Start GP](notes/cards/2024_WarmStartGP.md)（2024-12） · [QFR](notes/cards/2024_QFR.md)（2024-09） · [AlphaForge](notes/cards/2024_AlphaForge.md)（2024-06） · [Alpha2](notes/cards/2024_Alpha2.md)（2024-06） · [RiskMiner](notes/cards/2024_RiskMiner.md)（2024-02） · [Synergistic RL](notes/cards/2024_SynergisticRL.md)（2024-01） · [AlphaGen](notes/cards/2023_AlphaGen.md)（2023-05） · [AlphaEvolve](notes/cards/2021_AlphaEvolve.md)（2021-03） · [AutoAlpha](notes/cards/2020_AutoAlpha.md)（2020-02） · [Alpha101](notes/cards/2016_Alpha101.md)（2016-01）
 
-### LLM 驱动的因子生成（`llm-formula`，19 篇）
+### LLM 驱动的因子生成（`llm-formula`，38 篇）
 
-由大语言模型提出、实现或改写因子表达式；搜索与评价循环可以是传统搜索器，LLM 负责生成与变异。
+语言模型直接提出、实现或改写因子表达式与打分程序，包括让模型提交可执行因子的评测。只提供假设、组织调度、编码状态或筛选既有信号时不计入。
 
-[CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（2026-11） · [LineageEvo](notes/cards/2026_LineageEvo.md)（2026-10） · [AlphaRLM](notes/cards/2026_AlphaRLM.md)（2026-10） · [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（2026-09） · [AlphaSeek](notes/cards/2026_AlphaSeek.md)（2026-08） · [AlphaSchema](notes/cards/2026_AlphaSchema.md)（2026-07） · [AlphaMemo](notes/cards/2026_AlphaMemo.md)（2026-06） · [Hubble](notes/cards/2026_Hubble.md)（2026-03） · [AlphaLogics](notes/cards/2026_AlphaLogics.md)（2026-03） · [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（2026-02） · [FactorMiner](notes/cards/2026_FactorMiner.md)（2026-02） · [CogAlpha](notes/cards/2025_CogAlpha.md)（2025-11） · [TreEvo](notes/cards/2025_TreEvo.md)（2025-08） · [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md)（2025-05） · [AlphaAgent](notes/cards/2025_AlphaAgent.md)（2025-02） · [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md)（2024-09） · [QuantAgent](notes/cards/2024_QuantAgent.md)（2024-02） · [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md)（2024-02） · [Alpha-GPT](notes/cards/2023_Alpha-GPT.md)（2023-07）
+[VariantTree](notes/cards/2026_VariantTree.md)（2026-12） · [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（2026-12） · [CoCo-Alpha](notes/cards/2026_CoCo-Alpha.md)（2026-12） · [AlphaResearch](notes/cards/2026_AlphaResearch.md)（2026-12） · [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（2026-11） · [CosmosAlpha](notes/cards/2026_CosmosAlpha.md)（2026-11） · [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（2026-11） · [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（2026-11） · [LineageEvo](notes/cards/2026_LineageEvo.md)（2026-10） · [AlphaRLM](notes/cards/2026_AlphaRLM.md)（2026-10） · [AlphaPilot](notes/cards/2026_AlphaPilot.md)（2026-10） · [AlphaLedger](notes/cards/2026_AlphaLedger.md)（2026-10） · [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（2026-09） · [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（2026-08） · [AgonAlpha](notes/cards/2026_AgonAlpha.md)（2026-08） · [X-Alpha](notes/cards/2026_X-Alpha.md)（2026-07） · [AlphaSeek](notes/cards/2026_AlphaSeek.md)（2026-07） · [AlphaSchema](notes/cards/2026_AlphaSchema.md)（2026-07） · [Agora/SJS](notes/cards/2026_Agora-SJS.md)（2026-06） · [QuantEvolver](notes/cards/2026_QuantEvolver.md)（2026-05） · [AlphaMemo](notes/cards/2026_AlphaMemo.md)（2026-05） · [Hubble](notes/cards/2026_Hubble.md)（2026-03） · [FactorEngine](notes/cards/2026_FactorEngine.md)（2026-03） · [AlphaLogics](notes/cards/2026_AlphaLogics.md)（2026-03） · [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（2026-03） · [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（2026-02） · [FactorMiner](notes/cards/2026_FactorMiner.md)（2026-02） · [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（2026-02） · [CogAlpha](notes/cards/2025_CogAlpha.md)（2025-11） · [TreEvo](notes/cards/2025_TreEvo.md)（2025-08） · [EFS](notes/cards/2025_EFS.md)（2025-07） · [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md)（2025-05） · [Alpha-Jungle](notes/cards/2025_Alpha-Jungle.md)（2025-05） · [AlphaAgent](notes/cards/2025_AlphaAgent.md)（2025-02） · [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md)（2024-09） · [QuantAgent](notes/cards/2024_QuantAgent.md)（2024-02） · [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md)（2024-02） · [Alpha-GPT](notes/cards/2023_Alpha-GPT.md)（2023-07）
 
-### LLM / Agent 研究流程（`llm-agent`，14 篇）
+### LLM / Agent 研究流程（`llm-agent`，23 篇）
 
 重点在流程编排：研究轨迹、经验记忆、预算调度、多智能体分工与自改进闭环，而不是某种特定的表达式表示。
 
-[EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（2026-10） · [AlphaPilot](notes/cards/2026_AlphaPilot.md)（2026-10） · [AlphaLedger](notes/cards/2026_AlphaLedger.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（2026-08） · [AgonAlpha](notes/cards/2026_AgonAlpha.md)（2026-08） · [X-Alpha](notes/cards/2026_X-Alpha.md)（2026-07） · [Agora/SJS](notes/cards/2026_Agora-SJS.md)（2026-06） · [QuantEvolver](notes/cards/2026_QuantEvolver.md)（2026-05） · [FactorEngine](notes/cards/2026_FactorEngine.md)（2026-03） · [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（2026-03） · [Alpha-R1](notes/cards/2025_Alpha-R1.md)（2025-12） · [EFS](notes/cards/2025_EFS.md)（2025-07） · [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md)（2025-05）
+[QuantCrew](notes/cards/2026_QuantCrew.md)（2026-12） · [FinDO](notes/cards/2026_FinDO.md)（2026-12） · [CoCo-Alpha](notes/cards/2026_CoCo-Alpha.md)（2026-12） · [AlphaResearch](notes/cards/2026_AlphaResearch.md)（2026-12） · [S2E-Search](notes/cards/2026_S2E-Search.md)（2026-11） · [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（2026-11） · [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（2026-11） · [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（2026-11） · [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（2026-10） · [AlphaPilot](notes/cards/2026_AlphaPilot.md)（2026-10） · [AlphaLedger](notes/cards/2026_AlphaLedger.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（2026-08） · [AgonAlpha](notes/cards/2026_AgonAlpha.md)（2026-08） · [X-Alpha](notes/cards/2026_X-Alpha.md)（2026-07） · [Agora/SJS](notes/cards/2026_Agora-SJS.md)（2026-06） · [QuantEvolver](notes/cards/2026_QuantEvolver.md)（2026-05） · [FactorEngine](notes/cards/2026_FactorEngine.md)（2026-03） · [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（2026-03） · [Alpha-R1](notes/cards/2025_Alpha-R1.md)（2025-12） · [EFS](notes/cards/2025_EFS.md)（2025-07） · [RD-Agent(Q)](notes/cards/2025_RD-Agent-Quant.md)（2025-05） · [Alpha-GPT 2.0](notes/cards/2024_Alpha-GPT2.md)（2024-02）
 
-### 神经 / 隐式因子（`neural`，5 篇）
+### 神经 / 隐式因子（`neural`，11 篇）
 
 深度网络直接输出 alpha 信号或学习因子表示，包括离散隐因子、动态载荷等保留部分可解释结构的做法。
 
-[Det-MASO](notes/cards/2026_Det-MASO.md)（2026-10） · [MAPLE](notes/cards/2026_MAPLE.md)（2026-07） · [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（2026-05） · [CAVB](notes/cards/2025_CAVB.md)（2025） · [AlphaGAT](notes/cards/2025_AlphaGAT.md)（2025）
+[LEXICON](notes/cards/2026_LEXICON.md)（2026-12） · [MC-JEPA](notes/cards/2026_MC-JEPA.md)（2026-11） · [KAPM](notes/cards/2026_KAPM.md)（2026-11） · [Historical Visual Retrieval](notes/cards/2026_HistoricalVisualRetrieval.md)（2026-11） · [GIDF](notes/cards/2026_GIDF.md)（2026-11） · [FToken](notes/cards/2026_FToken.md)（2026-11） · [Det-MASO](notes/cards/2026_Det-MASO.md)（2026-10） · [MAPLE](notes/cards/2026_MAPLE.md)（2026-07） · [PRISM-VQ](notes/cards/2026_PRISM-VQ.md)（2026-05） · [CAVB](notes/cards/2025_CAVB.md)（2025） · [AlphaGAT](notes/cards/2025_AlphaGAT.md)（2025）
 
-### 因子池与组合（下游模块）（`pool-combination`，13 篇）
+### 统计因子表示（`statistical`，5 篇）
 
-候选因子的准入、去冗余、筛选启停、动态加权与组合构建。它通常与方法路线并用，也用于以池为评价单位的基准。
+用核回归、谱分解或分组动态模型等统计方法构造因子、估计载荷或提取因子模拟组合。只用统计量评价候选、对既有因子加权或用神经网络学习载荷的工作不因此归入本路线。
 
-[FactorBench](notes/cards/2026_FactorBench.md)（2026-10） · [AlphaPilot](notes/cards/2026_AlphaPilot.md)（2026-10） · [AlphaLedger](notes/cards/2026_AlphaLedger.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（2026-08） · [X-Alpha](notes/cards/2026_X-Alpha.md)（2026-07） · [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（2026-03） · [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（2026-02） · [Alpha-R1](notes/cards/2025_Alpha-R1.md)（2025-12） · [AlphaEval](notes/cards/2025_AlphaEval.md)（2025-08） · [EFS](notes/cards/2025_EFS.md)（2025-07） · [AlphaGAT](notes/cards/2025_AlphaGAT.md)（2025） · [AlphaForge](notes/cards/2024_AlphaForge.md)（2024-06）
+[Spectral Peer Factors](notes/cards/2026_SpectralPeerFactors.md)（2026-12） · [Kernel Conditional Factors](notes/cards/2026_KernelConditionalFactors.md)（2026-12） · [Pooled Volatility Factors](notes/cards/2026_PooledVolatilityFactors.md)（2026-11） · [Market-Specific Momentum](notes/cards/2026_Market-SpecificMomentum.md)（2026-11） · [Global Seasonality](notes/cards/2026_GlobalSeasonality.md)（2026-11）
 
-### 基准与统一评测（`benchmark`，4 篇）
+### 因子池与组合（下游模块）（`pool-combination`，45 篇）
+
+研究候选准入、去冗余、筛选启停、配权或组合构建的机制，包括把组池与拟合嵌入搜索的工作和以池为单位的评测。仅用已有组合器回测候选时不计入。
+
+[VolSDEFactor](notes/cards/2026_VolSDEFactor.md)（2026-12） · [VariantTree](notes/cards/2026_VariantTree.md)（2026-12） · [QuantModelBench](notes/cards/2026_QuantModelBench.md)（2026-12） · [Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md)（2026-12） · [FinDO](notes/cards/2026_FinDO.md)（2026-12） · [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（2026-12） · [DIVO-Factors](notes/cards/2026_DIVO-Factors.md)（2026-12） · [StockASkill](notes/cards/2026_StockASkill.md)（2026-11） · [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（2026-11） · [Pooled Volatility Factors](notes/cards/2026_PooledVolatilityFactors.md)（2026-11） · [Global Seasonality](notes/cards/2026_GlobalSeasonality.md)（2026-11） · [FToken](notes/cards/2026_FToken.md)（2026-11） · [Boolean Factor Portfolios](notes/cards/2026_BooleanFactorPortfolios.md)（2026-11） · [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（2026-11） · [Auto-Alpha](notes/cards/2026_Auto-Alpha.md)（2026-11） · [FactorBench](notes/cards/2026_FactorBench.md)（2026-10） · [EvoQuantLab](notes/cards/2026_EvoQuantLab.md)（2026-10） · [AlphaPilot](notes/cards/2026_AlphaPilot.md)（2026-10） · [AlphaPADI](notes/cards/2026_AlphaPADI.md)（2026-10） · [AlphaLedger](notes/cards/2026_AlphaLedger.md)（2026-10） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [AlphaRJM](notes/cards/2026_AlphaRJM.md)（2026-09） · [AlphaPareto](notes/cards/2026_AlphaPareto.md)（2026-09） · [AlphaDiverse](notes/cards/2026_AlphaDiverse.md)（2026-09） · [AutoScientist-Quant](notes/cards/2026_AutoScientist-Quant.md)（2026-08） · [X-Alpha](notes/cards/2026_X-Alpha.md)（2026-07） · [AlphaSeek](notes/cards/2026_AlphaSeek.md)（2026-07） · [AlphaSchema](notes/cards/2026_AlphaSchema.md)（2026-07） · [QuantEvolver](notes/cards/2026_QuantEvolver.md)（2026-05） · [AlphaMemo](notes/cards/2026_AlphaMemo.md)（2026-05） · [AgenticFactorInvesting](notes/cards/2026_AgenticFactorInvesting.md)（2026-03） · [QuantaAlpha](notes/cards/2026_QuantaAlpha.md)（2026-02） · [FactorMiner](notes/cards/2026_FactorMiner.md)（2026-02） · [AlphaPROBE](notes/cards/2026_AlphaPROBE.md)（2026-02） · [Alpha-R1](notes/cards/2025_Alpha-R1.md)（2025-12） · [CogAlpha](notes/cards/2025_CogAlpha.md)（2025-11） · [AlphaSAGE](notes/cards/2025_AlphaSAGE.md)（2025-09） · [AlphaEval](notes/cards/2025_AlphaEval.md)（2025-08） · [EFS](notes/cards/2025_EFS.md)（2025-07） · [AlphaQCM](notes/cards/2025_AlphaQCM.md)（2025-05） · [AlphaGAT](notes/cards/2025_AlphaGAT.md)（2025） · [LLM Strategy Finding](notes/cards/2024_LLMStrategyFinding.md)（2024-09） · [AlphaForge](notes/cards/2024_AlphaForge.md)（2024-06） · [RiskMiner](notes/cards/2024_RiskMiner.md)（2024-02） · [AlphaGen](notes/cards/2023_AlphaGen.md)（2023-05）
+
+### 基准与统一评测（`benchmark`，11 篇）
 
 给出统一数据、切分、指标或执行契约，用来横向比较多个挖掘方法。
 
-[FactorBench](notes/cards/2026_FactorBench.md)（2026-10） · [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（2026-04） · [Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md)（2026-01） · [AlphaEval](notes/cards/2025_AlphaEval.md)（2025-08）
+[QuantModelBench](notes/cards/2026_QuantModelBench.md)（2026-12） · [QuantCrew](notes/cards/2026_QuantCrew.md)（2026-12） · [QBX Process](notes/cards/2026_QBXProcess.md)（2026-12） · [FactorLLM1.0](notes/cards/2026_FactorLLM1.0.md)（2026-12） · [AlphaCheck](notes/cards/2026_AlphaCheck.md)（2026-12） · [Report2Alpha-Bench](notes/cards/2026_Report2Alpha-Bench.md)（2026-11） · [AutoAlphaBench](notes/cards/2026_AutoAlphaBench.md)（2026-11） · [FactorBench](notes/cards/2026_FactorBench.md)（2026-10） · [MarketSenseAI](notes/cards/2026_MarketSenseAI.md)（2026-04） · [Look-Ahead-Bench](notes/cards/2026_Look-Ahead-Bench.md)（2026-01） · [AlphaEval](notes/cards/2025_AlphaEval.md)（2025-08）
 
-### 审计、复现与泄漏检查（`auditing`，3 篇）
+### 审计、复现与泄漏检查（`auditing`，12 篇）
 
 审视证据链本身：结果留存方式、指标口径、前视检查、试验计数与显著性校正，而不是给方法排名。
 
-[QBX](notes/cards/2026_QBX.md)（2026-10） · [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md)（2026-10） · [AgonAlpha](notes/cards/2026_AgonAlpha.md)（2026-08）
+[QuantCrew](notes/cards/2026_QuantCrew.md)（2026-12） · [QBX Process](notes/cards/2026_QBXProcess.md)（2026-12） · [Martingale-CEGAR](notes/cards/2026_Martingale-CEGAR.md)（2026-12） · [FinDO](notes/cards/2026_FinDO.md)（2026-12） · [DIVO-Factors](notes/cards/2026_DIVO-Factors.md)（2026-12） · [AlphaCheck](notes/cards/2026_AlphaCheck.md)（2026-12） · [S2E-Search](notes/cards/2026_S2E-Search.md)（2026-11） · [LLM Trading Evidence Audit](notes/cards/2026_LLMTradingEvidenceAudit.md)（2026-11） · [Anchor Audit](notes/cards/2026_AnchorAudit.md)（2026-11） · [QBX](notes/cards/2026_QBX.md)（2026-10） · [Auditing LLM Alpha-Factor Mining](notes/cards/2026_AuditingLLMAlpha.md)（2026-10） · [AgonAlpha](notes/cards/2026_AgonAlpha.md)（2026-08）
 
-### 数据与表达空间（`data-space`，3 篇）
+### 数据与表达空间（`data-space`，9 篇）
 
 扩展因子的输入数据（高频、订单簿、文本、另类数据）或表达空间本身。
 
-[GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [TextToAlpha](notes/cards/2025_TextToAlpha.md)（2025-10） · [HRFT/IRFT](notes/cards/2024_HRFT.md)（2024-08）
+[Spectral Peer Factors](notes/cards/2026_SpectralPeerFactors.md)（2026-12） · [SWELL](notes/cards/2026_SWELL.md)（2026-12） · [QBX Process](notes/cards/2026_QBXProcess.md)（2026-12） · [Economic Embeddings](notes/cards/2026_EconomicEmbeddings.md)（2026-12） · [MC-JEPA](notes/cards/2026_MC-JEPA.md)（2026-11） · [Historical Visual Retrieval](notes/cards/2026_HistoricalVisualRetrieval.md)（2026-11） · [GoAnt](notes/cards/2026_GoAnt.md)（2026-09） · [TextToAlpha](notes/cards/2025_TextToAlpha.md)（2025-10） · [HRFT/IRFT](notes/cards/2024_HRFT.md)（2024-08）
 
 ### 可迁移的相邻方法（`adjacent`，10 篇）
 
